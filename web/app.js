@@ -748,10 +748,12 @@ async function validateContribution() {
   const parsed = parseBank(input, !canonical);
   const metadata = parsed.metadata;
   const year = $("year").value.trim() || metadata.curso || "";
-  const explicitGroup = $("group").value.trim() || metadata.grupo || "";
   const detectedGroups = [...new Set(parsed.questions.map(detectGroup))];
-  const group = explicitGroup || (detectedGroups.length === 1 ? detectedGroups[0] : "");
-  const effectiveGroups = explicitGroup ? [explicitGroup] : detectedGroups;
+  const metaGroup = (metadata.grupo || "").trim();
+  const effectiveGroups = detectedGroups.length === 1 && detectedGroups[0] === "otros" && metaGroup
+    ? [metaGroup]
+    : detectedGroups;
+  const group = effectiveGroups.length === 1 ? effectiveGroups[0] : "";
   const errors = [...parsed.errors];
   if (!validYear(year)) errors.push("Indica un curso académico válido (por ejemplo, 2026-27).");
   if (!parsed.questions.length) errors.push("No se encontraron preguntas.");
@@ -796,9 +798,9 @@ async function validateContribution() {
     `${blockingErrors} ${blockingErrors === 1 ? "error" : "errores"}`,
   ].join(" · ") + (blockingErrors ? " — corrige los errores para activar el envío." : "");
   const notes = [];
-  if (!explicitGroup && effectiveGroups.length === 1) {
-    notes.push(`Grupo detectado automáticamente: ${effectiveGroups[0]}.`);
-  } else if (!explicitGroup && effectiveGroups.length > 1) {
+  if (effectiveGroups.length === 1) {
+    notes.push(`Grupo detectado: ${effectiveGroups[0]}.`);
+  } else if (effectiveGroups.length > 1) {
     notes.push(`Grupos detectados: ${effectiveGroups.join(", ")} (el bot los separará automáticamente en sus bancos).`);
   }
   for (const g of effectiveGroups) {
@@ -832,7 +834,7 @@ async function ingestFile(file) {
   }
 }
 
-for (const id of ["input", "group"]) $(id).addEventListener("input", validateContribution);
+$("input").addEventListener("input", validateContribution);
 $("year").addEventListener("change", validateContribution);
 $("file").onchange = () => ingestFile($("file").files[0]);
 $("drop-zone").ondragover = event => {
@@ -871,7 +873,6 @@ $("open-issue").onclick = () => {
     template: "add-questions.yml",
     curso: contribution.year,
   });
-  if (contribution.group) params.set("grupo", contribution.group);
   window.open(`${repository}/issues/new?${params.toString()}`, "_blank", "noopener");
   download();
 };

@@ -16,14 +16,6 @@ body:
       default: 0
     validations:
       required: true
-  - type: input
-    id: grupo
-    attributes:
-      label: Grupo (opcional)
-      description: Déjalo vacío para detectarlo automáticamente desde los IDs de las preguntas (ej. A01-L11-Q01 → A01). Si el archivo mezcla varios grupos, se separan automáticamente.
-      placeholder: Automático (o escribe AXX si las preguntas no tienen ID)
-    validations:
-      required: false
   - type: textarea
     id: preguntas
     attributes:

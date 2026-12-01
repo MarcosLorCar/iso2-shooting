@@ -114,7 +114,6 @@
                 <option value="2023-24">2023-24</option>
               </select>
             </label>
-            <label>Grupo o autor (opcional)<input id="group" placeholder="Automático desde los IDs (ej. A01)"></label>
           </div>
           <div id="drop-zone">
             <label>Preguntas<textarea id="input" rows="13" placeholder="A01-L11-Q01: ¿Qué define la calidad según ISO 9000?&#10;A. Adecuación al uso.&#10;B. Grado en que un conjunto de características inherentes cumple con los requisitos.&#10;C. Ausencia total de defectos.&#10;D. Ninguna de las anteriores.&#10;ANSWER: B&#10;&#10;..."></textarea></label>
@@ -132,7 +131,7 @@
             <button id="download" type="button" disabled>Descargar .txt validado</button>
             <button id="copy-output" type="button" disabled>Copiar texto convertido</button>
           </div>
-          <p class="muted">Al pulsar «Enviar vía Issue», se descarga el archivo validado y se abre el formulario de GitHub con curso y grupo pre-rellenados: arrastra el archivo (o pega el texto) y el bot abrirá el PR automáticamente. Si el banco de ese curso y grupo ya existe, las preguntas nuevas se añaden al final.</p>
+          <p class="muted">Al pulsar «Enviar vía Issue», se descarga el archivo validado y se abre el formulario de GitHub con el curso pre-rellenado: arrastra el archivo (o pega el texto) y el bot detectará el grupo y abrirá el PR automáticamente. Si ese banco ya existe, las preguntas nuevas se añaden al final.</p>
         </section>
       </div>
     </section>

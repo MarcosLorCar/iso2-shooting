@@ -301,7 +301,8 @@ async function digest(value) {
 
 async function fetchBank(bank) {
   if (!cachedBanks.has(bank.id)) {
-    const response = await fetch(`./${bank.path}`);
+    const version = bank.sha256 ? `?v=${encodeURIComponent(bank.sha256.slice(0, 12))}` : "";
+    const response = await fetch(`./${bank.path}${version}`);
     if (!response.ok) throw new Error(`No se pudo cargar ${bank.title} (HTTP ${response.status}).`);
     const parsed = parseBank(await response.text());
     if (parsed.errors.length) throw new Error(`${bank.title}: ${parsed.errors[0]}`);
@@ -716,7 +717,7 @@ $("open-issue").onclick = () => {
 
 async function initialize() {
   try {
-    const response = await fetch("./catalog.json");
+    const response = await fetch("./catalog.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (data.schema_version !== 1 || !Array.isArray(data.banks) || !Array.isArray(data.years)) {

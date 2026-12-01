@@ -710,6 +710,12 @@ document.addEventListener("keydown", event => {
   event.preventDefault();
 });
 
+function detectGroup(question) {
+  if (!/^[a-z0-9]+(?:\s*-\s*L\d+)?\s*-\s*Q\d+$/i.test(question.identifier || "")) return "otros";
+  const group = question.identifier.split("-", 1)[0].trim().toUpperCase();
+  return group === "BCO2" ? "BC02" : group;
+}
+
 function serialize(questions, metadata, comments) {
   const header = [...comments, ...Object.entries(metadata).map(([key, value]) => `@${key}: ${value}`)].join("\n");
   const blocks = questions.map(question => [
@@ -742,10 +748,12 @@ async function validateContribution() {
   const parsed = parseBank(input, !canonical);
   const metadata = parsed.metadata;
   const year = $("year").value.trim() || metadata.curso || "";
-  const group = $("group").value.trim() || metadata.grupo || "";
+  const explicitGroup = $("group").value.trim() || metadata.grupo || "";
+  const detectedGroups = [...new Set(parsed.questions.map(detectGroup))];
+  const group = explicitGroup || (detectedGroups.length === 1 ? detectedGroups[0] : "");
+  const effectiveGroups = explicitGroup ? [explicitGroup] : detectedGroups;
   const errors = [...parsed.errors];
   if (!validYear(year)) errors.push("Indica un curso académico válido (por ejemplo, 2026-27).");
-  if (!group) errors.push("Indica el grupo o autor.");
   if (!parsed.questions.length) errors.push("No se encontraron preguntas.");
   if (!catalog) errors.push("El catálogo no está disponible para comprobar duplicados.");
   const accepted = [];
@@ -767,8 +775,12 @@ async function validateContribution() {
     errors.push("No se pudo calcular SHA-256. Abre el simulador mediante HTTPS.");
   }
   if (revision !== currentRevision) return;
+  const outputGroup = group || "otros";
   const output = serialize(accepted, {
-    ...metadata, titulo: metadata.titulo || `ISO II (${year}) — Grupo ${group}`, curso: year, grupo: group,
+    ...metadata,
+    titulo: metadata.titulo || `ISO II (${year}) — Grupo ${outputGroup}`,
+    curso: year,
+    grupo: outputGroup,
   }, parsed.comments);
   if (accepted.length) {
     const check = parseBank(output);
@@ -783,13 +795,23 @@ async function validateContribution() {
     `${duplicates} ${duplicates === 1 ? "duplicada omitida" : "duplicadas omitidas"}`,
     `${blockingErrors} ${blockingErrors === 1 ? "error" : "errores"}`,
   ].join(" · ") + (blockingErrors ? " — corrige los errores para activar el envío." : "");
-  const existing = catalog?.banks?.find(bank => bank.year === year && bank.group.toLowerCase() === group.toLowerCase());
-  $("bank-mode-note").textContent = existing
-    ? `El banco ${existing.year}/${existing.group} ya existe (${existing.question_count} preguntas): al enviarlo, las preguntas nuevas se añadirán al final.`
-    : "";
+  const notes = [];
+  if (!explicitGroup && effectiveGroups.length === 1) {
+    notes.push(`Grupo detectado automáticamente: ${effectiveGroups[0]}.`);
+  } else if (!explicitGroup && effectiveGroups.length > 1) {
+    notes.push(`Grupos detectados: ${effectiveGroups.join(", ")} (el bot los separará automáticamente en sus bancos).`);
+  }
+  for (const g of effectiveGroups) {
+    const existing = catalog?.banks?.find(bank => bank.year === year && bank.group.toLowerCase() === g.toLowerCase());
+    if (existing) {
+      notes.push(`El banco ${existing.year}/${existing.group} ya existe (${existing.question_count} preguntas): las nuevas se añadirán al final.`);
+    }
+  }
+  $("bank-mode-note").textContent = notes.join(" ");
   $("warnings").replaceChildren(...errors.map(error => element("li", error)));
   if (accepted.length && blockingErrors === 0) {
-    const name = group.normalize("NFKD").replace(/[^\x00-\x7F]/g, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^[-_]+|[-_]+$/g, "").slice(0, 64);
+    const nameSource = group || "preguntas";
+    const name = nameSource.normalize("NFKD").replace(/[^\x00-\x7F]/g, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^[-_]+|[-_]+$/g, "").slice(0, 64);
     contribution = { output, year, group, filename: `${name || "preguntas"}.txt` };
     actions.forEach(id => { $(id).disabled = false; });
   }
@@ -848,8 +870,8 @@ $("open-issue").onclick = () => {
   const params = new URLSearchParams({
     template: "add-questions.yml",
     curso: contribution.year,
-    grupo: contribution.group,
   });
+  if (contribution.group) params.set("grupo", contribution.group);
   window.open(`${repository}/issues/new?${params.toString()}`, "_blank", "noopener");
   download();
 };

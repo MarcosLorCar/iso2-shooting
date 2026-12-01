@@ -64,42 +64,38 @@ jobs:
                   raise ValueError("El archivo supera el límite de 2 MiB.")
               return data.decode("utf-8-sig")
 
+          def slugify(value):
+              slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", unicodedata.normalize("NFKD", value)
+                            .encode("ascii", "ignore").decode()).strip("-_")[:64]
+              if not re.fullmatch(core.GROUP_PATTERN, slug):
+                  raise ValueError(f"Identificador de grupo inválido: {value!r} (por ejemplo, A01).")
+              return slug
+
           def prepare():
               event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
               issue = event["issue"]
               form = re.fullmatch(
                   r"\s*### (?:Curso(?:/Year)?|Year)\s*\n(.*?)\n"
-                  r"### Grupo(?: o autor)?\s*\n(.*?)\n"
+                  r"(?:### Grupo(?:\s*\(opcional\)| o autor)?\s*\n(.*?)\n)?"
                   r"(?:### Fuente\s*\n(.*?)\n)?"
                   r"### Preguntas\s*\n(.*)",
                   (issue["body"] or "").replace("\r\n", "\n"), re.S | re.I,
               )
               if not form:
                   raise ValueError("Faltan campos del formulario. Usa la plantilla Aportar preguntas.")
-              year, group, raw_source, payload = ((value or "").strip() for value in form.groups())
+              year, raw_group, raw_source, payload = ((value or "").strip() for value in form.groups())
+              group = "" if raw_group in ("", "_No response_") else raw_group
               source = "" if raw_source in ("", "_No response_") else raw_source
               if not re.fullmatch(core.YEAR_PATTERN, year) or (int(year[:4]) + 1) % 100 != int(year[-2:]):
                   raise ValueError("Curso inválido. Usa el formato YYYY-YY (por ejemplo, 2026-27).")
-              if not group or "\n" in group or "\r" in group:
-                  raise ValueError("Indica el grupo o autor en una sola línea.")
+              if group and ("\n" in group or "\r" in group):
+                  raise ValueError("El grupo debe ocupar una sola línea.")
               if source and ("\n" in source or "\r" in source):
                   raise ValueError("La fuente debe ocupar una sola línea.")
-              slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", unicodedata.normalize("NFKD", group)
-                            .encode("ascii", "ignore").decode()).strip("-_")[:64]
-              if not re.fullmatch(core.GROUP_PATTERN, slug):
-                  raise ValueError("El grupo debe contener un identificador válido, por ejemplo A01.")
               text = extract(payload, event["repository"]["full_name"])
               fenced = re.fullmatch(r"`{3,}(?:txt|text|md|markdown)?[^\S\n]*\n(.*)\n`{3,}[^\S\n]*", text.strip(), re.S | re.I)
               if fenced:
                   text = fenced[1]
-              year_dir = Path("preguntas") / year
-              year_dir.mkdir(parents=True, exist_ok=True)
-              existing_match = next(
-                  (p for p in sorted(year_dir.glob("*.txt")) if p.stem.lower() == slug.lower()),
-                  None,
-              )
-              target = existing_match or (year_dir / f"{slug}.txt")
-              canonical_group = target.stem
               is_aiken = (
                   bool(re.search(r"^\s*(?:ANSWER|RESPUESTA)\s*:", text, re.M | re.I))
                   or bool(re.search(r"(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*\s*$", text, re.M | re.I))
@@ -112,49 +108,89 @@ jobs:
                   raise ValueError("El archivo debe contener preguntas válidas.")
               incoming_questions, _ = core.deduplicate(parsed.questions)
 
-              if existing_match:
-                  prev = core.parse_canonical(target.read_text(encoding="utf-8-sig"))
-                  if prev.errors:
-                      for error in prev.errors:
-                          print(error, file=sys.stderr)
-                      raise ValueError(f"El banco existente {target} contiene errores previos.")
-                  seen_stems = {core.stem_hash(q.prompt) for q in prev.questions}
-                  appended = []
-                  for q in incoming_questions:
-                      h = core.stem_hash(q.prompt)
-                      if h not in seen_stems:
-                          seen_stems.add(h)
-                          appended.append(q)
-                  if not appended:
-                      raise ValueError(f"Todas las preguntas enviadas ya existen en {target}.")
-                  all_questions = core.group_topics(list(prev.questions) + appended)
-                  comments = list(prev.comments)
-                  metadata = dict(prev.metadata)
-                  added_count = len(appended)
-                  action = "Actualizar"
+              grouped = {}
+              if group:
+                  grouped[slugify(group)] = (group, incoming_questions)
               else:
-                  all_questions = core.group_topics(incoming_questions)
-                  comments = [] if is_aiken else list(parsed.comments)
-                  metadata = {} if is_aiken else dict(parsed.metadata)
-                  added_count = len(incoming_questions)
-                  action = "Añadir"
+                  buckets = {}
+                  for q in incoming_questions:
+                      buckets.setdefault(core.question_group(q), []).append(q)
+                  if list(buckets) == ["otros"] and parsed.metadata.get("grupo"):
+                      meta_group = parsed.metadata["grupo"].strip()
+                      grouped[slugify(meta_group)] = (meta_group, incoming_questions)
+                  else:
+                      for detected, qs in sorted(buckets.items()):
+                          grouped[slugify(detected)] = (detected, qs)
 
-              metadata.setdefault("titulo", f"ISO II ({year}) — Grupo {canonical_group}")
-              metadata["curso"] = year
-              metadata.setdefault("grupo", group)
-              metadata.setdefault("tiempo", core.DEFAULTS["tiempo"])
-              metadata.setdefault("penalizacion", core.DEFAULTS["penalizacion"])
-              metadata.setdefault("preguntas", core.DEFAULTS["preguntas"])
-              if source:
-                  metadata["fuente"] = source
-              target.write_text(core.format_canonical(all_questions, metadata, comments=comments),
-                                encoding="utf-8", newline="\n")
+              year_dir = Path("preguntas") / year
+              year_dir.mkdir(parents=True, exist_ok=True)
+              touched_paths = []
+              summaries = []
+              total_added = 0
+              actions = set()
+
+              for slug, (display_group, qs) in grouped.items():
+                  existing_match = next(
+                      (p for p in sorted(year_dir.glob("*.txt")) if p.stem.lower() == slug.lower()),
+                      None,
+                  )
+                  target = existing_match or (year_dir / f"{slug}.txt")
+                  canonical_group = target.stem
+                  if existing_match:
+                      prev = core.parse_canonical(target.read_text(encoding="utf-8-sig"))
+                      if prev.errors:
+                          for error in prev.errors:
+                              print(error, file=sys.stderr)
+                          raise ValueError(f"El banco existente {target} contiene errores previos.")
+                      seen_stems = {core.stem_hash(q.prompt) for q in prev.questions}
+                      appended = []
+                      for q in qs:
+                          h = core.stem_hash(q.prompt)
+                          if h not in seen_stems:
+                              seen_stems.add(h)
+                              appended.append(q)
+                      if not appended:
+                          continue
+                      all_questions = core.group_topics(list(prev.questions) + appended)
+                      comments = list(prev.comments)
+                      metadata = dict(prev.metadata)
+                      added_count = len(appended)
+                      actions.add("Actualizar")
+                  else:
+                      all_questions = core.group_topics(qs)
+                      comments = [] if is_aiken else list(parsed.comments)
+                      metadata = {} if is_aiken else dict(parsed.metadata)
+                      added_count = len(qs)
+                      actions.add("Añadir")
+
+                  metadata.setdefault("titulo", f"ISO II ({year}) — Grupo {canonical_group}")
+                  metadata["curso"] = year
+                  metadata["grupo"] = metadata.get("grupo") or display_group
+                  metadata.setdefault("tiempo", core.DEFAULTS["tiempo"])
+                  metadata.setdefault("penalizacion", core.DEFAULTS["penalizacion"])
+                  metadata.setdefault("preguntas", core.DEFAULTS["preguntas"])
+                  if source:
+                      metadata["fuente"] = source
+                  target.write_text(core.format_canonical(all_questions, metadata, comments=comments),
+                                    encoding="utf-8", newline="\n")
+                  touched_paths.append(str(target))
+                  summaries.append(f"+{added_count} en `{target}`")
+                  total_added += added_count
+
+              if not touched_paths:
+                  raise ValueError("Todas las preguntas enviadas ya existen en el banco correspondiente.")
+
               subprocess.run([sys.executable, "scripts/build_catalog.py", "--check"], check=True)
+              Path(os.environ["RUNNER_TEMP"], "paths-iso2.txt").write_text(
+                  "\n".join(touched_paths) + "\n", encoding="utf-8"
+              )
+              verb = "Actualizar" if actions == {"Actualizar"} else "Añadir" if actions == {"Añadir"} else "Actualizar"
+              branch_tag = "-".join(Path(p).stem for p in touched_paths)[:48]
+              label = touched_paths[0] if len(touched_paths) == 1 else f"{len(touched_paths)} bancos ({year})"
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                  print(f"path={target}", file=output)
-                  print(f"branch=contrib/{issue['number']}-{year}-{canonical_group}", file=output)
-                  print(f"action={action}", file=output)
-                  print(f"added={added_count}", file=output)
+                  print(f"branch=contrib/{issue['number']}-{year}-{branch_tag}", file=output)
+                  print(f"title={verb} {label} (+{total_added} preguntas)", file=output)
+                  print(f"summary={', '.join(summaries)}", file=output)
 
           try:
               prepare()
@@ -165,10 +201,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
-          BANK_PATH: ${{ steps.banco.outputs.path }}
           BRANCH: ${{ steps.banco.outputs.branch }}
-          ACTION: ${{ steps.banco.outputs.action }}
-          ADDED: ${{ steps.banco.outputs.added }}
+          PR_TITLE: ${{ steps.banco.outputs.title }}
+          SUMMARY: ${{ steps.banco.outputs.summary }}
         run: |
           existing=$(gh pr list --state all --head "$BRANCH" --base main --json url --jq '.[0].url // empty')
           if [ -n "$existing" ]; then
@@ -179,12 +214,13 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" >/dev/null; then
             git switch -c "$BRANCH"
-            git add -- "$BANK_PATH"
-            git commit -m "$ACTION banco $BANK_PATH (+$ADDED preguntas)"
+            mapfile -t paths < "$RUNNER_TEMP/paths-iso2.txt"
+            git add -- "${paths[@]}"
+            git commit -m "$PR_TITLE"
             git push origin "HEAD:refs/heads/$BRANCH"
           fi
-          pr_url=$(gh pr create --base main --head "$BRANCH" --title "$ACTION banco $BANK_PATH (+$ADDED preguntas) (#$ISSUE)" --body "Closes #$ISSUE")
-          gh issue comment "$ISSUE" --body "Validación correcta (+$ADDED preguntas en \`$BANK_PATH\`). PR abierto: $pr_url"
+          pr_url=$(gh pr create --base main --head "$BRANCH" --title "$PR_TITLE (#$ISSUE)" --body "Closes #$ISSUE")
+          gh issue comment "$ISSUE" --body "Validación correcta ($SUMMARY). PR abierto: $pr_url"
       - name: Publicar errores de validación y cerrar issue
         if: failure() && steps.banco.outcome == 'failure'
         env:

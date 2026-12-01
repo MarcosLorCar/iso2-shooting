@@ -170,9 +170,10 @@ function normalizeTopic(value) {
 }
 
 const aikenOptionRe = /^([a-h])[.):]\s*(.*)$/i;
-const inlineAnswerRe = /\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s*$/i;
-const leadingAnswerIdRe = /^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s+([a-z0-9]+(?:\s*-\s*L\d+)?\s*-\s*Q\d+\b.*)$/i;
-const leadingAnswerGapRe = /^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)(?:\t| {2,})(\S.*)$/i;
+const aikenNumOptionRe = /^([1-8])[.):]\s+(.+)$/;
+const inlineAnswerRe = /\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*)\s*$/i;
+const leadingAnswerIdRe = /^((?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*)\s+([a-z0-9]+(?:\s*-\s*L\d+)?\s*-\s*Q\d+\b.*)$/i;
+const leadingAnswerGapRe = /^((?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*)(?:\t| {2,})(\S.*)$/i;
 const markdownHeadingRe = /^#{1,6}\s+\S/;
 const inlineOptionMarkerRe = /(^|\s)([a-h])([.):])(?=\s)/gi;
 
@@ -262,6 +263,7 @@ function parseBank(text, aiken = false) {
   let question;
   let field;
   let fence = 0;
+  let numericOptions = false;
   const report = (line, message) => {
     errors.push(`Línea ${line}: ${message}`);
     if (question) invalid.add(question);
@@ -282,6 +284,7 @@ function parseBank(text, aiken = false) {
     questions.push(question);
     question = undefined;
     field = undefined;
+    numericOptions = false;
   }
 
   function begin(value, line) {
@@ -352,20 +355,46 @@ function parseBank(text, aiken = false) {
         continue;
       }
       const option = (aiken ? aikenOptionRe : /^([a-h])\)\s*(.*)$/i).exec(line);
+      let numOption = null;
+      if (aiken && !option && question) {
+        const candidate = aikenNumOptionRe.exec(line);
+        if (candidate && (
+          (!question.options.length && candidate[1] === "1") ||
+          (numericOptions && Number(candidate[1]) === question.options.length + 1)
+        )) {
+          numOption = candidate;
+        }
+      }
       const answer = (aiken ? /^(?:ANSWER|RESPUESTA)\s*:\s*(.*)$/i : /^R:\s*(.*)$/i).exec(line);
       const explanation = !aiken && line.startsWith("E:");
-      if (option || answer || explanation) {
+      if (option || numOption || answer || explanation) {
         if (!question) {
           report(number, "Hay un campo sin enunciado.");
         } else if (option) {
+          if (aiken && numericOptions && option[1].toLowerCase() === "a") {
+            question.options.forEach((item, idx) => {
+              question.stem += (question.stem ? "\n" : "") + `${idx + 1}. ${item.text}`;
+            });
+            question.options = [];
+            numericOptions = false;
+          }
           const entry = { key: option[1].toLowerCase(), text: option[2] };
           if (question.options.some(item => item.key === entry.key)) report(number, `Opción repetida: ${entry.key}.`);
           question.options.push(entry);
           field = [entry, "text"];
           fence = fenceLength(entry.text);
+        } else if (numOption) {
+          numericOptions = true;
+          const entry = { key: "abcdefgh"[Number(numOption[1]) - 1], text: numOption[2] };
+          question.options.push(entry);
+          field = [entry, "text"];
+          fence = fenceLength(entry.text);
         } else if (answer) {
           if (question.answers.length) report(number, "Respuesta repetida.");
-          question.answers = answer[1].toLowerCase().split(",").map(key => key.trim());
+          question.answers = answer[1].toLowerCase().split(",").map(rawKey => {
+            const tok = rawKey.trim().replace(/[.)]+$/, "");
+            return aiken && /^[1-8]$/.test(tok) ? "abcdefgh"[Number(tok) - 1] : tok;
+          });
           field = undefined;
           if (aiken) finish();
         } else {
@@ -744,7 +773,7 @@ async function validateContribution() {
   $("validation").textContent = "Validando…";
   const canonical = /^\s*(?:@[a-z]+:|[PT]:)/m.test(input) &&
     !/^\s*(?:ANSWER|RESPUESTA)\s*:/im.test(input) &&
-    !/(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*\s*$/im.test(input);
+    !/(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*\s*$/im.test(input);
   const parsed = parseBank(input, !canonical);
   const metadata = parsed.metadata;
   const year = $("year").value.trim() || metadata.curso || "";

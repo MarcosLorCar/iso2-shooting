@@ -15,13 +15,14 @@ ID = re.compile(r"[A-Z0-9]+(?:\s*-\s*L\d+)?\s*-\s*Q\d+", re.I)
 BRACKET_ID = re.compile(r"^\[([^\]\n]+)\]\s*")
 NOISE = re.compile(r"^pregunta\s*:\s*", re.I)
 AIKEN_OPTION = re.compile(r"^([a-h])[.):]\s*(.*)$", re.I)
-INLINE_ANSWER = re.compile(r"\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s*$", re.I)
+AIKEN_NUM_OPTION = re.compile(r"^([1-8])[.):]\s+(.+)$")
+INLINE_ANSWER = re.compile(r"\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*)\s*$", re.I)
 LEADING_ANSWER_ID = re.compile(
-    rf"^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s+({ID.pattern}\b.*)$",
+    rf"^((?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*)\s+({ID.pattern}\b.*)$",
     re.I,
 )
 LEADING_ANSWER_GAP = re.compile(
-    r"^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)(?:\t| {2,})(\S.*)$",
+    r"^((?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*)(?:\t| {2,})(\S.*)$",
     re.I,
 )
 MARKDOWN_HEADING = re.compile(r"^#{1,6}\s+\S")
@@ -217,6 +218,7 @@ def _parse(text, aiken):
     current = None
     target = ""
     fence = None
+    numeric_options = False
     option_pattern = AIKEN_OPTION if aiken else re.compile(r"^([a-h])\)\s*(.*)$", re.I)
     answer_pattern = re.compile(r"^(?:ANSWER|RESPUESTA)\s*:\s*(.*)$" if aiken else r"^R:\s*(.*)$", re.I)
 
@@ -224,14 +226,14 @@ def _parse(text, aiken):
         result.diagnostics.append(Diagnostic("error", code, line, message))
 
     def finish():
-        nonlocal current, target
+        nonlocal current, target, numeric_options
         if current is None:
             return
         current.prompt = current.prompt.strip()
         current.options = {key: value.strip() for key, value in current.options.items()}
         current.explanation = current.explanation.strip()
         result.questions.append(current)
-        current, target = None, ""
+        current, target, numeric_options = None, "", False
 
     def open_fence(value):
         nonlocal fence
@@ -304,21 +306,45 @@ def _parse(text, aiken):
                 open_fence(prompt)
                 continue
             option = option_pattern.fullmatch(line)
+            num_option = None
+            if aiken and not option and current is not None:
+                candidate = AIKEN_NUM_OPTION.fullmatch(line)
+                if candidate and (
+                    (not current.options and candidate[1] == "1")
+                    or (numeric_options and int(candidate[1]) == len(current.options) + 1)
+                ):
+                    num_option = candidate
             answer = answer_pattern.fullmatch(line)
-            if option or answer or (not aiken and line.startswith("E:")):
+            if option or num_option or answer or (not aiken and line.startswith("E:")):
                 if current is None:
                     error("orphan_field", number, f"Question field without a prompt: {line}")
                     continue
                 if option:
+                    if aiken and numeric_options and option[1].lower() == "a":
+                        for idx, val in enumerate(current.options.values(), 1):
+                            current.prompt += ("\n" if current.prompt else "") + f"{idx}. {val}"
+                        current.options.clear()
+                        numeric_options = False
                     target = option[1].lower()
                     if target in current.options:
                         error("duplicate_option", number, f"Repeated option {target}")
                     current.options[target] = option[2]
                     open_fence(option[2])
+                elif num_option:
+                    numeric_options = True
+                    target = chr(ord("a") + int(num_option[1]) - 1)
+                    current.options[target] = num_option[2]
+                    open_fence(num_option[2])
                 elif answer:
                     if current.answer:
                         error("duplicate_answer", number, "Repeated answer")
-                    current.answer = ",".join(letter.strip().lower() for letter in answer[1].split(","))
+                    tokens = []
+                    for raw_tok in answer[1].split(","):
+                        tok = raw_tok.strip().rstrip(".)").lower()
+                        if aiken and tok in "12345678" and len(tok) == 1:
+                            tok = chr(ord("a") + int(tok) - 1)
+                        tokens.append(tok)
+                    current.answer = ",".join(tokens)
                     target = ""
                     if aiken:
                         finish()

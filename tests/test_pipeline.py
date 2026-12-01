@@ -115,6 +115,22 @@ class ParserTests(unittest.TestCase):
             "A. Plan A beats Plan B. Indeed.",
             "B. Real option B.",
             "ANSWER: B",
+            "Questions of lesson 1.1:",
+            "A02-L11-Q01: Numbered options with letter answer?",
+            "1. First choice.",
+            "2. Second choice.",
+            "3. Third choice.",
+            "ANSWER: C",
+            "A02-L11-Q02: Numbered options with numeric answer?",
+            "1) Alpha.",
+            "2) Beta.",
+            "ANSWER: 2",
+            "A02-L11-Q03: Prompt with numbered steps:",
+            "1. Step one.",
+            "2. Step two.",
+            "A. Real option A.",
+            "B. Real option B.",
+            "ANSWER: A",
         ])
         py_result = core.parse_aiken(sample)
         app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")

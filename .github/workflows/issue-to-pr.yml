@@ -98,7 +98,7 @@ jobs:
                   text = fenced[1]
               is_aiken = (
                   bool(re.search(r"^\s*(?:ANSWER|RESPUESTA)\s*:", text, re.M | re.I))
-                  or bool(re.search(r"(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*\s*$", text, re.M | re.I))
+                  or bool(re.search(r"(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h1-8](?:\s*,\s*[a-h1-8])*\s*$", text, re.M | re.I))
                   or not re.search(r"^\s*(?:@[a-z]+:|[PT]:)", text, re.M)
               )
               parsed = core.parse_aiken(text) if is_aiken else core.parse_canonical(text)

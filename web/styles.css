@@ -47,9 +47,12 @@ button:disabled { opacity: .55; cursor: default; }
 .bank-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; border: 1px solid var(--line); border-radius: .5rem; padding: .65rem .75rem; }
 .bank-card label { display: flex; gap: .6rem; align-items: baseline; flex: 1 1 12rem; }
 .bank-card small { display: block; }
-.settings, .metadata, .options, .contribution-actions { display: grid; gap: .65rem; }
+.settings, .metadata, .options, .contribution-actions, .mode-list { display: grid; gap: .65rem; }
 fieldset { padding: .8rem; border: 1px solid var(--line); border-radius: .45rem; margin: 0; }
-fieldset label, label:has(> input:not([type="checkbox"]):not([type="radio"])), label:has(> textarea) { display: block; }
+.mode-option { display: flex; align-items: flex-start; gap: .55rem; cursor: pointer; }
+.mode-option input { margin-top: .3rem; }
+.mode-option small { display: block; font-size: .88rem; line-height: 1.35; }
+fieldset label:not(.mode-option), label:has(> input:not([type="checkbox"]):not([type="radio"])), label:has(> textarea) { display: block; }
 input:not([type="checkbox"]):not([type="radio"]), textarea { width: 100%; padding: .48rem .6rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; }
 input:is([type="checkbox"], [type="radio"]) { accent-color: var(--accent); }
 textarea { display: block; resize: vertical; font: .9rem/1.45 ui-monospace, monospace; }

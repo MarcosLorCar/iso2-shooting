@@ -37,17 +37,28 @@
         </section>
         <form class="panel settings" id="settings">
           <h2>Configuración</h2>
-          <fieldset id="modes">
+          <fieldset id="modes" class="mode-list">
             <legend>Modo</legend>
-            <label><input type="radio" name="mode" value="practice" checked> Práctica</label>
-            <label><input type="radio" name="mode" value="exam"> Examen</label>
-            <label><input type="radio" name="mode" value="review"> Repaso de fallos</label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="practice" checked>
+              <span><strong>Práctica</strong><small>Corrige cada pregunta al momento, sin temporizador ni nota final.</small></span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="exam">
+              <span><strong>Examen</strong><small>Simulacro cronometrado: se corrige todo al entregar con nota sobre 10 y penalización.</small></span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="review">
+              <span><strong>Repaso de fallos</strong><small>Solo las preguntas que has fallado; salen de la lista cuando las aciertas.</small></span>
+            </label>
             <small id="review-count"></small>
           </fieldset>
           <label>Número de preguntas<input id="count" type="number" min="1" value="50" required></label>
-          <label>Penalización (N)<input id="penalty" type="number" min="0" value="3" required></label>
-          <small id="penalty-hint">Cada fallo resta 1/N. Con 0 no se aplica penalización.</small>
-          <label>Tiempo de examen (minutos)<input id="minutes" type="number" min="1" value="45" required></label>
+          <div id="exam-options" class="settings" hidden>
+            <label>Penalización (N)<input id="penalty" type="number" min="0" value="3" required></label>
+            <small id="penalty-hint">Cada fallo resta 1/N. Con 0 no se aplica penalización.</small>
+            <label>Tiempo de examen (minutos)<input id="minutes" type="number" min="1" value="45" required></label>
+          </div>
           <label class="row"><input id="shuffle" type="checkbox" checked> Mezclar opciones</label>
           <button class="primary" id="start" disabled>Empezar sesión</button>
           <p id="setup-error" role="status"></p>

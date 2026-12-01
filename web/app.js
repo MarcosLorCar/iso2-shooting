@@ -330,6 +330,16 @@ function orderSensitive(question) {
   return [question.stem, ...question.options.map(option => option.text)].some(value => references.test(value));
 }
 
+function syncModeFields() {
+  const exam = new FormData($("settings")).get("mode") === "exam";
+  $("exam-options").hidden = !exam;
+  $("penalty").disabled = !exam;
+  $("minutes").disabled = !exam;
+}
+
+$("modes").addEventListener("change", syncModeFields);
+syncModeFields();
+
 $("settings").onsubmit = async event => {
   event.preventDefault();
   if (loadingSession) return;

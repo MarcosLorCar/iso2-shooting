@@ -169,6 +169,84 @@ function normalizeTopic(value) {
   return topic ? "L" + String(Number(topic[1])).padStart(2, "0") : value || "General";
 }
 
+const aikenOptionRe = /^([a-h])[.):]\s*(.*)$/i;
+const inlineAnswerRe = /\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s*$/i;
+const inlineOptionMarkerRe = /(^|\s)([a-h])([.):])(?=\s)/gi;
+
+function splitInlineAiken(raw, nextLetter = "a", nextLine = "", hasOptions = false) {
+  const line = raw.trim();
+  if (!line) return [raw];
+  const answerMatch = inlineAnswerRe.exec(line);
+  let trailingAnswer = answerMatch && answerMatch.index > 0 ? answerMatch[1].trim() : "";
+  const body = trailingAnswer ? line.slice(0, answerMatch.index).trimEnd() : line;
+
+  const candidates = [];
+  for (const match of body.matchAll(inlineOptionMarkerRe)) {
+    const letter = match[2];
+    candidates.push({
+      pos: match.index + match[1].length,
+      letter: letter.toLowerCase(),
+      upper: letter === letter.toUpperCase(),
+      sep: match[3],
+    });
+  }
+  let best = null;
+  const startLetters = nextLetter === "a" ? ["a"] : ["a", nextLetter];
+  for (const startCh of startLetters) {
+    for (const sep of [".", ")", ":"]) {
+      for (const upper of [true, false]) {
+        const filtered = candidates.filter(c => c.upper === upper && c.sep === sep);
+        const starts = [];
+        filtered.forEach((c, idx) => {
+          if (c.letter === startCh && (startCh === "a" || c.pos === 0)) starts.push(idx);
+        });
+        for (let i = starts.length - 1; i >= 0; i--) {
+          const si = starts[i];
+          const seq = [filtered[si]];
+          let expected = startCh.charCodeAt(0) + 1;
+          for (let j = si + 1; j < filtered.length; j++) {
+            if (filtered[j].letter.charCodeAt(0) === expected) {
+              seq.push(filtered[j]);
+              expected++;
+            }
+          }
+          if (seq.length >= 2) {
+            if (!best || seq.length > best.length) best = seq;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  if (best) {
+    if (best[0].pos > 0) {
+      const wideGap = /(?:\t| {2,})$/.test(body.slice(0, best[0].pos));
+      if (!trailingAnswer && !wideGap) best = null;
+    } else if (!trailingAnswer) {
+      const nextOpt = aikenOptionRe.exec(nextLine);
+      if (nextOpt && nextOpt[1].toLowerCase() === best[1].letter) best = null;
+    }
+  }
+
+  if (trailingAnswer && !best && !hasOptions && !aikenOptionRe.test(body)) trailingAnswer = "";
+  if (!best && !trailingAnswer) return [raw];
+
+  const parts = [];
+  if (best) {
+    const prefix = body.slice(0, best[0].pos).trim();
+    if (prefix) parts.push(prefix);
+    best.forEach((entry, idx) => {
+      const end = idx + 1 < best.length ? best[idx + 1].pos : body.length;
+      parts.push(body.slice(entry.pos, end).trim());
+    });
+  } else if (body) {
+    parts.push(body);
+  }
+  if (trailingAnswer) parts.push(trailingAnswer);
+  return parts;
+}
+
 function parseBank(text, aiken = false) {
   const metadata = {};
   const comments = [];
@@ -215,66 +293,92 @@ function parseBank(text, aiken = false) {
     target[key] += (target[key] ? "\n" : "") + raw;
   }
 
-  for (const [index, raw] of text.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/).entries()) {
+  const rawLines = text.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
+  const nextNonempty = new Array(rawLines.length).fill("");
+  if (aiken) {
+    let upcoming = "";
+    for (let index = rawLines.length - 1; index >= 0; index--) {
+      nextNonempty[index] = upcoming;
+      const stripped = rawLines[index].trim();
+      if (stripped) upcoming = stripped;
+    }
+  }
+
+  for (let index = 0; index < rawLines.length; index++) {
+    const raw = rawLines[index];
     const number = index + 1;
-    const line = raw.trim();
-    if (fence) {
-      append(raw);
-      if (/^\x60+$/.test(line) && line.length >= fence) fence = 0;
-      continue;
+    let segments;
+    if (aiken && !fence) {
+      const lastKey = question?.options.at(-1)?.key;
+      const nextLetter = lastKey && lastKey < "h" ? String.fromCharCode(lastKey.charCodeAt(0) + 1) : "a";
+      segments = splitInlineAiken(raw, nextLetter, nextNonempty[index], Boolean(question?.options.length));
+    } else {
+      segments = [raw];
     }
-    if (field && (fence = fenceLength(line))) {
-      append(raw);
-      continue;
-    }
-    if (!aiken && line.startsWith("%")) {
-      comments.push(line);
-      continue;
-    }
-    if (!aiken && line.startsWith("@")) {
-      const match = /^@([^:]+):\s*(.*)$/.exec(line);
-      const key = match?.[1].trim();
-      if (!question && !questions.length && directives.has(key)) metadata[key] = match[2];
-      else report(number, `Directiva inesperada: ${line}`);
-      continue;
-    }
-    if (!aiken && (line === "---" || line.startsWith("T:"))) {
-      finish();
-      if (line.startsWith("T:")) topic = normalizeTopic(line.slice(2).trim());
-      continue;
-    }
-    if (!aiken && line.startsWith("P:")) {
-      begin(line.slice(2), number);
-      continue;
-    }
-    const option = (aiken ? /^([a-h])[.):]\s*(.*)$/i : /^([a-h])\)\s*(.*)$/i).exec(line);
-    const answer = (aiken ? /^(?:ANSWER|RESPUESTA)\s*:\s*(.*)$/i : /^R:\s*(.*)$/i).exec(line);
-    const explanation = !aiken && line.startsWith("E:");
-    if (option || answer || explanation) {
-      if (!question) {
-        report(number, "Hay un campo sin enunciado.");
-      } else if (option) {
-        const entry = { key: option[1].toLowerCase(), text: option[2] };
-        if (question.options.some(item => item.key === entry.key)) report(number, `Opción repetida: ${entry.key}.`);
-        question.options.push(entry);
-        field = [entry, "text"];
-        fence = fenceLength(entry.text);
-      } else if (answer) {
-        if (question.answers.length) report(number, "Respuesta repetida.");
-        question.answers = answer[1].toLowerCase().split(",").map(key => key.trim());
-        field = undefined;
-        if (aiken) finish();
-      } else {
-        question.explanation = line.slice(2).trimStart();
-        field = [question, "explanation"];
-        fence = fenceLength(question.explanation);
+    for (const segment of segments) {
+      const line = segment.trim();
+      if (fence) {
+        append(segment);
+        if (/^\x60+$/.test(line) && line.length >= fence) fence = 0;
+        continue;
       }
-    } else if (aiken && line && (!question || (question.options.length && splitPrompt(line, true)[0]))) {
-      begin(line, number);
-    } else if (field) {
-      append(raw);
-    } else if (line) {
-      report(number, "Texto fuera de un campo.");
+      if (field && (fence = fenceLength(line))) {
+        append(segment);
+        continue;
+      }
+      if (!aiken && line.startsWith("%")) {
+        comments.push(line);
+        continue;
+      }
+      if (!aiken && line.startsWith("@")) {
+        const match = /^@([^:]+):\s*(.*)$/.exec(line);
+        const key = match?.[1].trim();
+        if (!question && !questions.length && directives.has(key)) metadata[key] = match[2];
+        else report(number, `Directiva inesperada: ${line}`);
+        continue;
+      }
+      if (!aiken && (line === "---" || line.startsWith("T:"))) {
+        finish();
+        if (line.startsWith("T:")) topic = normalizeTopic(line.slice(2).trim());
+        continue;
+      }
+      if (!aiken && line.startsWith("P:")) {
+        begin(line.slice(2), number);
+        continue;
+      }
+      const option = (aiken ? aikenOptionRe : /^([a-h])\)\s*(.*)$/i).exec(line);
+      const answer = (aiken ? /^(?:ANSWER|RESPUESTA)\s*:\s*(.*)$/i : /^R:\s*(.*)$/i).exec(line);
+      const explanation = !aiken && line.startsWith("E:");
+      if (option || answer || explanation) {
+        if (!question) {
+          report(number, "Hay un campo sin enunciado.");
+        } else if (option) {
+          const entry = { key: option[1].toLowerCase(), text: option[2] };
+          if (question.options.some(item => item.key === entry.key)) report(number, `Opción repetida: ${entry.key}.`);
+          question.options.push(entry);
+          field = [entry, "text"];
+          fence = fenceLength(entry.text);
+        } else if (answer) {
+          if (question.answers.length) report(number, "Respuesta repetida.");
+          question.answers = answer[1].toLowerCase().split(",").map(key => key.trim());
+          field = undefined;
+          if (aiken) finish();
+        } else {
+          question.explanation = line.slice(2).trimStart();
+          field = [question, "explanation"];
+          fence = fenceLength(question.explanation);
+        }
+      } else if (aiken && line && (!question || splitPrompt(line, true)[0])) {
+        if (question && !question.identifier && !question.options.length && !question.answers.length) {
+          question = undefined;
+          field = undefined;
+        }
+        begin(line, number);
+      } else if (field) {
+        append(segment);
+      } else if (line) {
+        report(number, "Texto fuera de un campo.");
+      }
     }
   }
   if (fence) report(question.line, "Hay un bloque de código sin cerrar.");
@@ -618,13 +722,15 @@ async function validateContribution() {
   actions.forEach(id => { $(id).disabled = true; });
   $("output").value = "";
   $("warnings").replaceChildren();
-  const input = $("input").value.trim();
-  if (!input) {
+  const input = $("input").value;
+  if (!input.trim()) {
     $("validation").textContent = "Introduce las preguntas para validarlas.";
     return;
   }
   $("validation").textContent = "Validando…";
-  const canonical = /^\s*(?:@[a-z]+:|[PT]:)/m.test(input) && !/^\s*(?:ANSWER|RESPUESTA)\s*:/im.test(input);
+  const canonical = /^\s*(?:@[a-z]+:|[PT]:)/m.test(input) &&
+    !/^\s*(?:ANSWER|RESPUESTA)\s*:/im.test(input) &&
+    !/(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*\s*$/im.test(input);
   const parsed = parseBank(input, !canonical);
   const metadata = parsed.metadata;
   const year = $("year").value.trim() || metadata.curso || "";

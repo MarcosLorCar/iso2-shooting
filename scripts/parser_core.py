@@ -15,6 +15,8 @@ ID = re.compile(r"[A-Z0-9]+(?:\s*-\s*L\d+)?\s*-\s*Q\d+", re.I)
 BRACKET_ID = re.compile(r"^\[([^\]\n]+)\]\s*")
 NOISE = re.compile(r"^pregunta\s*:\s*", re.I)
 AIKEN_OPTION = re.compile(r"^([a-h])[.):]\s*(.*)$", re.I)
+INLINE_ANSWER = re.compile(r"\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s*$", re.I)
+INLINE_OPTION_MARKER = re.compile(r"(^|\s)([a-h])([.):])(?=\s)", re.I)
 
 
 @dataclass
@@ -135,6 +137,68 @@ def validate_questions(questions, seen=None, source="", strict_dupes=False):
     return diagnostics
 
 
+def split_inline_aiken(raw, next_letter="a", next_line="", has_options=False):
+    line = raw.strip()
+    if not line:
+        return [raw]
+    answer_match = INLINE_ANSWER.search(line)
+    trailing_answer = answer_match[1].strip() if answer_match and answer_match.start() > 0 else ""
+    body = line[:answer_match.start()].rstrip() if trailing_answer else line
+
+    candidates = [
+        (match.start() + len(match[1]), match[2].lower(), match[2].isupper(), match[3])
+        for match in INLINE_OPTION_MARKER.finditer(body)
+    ]
+    best = None
+    start_letters = ("a",) if next_letter == "a" else ("a", next_letter)
+    for start_ch in start_letters:
+        for sep in (".", ")", ":"):
+            for is_upper in (True, False):
+                filtered = [c for c in candidates if c[2] == is_upper and c[3] == sep]
+                starts = [i for i, c in enumerate(filtered)
+                          if c[1] == start_ch and (start_ch == "a" or c[0] == 0)]
+                for si in reversed(starts):
+                    seq = [filtered[si]]
+                    expected = ord(start_ch) + 1
+                    for c in filtered[si + 1:]:
+                        if ord(c[1]) == expected:
+                            seq.append(c)
+                            expected += 1
+                    if len(seq) >= 2:
+                        if best is None or len(seq) > len(best):
+                            best = seq
+                        break
+
+    if best:
+        if best[0][0] > 0:
+            wide_gap = bool(re.search(r"(?:\t| {2,})$", body[:best[0][0]]))
+            if not trailing_answer and not wide_gap:
+                best = None
+        elif not trailing_answer:
+            next_opt = AIKEN_OPTION.fullmatch(next_line)
+            if next_opt and next_opt[1].lower() == best[1][1]:
+                best = None
+
+    if trailing_answer and not best and not has_options and not AIKEN_OPTION.fullmatch(body):
+        trailing_answer = ""
+    if not best and not trailing_answer:
+        return [raw]
+
+    parts = []
+    if best:
+        prefix = body[:best[0][0]].strip()
+        if prefix:
+            parts.append(prefix)
+        for idx, (pos, _, _, _) in enumerate(best):
+            end = best[idx + 1][0] if idx + 1 < len(best) else len(body)
+            parts.append(body[pos:end].strip())
+    elif body:
+        parts.append(body)
+    if trailing_answer:
+        parts.append(trailing_answer)
+    return parts
+
+
 def _parse(text, aiken):
     result = ParseResult()
     topic = "General"
@@ -171,77 +235,102 @@ def _parse(text, aiken):
             previous = current.options[target]
             current.options[target] = previous + ("\n" if previous else "") + raw
 
-    for number, raw in enumerate(text.removeprefix("\ufeff").splitlines(), 1):
-        line = raw.strip()
-        if fence:
-            append(raw)
-            if re.fullmatch(r"`{%d,}" % fence, line):
-                fence = None
-            continue
-        if current and target:
-            open_fence(line)
+    raw_lines = text.removeprefix("\ufeff").splitlines()
+    next_nonempty = [""] * len(raw_lines)
+    if aiken:
+        upcoming = ""
+        for index in range(len(raw_lines) - 1, -1, -1):
+            next_nonempty[index] = upcoming
+            stripped = raw_lines[index].strip()
+            if stripped:
+                upcoming = stripped
+
+    for index, raw in enumerate(raw_lines):
+        number = index + 1
+        if aiken and not fence:
+            if current and current.options:
+                last_key = next(reversed(current.options))
+                next_letter = chr(ord(last_key) + 1) if last_key < "h" else "a"
+            else:
+                next_letter = "a"
+            segments = split_inline_aiken(raw, next_letter, next_nonempty[index],
+                                          bool(current and current.options))
+        else:
+            segments = (raw,)
+        for segment in segments:
+            line = segment.strip()
             if fence:
-                append(raw)
+                append(segment)
+                if re.fullmatch(r"`{%d,}" % fence, line):
+                    fence = None
                 continue
-        if not aiken and line.startswith("%"):
-            result.comments.append(line[1:].strip())
-            continue
-        if not aiken and line.startswith("@"):
-            key, colon, value = line[1:].partition(":")
-            if colon and key.strip() in DIRECTIVES and not current and not result.questions:
-                result.metadata[key.strip()] = value.strip()
-            else:
-                error("invalid_directive", number, f"Unexpected directive: {line}")
-            continue
-        if not aiken and (line.startswith("T:") or line == "---"):
-            finish()
-            if line.startswith("T:"):
-                topic = normalize_topic(line[2:].strip()) or "General"
-            continue
-        if not aiken and line.startswith("P:"):
-            finish()
-            identifier, prompt = split_prompt(line[2:])
-            current = Question(prompt, topic=topic, id=identifier, line=number)
-            target = "prompt"
-            open_fence(prompt)
-            continue
-        option = option_pattern.fullmatch(line)
-        answer = answer_pattern.fullmatch(line)
-        if option or answer or (not aiken and line.startswith("E:")):
-            if current is None:
-                error("orphan_field", number, f"Question field without a prompt: {line}")
+            if current and target:
+                open_fence(line)
+                if fence:
+                    append(segment)
+                    continue
+            if not aiken and line.startswith("%"):
+                result.comments.append(line[1:].strip())
                 continue
-            if option:
-                target = option[1].lower()
-                if target in current.options:
-                    error("duplicate_option", number, f"Repeated option {target}")
-                current.options[target] = option[2]
-                open_fence(option[2])
-            elif answer:
-                if current.answer:
-                    error("duplicate_answer", number, "Repeated answer")
-                current.answer = ",".join(letter.strip().lower() for letter in answer[1].split(","))
-                target = ""
-                if aiken:
+            if not aiken and line.startswith("@"):
+                key, colon, value = line[1:].partition(":")
+                if colon and key.strip() in DIRECTIVES and not current and not result.questions:
+                    result.metadata[key.strip()] = value.strip()
+                else:
+                    error("invalid_directive", number, f"Unexpected directive: {line}")
+                continue
+            if not aiken and (line.startswith("T:") or line == "---"):
+                finish()
+                if line.startswith("T:"):
+                    topic = normalize_topic(line[2:].strip()) or "General"
+                continue
+            if not aiken and line.startswith("P:"):
+                finish()
+                identifier, prompt = split_prompt(line[2:])
+                current = Question(prompt, topic=topic, id=identifier, line=number)
+                target = "prompt"
+                open_fence(prompt)
+                continue
+            option = option_pattern.fullmatch(line)
+            answer = answer_pattern.fullmatch(line)
+            if option or answer or (not aiken and line.startswith("E:")):
+                if current is None:
+                    error("orphan_field", number, f"Question field without a prompt: {line}")
+                    continue
+                if option:
+                    target = option[1].lower()
+                    if target in current.options:
+                        error("duplicate_option", number, f"Repeated option {target}")
+                    current.options[target] = option[2]
+                    open_fence(option[2])
+                elif answer:
+                    if current.answer:
+                        error("duplicate_answer", number, "Repeated answer")
+                    current.answer = ",".join(letter.strip().lower() for letter in answer[1].split(","))
+                    target = ""
+                    if aiken:
+                        finish()
+                else:
+                    current.explanation = line[2:].lstrip()
+                    target = "explanation"
+                    open_fence(current.explanation)
+                continue
+            has_id = bool(aiken and line and split_prompt(line, aiken=True)[0])
+            if aiken and line and (current is None or has_id):
+                if current is not None and not current.id and not current.options and not current.answer:
+                    current = None
+                else:
                     finish()
-            else:
-                current.explanation = line[2:].lstrip()
-                target = "explanation"
-                open_fence(current.explanation)
-            continue
-        if aiken and line and (current is None or
-                               (current.options and split_prompt(line, aiken=True)[0])):
-            finish()
-            identifier, prompt = split_prompt(line, aiken=True)
-            match = re.search(r"-\s*(L\d+)", identifier, re.I)
-            current = Question(prompt, topic=normalize_topic(match[1]) if match else "General",
-                               id=identifier, line=number)
-            target = "prompt"
-            open_fence(prompt)
-        elif current and target:
-            append(raw)
-        elif line:
-            error("unexpected_text", number, f"Unexpected text: {line}")
+                identifier, prompt = split_prompt(line, aiken=True)
+                match = re.search(r"-\s*(L\d+)", identifier, re.I)
+                current = Question(prompt, topic=normalize_topic(match[1]) if match else "General",
+                                   id=identifier, line=number)
+                target = "prompt"
+                open_fence(prompt)
+            elif current and target:
+                append(segment)
+            elif line:
+                error("unexpected_text", number, f"Unexpected text: {line}")
 
     if fence:
         error("unclosed_fence", current.line, "Unclosed fenced code block")

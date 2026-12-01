@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -41,6 +42,106 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(first.options, {"a": "Yes\n  continuing", "b": "No"})
         self.assertEqual((second.topic, second.answer), ("L21", "b"))
         self.assertEqual(core.question_group(first), "BC02")
+
+    def test_aiken_inline_options_and_section_headings(self):
+        sample = "\n".join([
+            "A04-L11-Q01: Incremental idea?   A. Small parts. B. All planned.   C. One risk.   D. Final only. ANSWER: A",
+            "",
+            "2º Term questions",
+            "",
+            "A04-L12-Q01: Which author?   A) Juran.   B) Deming.   C) Crosby.   D) Taguchi.   Answer: C",
+            "3º Unit",
+            "A04-L41-Q09: What is a mutant?",
+            "A. Small change.     B. No bugs.     C. Extra features.     D. Always fails.",
+            "Answer:  A ",
+            "A04-L51-Q01: Two per line?",
+            "A. First   B. Second",
+            "C. Third   D. Fourth   ANSWER: D",
+        ])
+        result = core.parse_aiken(sample)
+        self.assertEqual(result.diagnostics, [])
+        self.assertEqual(len(result.questions), 4)
+        self.assertEqual([(q.id, q.topic, q.line, q.answer) for q in result.questions], [
+            ("A04-L11-Q01", "L11", 1, "a"),
+            ("A04-L12-Q01", "L12", 5, "c"),
+            ("A04-L41-Q09", "L41", 7, "a"),
+            ("A04-L51-Q01", "L51", 10, "d"),
+        ])
+        self.assertEqual(result.questions[0].options, {
+            "a": "Small parts.", "b": "All planned.", "c": "One risk.", "d": "Final only.",
+        })
+        self.assertEqual(result.questions[1].prompt, "Which author?")
+        self.assertEqual(result.questions[2].options, {
+            "a": "Small change.", "b": "No bugs.", "c": "Extra features.", "d": "Always fails.",
+        })
+        self.assertEqual(result.questions[3].options, {
+            "a": "First", "b": "Second", "c": "Third", "d": "Fourth",
+        })
+
+    def test_aiken_inline_avoids_false_positives(self):
+        sample = "\n".join([
+            "A04-L11-Q01: Which is true regarding a) cohesion and b) coupling?",
+            "A. Plan A is better than Plan B. That is why.",
+            "B. Real second option.",
+            "ANSWER: B",
+            "A04-L41-Q13: For F.I.R.S.T. and (B or C), what does it mean in ANSWER: A",
+            "A. Option one.",
+            "B. Option two.",
+            "ANSWER: A",
+        ])
+        result = core.parse_aiken(sample)
+        self.assertEqual(result.diagnostics, [])
+        self.assertEqual(len(result.questions), 2)
+        self.assertEqual(result.questions[0].prompt, "Which is true regarding a) cohesion and b) coupling?")
+        self.assertEqual(result.questions[0].options["a"], "Plan A is better than Plan B. That is why.")
+        self.assertEqual(result.questions[1].prompt,
+                         "For F.I.R.S.T. and (B or C), what does it mean in ANSWER: A")
+
+        incomplete = core.parse_aiken("A04-L11-Q01: Missing options\nA04-L11-Q02: Valid\nA. One\nB. Two\nANSWER: A\n")
+        self.assertEqual({item.code for item in incomplete.errors}, {"too_few_options", "missing_answer"})
+        self.assertEqual(len(incomplete.questions), 2)
+
+    def test_web_parser_matches_python_on_aiken_edge_cases(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        sample = "\n".join([
+            "A04-L11-Q01: Single line?   A. One. B. Two.   C. Three.   D. Four. ANSWER: B",
+            "2º Term questions",
+            "A04-L41-Q09: Mutant?",
+            "A. Small change.     B. No bugs.     C. Extra.     D. Fails.",
+            "Answer: A",
+            "A04-L12-Q01: Choose a) cohesion and b) coupling?",
+            "A. Plan A beats Plan B. Indeed.",
+            "B. Real option B.",
+            "ANSWER: B",
+        ])
+        py_result = core.parse_aiken(sample)
+        app_js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+        snippet = app_js[app_js.index("const directives ="):app_js.index("async function hashStem(")]
+        runner = snippet + """
+const text = process.argv[1];
+const parsed = parseBank(text, true);
+console.log(JSON.stringify({
+  errors: parsed.errors,
+  questions: parsed.questions.map(q => ({
+    line: q.line,
+    id: q.identifier,
+    topic: q.topic,
+    prompt: q.stem.trim(),
+    options: Object.fromEntries(q.options.map(o => [o.key, o.text.trim()])),
+    answer: q.answers.join(","),
+  })),
+}));
+"""
+        out = subprocess.check_output([node, "-e", runner, sample], text=True)
+        js_result = json.loads(out)
+        self.assertEqual(js_result["errors"], [])
+        self.assertEqual(js_result["questions"], [
+            {"line": q.line, "id": q.id, "topic": q.topic, "prompt": q.prompt,
+             "options": q.options, "answer": q.answer}
+            for q in py_result.questions
+        ])
 
     def test_canonical_round_trip(self):
         source = """% Fuente: example

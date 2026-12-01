@@ -465,15 +465,31 @@ function renderQuestion(focus = false) {
       const answer = question.answers.includes(option.key);
       choice.disabled = true;
       if (answer || marked) {
-        choice.classList.add(answer ? "correct" : "incorrect");
-        choice.setAttribute("aria-label", `${letters[index]}) ${option.text} · ${answer ? "correcta" : "incorrecta"}`);
+        const cls = answer ? "correct" : "incorrect";
+        choice.classList.add(cls);
+        const badge = element("span", answer ? (marked ? "✓ Tu respuesta" : "✓ Correcta") : "✗ Tu respuesta");
+        badge.className = `option-badge ${cls}`;
+        choice.append(badge);
+        choice.setAttribute("aria-label", `${letters[index]}) ${option.text} · ${answer ? "correcta" : "tu respuesta, incorrecta"}`);
       }
     }
     return choice;
   }));
-  $("feedback").textContent = question.checked
-    ? (correct(question) ? "Respuesta correcta." : "Respuesta incorrecta. Las opciones correctas están resaltadas.")
-    : (question.answers.length > 1 ? "Puedes marcar varias opciones." : "");
+  const fb = $("feedback");
+  fb.className = "";
+  if (question.checked) {
+    const ok = correct(question);
+    const rightLabels = question.options
+      .map((option, index) => (question.answers.includes(option.key) ? `${letters[index]})` : null))
+      .filter(Boolean)
+      .join(", ");
+    fb.className = ok ? "feedback-ok" : "feedback-ko";
+    fb.textContent = ok
+      ? "✓ ¡Respuesta correcta!"
+      : `✗ Respuesta incorrecta · La correcta era ${rightLabels}`;
+  } else {
+    fb.textContent = question.answers.length > 1 ? "Puedes marcar varias opciones." : "";
+  }
   format($("explanation"), question.checked ? question.explanation : "");
   $("previous").disabled = session.index === 0;
   $("clear").disabled = question.checked || !question.marked.size;

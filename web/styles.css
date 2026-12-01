@@ -60,14 +60,22 @@ textarea { display: block; resize: vertical; font: .9rem/1.45 ui-monospace, mono
 .quiz-header :is(h1, h2) { margin: 0; }
 #timer, #grade { font-variant-numeric: tabular-nums; font-weight: 700; }
 #grade { font-size: 2rem; }
-.options button { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .5rem; text-align: left; }
+.options button { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: baseline; gap: .5rem; text-align: left; }
 .options button:disabled { opacity: 1; }
-.correct { background: var(--tint); border-color: var(--accent); }
-.incorrect { background: var(--error-bg); border-color: var(--error); }
+.options button.correct, .question-grid button.correct { background: var(--tint); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.options button.incorrect, .question-grid button.incorrect { background: var(--error-bg); border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.option-badge { font-size: .82rem; font-weight: 700; white-space: nowrap; padding: .1rem .45rem; border-radius: 999px; }
+.option-badge.correct { color: var(--accent); background: var(--panel); border: 1px solid var(--accent); }
+.option-badge.incorrect { color: var(--error); background: var(--panel); border: 1px solid var(--error); }
+#feedback { margin-top: .85rem; }
+#feedback:empty { display: none; }
+#feedback.feedback-ok, #feedback.feedback-ko { padding: .6rem .85rem; border-radius: .45rem; font-weight: 650; border: 1px solid; }
+#feedback.feedback-ok { background: var(--tint); border-color: var(--accent); color: var(--accent); }
+#feedback.feedback-ko { background: var(--error-bg); border-color: var(--error); color: var(--error); }
 .quiz-actions { margin-top: 1rem; }
 .question-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: .35rem; }
 .question-grid button { padding: .25rem; }
-.question-grid [aria-current] { box-shadow: inset 0 0 0 1px var(--accent); }
+.question-grid [aria-current] { outline: 2px solid var(--ink); outline-offset: 1px; }
 .formatted { white-space: pre-wrap; }
 .code-block { display: block; margin: .65rem 0; padding: .7rem; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: .4rem; white-space: pre; }
 code { font: .92em ui-monospace, monospace; }

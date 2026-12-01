@@ -1,0 +1,1231 @@
+@titulo: ISO II (2026-27) — Grupo A02
+@curso: 2026-27
+@grupo: A02
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L03
+
+P: [A02-L3-Q01] According to ISO 9000, what is quality?
+a) The absence of any defect in the source code of the system.
+b) The extent to which a set of inherent characteristics meets requirements.
+c) The economic loss that a product provokes to society from the time of its issue.
+d) The satisfaction of the development team with its own work.
+R: b
+---
+
+P: [A02-L3-Q02] Which author defines quality as "fitness for use"?
+a) Crosby.
+b) Deming.
+c) Taguchi.
+d) Juran.
+R: d
+---
+
+P: [A02-L3-Q03] What is the quality policy of an organization?
+a) The global intentions and orientation of an organization relative to quality, as expressed by the top management.
+b) The list of test cases used to check the quality of each release.
+c) The set of quality characteristics selected for the software product.
+d) The plan that describes the dates of the quality audits of the project.
+R: a
+---
+
+P: [A02-L3-Q04] What is the difference between a preventive action and a corrective action?
+a) A preventive action fixes a non-conformity already detected and a corrective action fixes the defects reported by the users.
+b) A preventive action is applied to the source code and a corrective action is applied to the documentation.
+c) A preventive action fixes the root cause of a potential non-conformity, while a corrective action fixes the root cause of a detected non-conformity.
+d) Both are the same, but the corrective action is only used in agile methodologies.
+R: c
+---
+
+P: [A02-L3-Q05] In the ISO 25000 family (SQuaRE), which standard provides the quality model for the software product?
+a) ISO 25040.
+b) ISO 25010.
+c) ISO 33000.
+d) ISO 12207.
+R: b
+---
+
+P: [A02-L3-Q06] According to the lesson, what is susceptible to "have quality" and with which reference models is it evaluated?
+a) Only the software products, evaluated with ISO 33000 and CMMI.
+b) Only the development processes, evaluated with ISO 25010 and ISO 25040.
+c) Only the maturity of the organization, evaluated with ISO 9001.
+d) Products, evaluated with ISO 25010/25040, and processes, evaluated with ISO 33000/CMMI.
+R: d
+---
+
+P: [A02-L3-Q07] What is the intuitive meaning of maturity in the context of software process quality?
+a) The organization executes broader capabilities with progressively higher quality and control.
+b) The organization always delivers the software on the agreed date.
+c) The organization has a large number of developers working on the project.
+d) The organization uses the most recent programming languages and tools.
+R: a
+---
+
+P: [A02-L3-Q08] In a capability assessment, what is the scope of the evaluation?
+a) The overall organization, including all its departments.
+b) Only the source code of the system under development.
+c) A specific process, such as Requirements Management or Project Planning.
+d) Only the customers that contract the software product.
+R: c
+---
+
+P: [A02-L3-Q09] What is the scope of a maturity assessment?
+a) A single process of the organization.
+b) A single project phase of the software life cycle.
+c) One deliverable of the configuration baseline.
+d) The overall organization (department, project, etc.).
+R: d
+---
+
+P: [A02-L3-Q10] How is the overall maturity level of an organization obtained from the capability levels of its processes?
+a) It is the average of the capability levels of all the evaluated processes.
+b) It is the highest level reached by ALL the evaluated processes.
+c) It is the level of the process with the highest business value.
+d) It is the level assigned by the customer in the acceptance test.
+R: b
+---
+
+P: [A02-L3-Q11] Which are the four principles on which the goals of process improvement are grounded?
+a) Design the process, document the process, audit the process and certify the process.
+b) Plan the process, estimate the process, sell the process and maintain the process.
+c) Define the process, measure the process, control the process and improve the process.
+d) Analyse the process, test the process, review the process and release the process.
+R: c
+---
+
+P: [A02-L3-Q12] Which artefact provides a framework of best practices for the different processes (e.g., ISO 12207 or CMMI-DEV)?
+a) The Process Reference Model.
+b) The Assessment Model.
+c) The Process Improvement Model.
+d) The Configuration Management Plan.
+R: a
+---
+
+P: [A02-L3-Q13] Which artefact enables assessing and benchmarking the process capability and the maturity of the organization (e.g., ISO 15504, SCAMPI, CBA-IPI)?
+a) The Reference Architecture.
+b) The Process Reference Model.
+c) The Testing Plan.
+d) The Assessment Model.
+R: d
+---
+
+P: [A02-L3-Q14] What is the purpose of a Process Improvement Model?
+a) To define the technical architecture of the software product.
+b) To establish mechanisms to continuously enhance process capability beyond baseline performance.
+c) To describe the functional requirements agreed with the customers.
+d) To identify the configuration items of a release.
+R: b
+---
+
+P: [A02-L3-Q15] What does the acronym CMMI stand for?
+a) Capability Management Maturity Index.
+b) Common Model for Maturity Integration.
+c) Capability Maturity Model Integration.
+d) Capability Measurement Model for Industry.
+R: c
+---
+
+P: [A02-L3-Q16] Which statement about the ISO/IEC 33000 family is correct?
+a) It is a framework for process assessment that supersedes and extends ISO/IEC 15504.
+b) It is a reference model that replaces the CMMI constellations.
+c) It is a Spanish regulation for the certification of software products.
+d) It is a life cycle model based on the waterfall approach.
+R: a
+---
+
+P: [A02-L3-Q17] Which of the following is one of the purposes of the ISO/IEC 33000 family for an organization?
+a) To define the source code coverage criteria of the unit tests.
+b) To measure the size of the software in lines of code.
+c) To generate the mutants used in mutation testing.
+d) To understand the current state of its internal processes.
+R: d
+---
+
+P: [A02-L3-Q18] In the ISO 33000 assessment model, which level corresponds to a process that is implemented and achieves its goals?
+a) Level 0 – Incomplete.
+b) Level 1 – Performed.
+c) Level 3 – Established.
+d) Level 5 – Optimizing.
+R: b
+---
+
+P: [A02-L3-Q19] What characterizes a Level 2 "Managed" process in ISO 33000?
+a) The process is not well implemented, or it fails when it is executed.
+b) The process is defined according to a standard model.
+c) The process is managed and the work products are established, controlled and maintained.
+d) The process is continuously improved to fulfil key business goals.
+R: c
+---
+
+P: [A02-L3-Q20] Which describes a Level 4 "Predictable" process in ISO 33000?
+a) The process is executed under the pre-established limits.
+b) The process is defined according to a standard model.
+c) The process only achieves its goals occasionally.
+d) The process is not implemented at all.
+R: a
+---
+
+P: [A02-L3-Q21] Which level of the ISO 33000 model states that the process is continuously improved to fulfil key business goals?
+a) Level 1 – Performed.
+b) Level 3 – Established.
+c) Level 4 – Predictable.
+d) Level 5 – Optimizing.
+R: d
+---
+
+P: [A02-L3-Q22] What is the MMIS 2.0 AENOR-AQCLab model?
+a) An assessment and improvement model of processes defined by AENOR for the Ibero-American software industry.
+b) A CMMI constellation focused on the acquisition of software products.
+c) A testing methodology based on the Given-When-Then pattern.
+d) A version control model based on the Git Flow branching strategy.
+R: a
+---
+
+P: [A02-L3-Q23] Which of the following is a characteristic of the MMIS 2.0 model?
+a) It is oriented to large corporations, requiring a very high investment of money and time.
+b) It is oriented to SMEs and small development groups, with less bureaucracy and a shorter-term return on investment.
+c) It forbids the use of any reference model such as ISO 12207.
+d) It only evaluates the capability of the testing process.
+R: b
+---
+
+
+T: L04
+
+P: [A02-L4-Q01] In testing management, what is an error?
+a) A deviation regarding the expected behaviour of the system detected by the users.
+b) A set of input values with their expected results.
+c) A mistake made by a person, in this context a software engineer.
+d) An agent that decides if a program behaves adequately.
+R: c
+---
+
+P: [A02-L4-Q02] What is a failure in the context of software testing?
+a) A deviation regarding the expected, required behaviour of the system, detected by the users.
+b) A mistake made by a person during any development activity.
+c) The set of pre-conditions needed to execute a test case.
+d) An error in the source code that is only perceived by the testers.
+R: a
+---
+
+P: [A02-L4-Q03] Which of the following elements are part of a test case?
+a) Only the input values and the source code of the unit under test.
+b) The mutants generated from the original program and the equivalent mutants.
+c) The list of defects found and the effort invested in testing.
+d) Input values, pre-conditions for execution, expected results and post-conditions after execution.
+R: d
+---
+
+P: [A02-L4-Q04] What is a test suite?
+a) A single test case with a very high number of input values.
+b) One or more test cases with common data and purpose, executed all together.
+c) The set of source code statements covered by the tests.
+d) The document that describes the modules that are convenient to test.
+R: b
+---
+
+P: [A02-L4-Q05] What is an oracle in software testing?
+a) A tool that generates the mutants from the original program.
+b) The input data set used to execute the unit under test.
+c) An agent (human or machine) that decides if a program behaves adequately for a given data set, providing a "pass" or "failure" verdict.
+d) The part of the source code that is not covered by the test suite.
+R: c
+---
+
+P: [A02-L4-Q06] How must the goal of detecting failures be understood?
+a) As a destructive task aimed at finding failures.
+b) As a constructive task whose purpose is to prove that the program works well.
+c) As a task that only the customer can perform.
+d) As a task that replaces the requirements analysis.
+R: a
+---
+
+P: [A02-L4-Q07] What does the MINIMAX function mean in testing management?
+a) Maximize the number of test cases and minimize the number of developers.
+b) Maximize the size of the test suite and minimize the coverage required.
+c) Maximize the documentation and minimize the source code written.
+d) Maximize the test effectiveness (number of defects found) and minimize the time invested in testing.
+R: d
+---
+
+P: [A02-L4-Q08] Which statement describes black box (functional) tests?
+a) The internal structure of the program is known and the executed parts are taken into account.
+b) Only the inputs and outputs are known, the program is executed with a set of input data and the output is compared with the expected data.
+c) They can only be applied with the statement coverage criterion.
+d) They are always executed by the customer who contracted the software.
+R: b
+---
+
+P: [A02-L4-Q09] Which statement describes white box (structural) tests?
+a) They only check the behaviour of the system with its environment.
+b) They do not require knowing the source code of the program.
+c) The internal structure of the program is known, so the parts executed during testing (coverage) are taken into account.
+d) They are the only tests that the customer can execute.
+R: c
+---
+
+P: [A02-L4-Q10] Which testing level checks that the test units work well once they are joined with other classes?
+a) Integration tests.
+b) Unit tests.
+c) Acceptance tests.
+d) Regression tests.
+R: a
+---
+
+P: [A02-L4-Q11] Which testing level is executed by the customer who contracted the software production?
+a) Unit tests.
+b) Integration tests.
+c) System tests.
+d) Acceptance tests.
+R: d
+---
+
+P: [A02-L4-Q12] Which of the following is NOT a subtype of system tests?
+a) Security test.
+b) Stress test.
+c) Unit test.
+d) Performance test.
+R: c
+---
+
+P: [A02-L4-Q13] In object-oriented programming, which element is usually assumed to be the test unit?
+a) The class.
+b) The whole subsystem.
+c) The package of the application.
+d) The database schema.
+R: a
+---
+
+P: [A02-L4-Q14] What does the degree of coverage measure?
+a) The number of defects found by the test suite.
+b) The degree in which certain parts of the system have been subject to test.
+c) The time invested in designing the test cases.
+d) The number of testers assigned to the project.
+R: b
+---
+
+P: [A02-L4-Q15] When is the statement coverage criterion satisfied?
+a) When every decision is evaluated to true and false at least once.
+b) When the whole truth table of the decision is considered.
+c) When every condition is evaluated to true and false at least once.
+d) When every program statement is analysed at least once.
+R: d
+---
+
+P: [A02-L4-Q16] When is the decision coverage criterion satisfied?
+a) When every decision is evaluated to true and false at least once.
+b) When every program statement is executed.
+c) When every pair of values of two parameters is visited at least once.
+d) When every mutant is killed by the test suite.
+R: a
+---
+
+P: [A02-L4-Q17] Which coverage criterion requires that the whole truth table of the decision is considered?
+a) Statement coverage.
+b) Decision coverage.
+c) Multiple condition coverage (MCC).
+d) Modified condition/decision coverage (MC/DC).
+R: c
+---
+
+P: [A02-L4-Q18] Which statement about the conditions/decision coverage (DCC) is correct?
+a) Satisfying the conditions coverage automatically implies satisfying the decision coverage.
+b) Satisfying one coverage criterion does not automatically imply satisfying the other.
+c) It is identical to the multiple condition coverage.
+d) It only applies to black box tests.
+R: b
+---
+
+P: [A02-L4-Q19] What does the equivalence partitioning technique do?
+a) It selects only the values located at the boundaries of the input domain.
+b) It randomly combines the values of the parameters to build test cases.
+c) It modifies the source code to generate mutants.
+d) It divides the input domain of every parameter into disjoint sets (equivalence classes), assuming the program behaves in the same way for any value of a class.
+R: d
+---
+
+P: [A02-L4-Q20] What is the difference between the light and the heavy variants of the boundary value strategy?
+a) The light variant takes values of the current and the adjacent class; the heavy variant also takes the next and previous values to the boundary ones.
+b) The light variant uses white box tests; the heavy variant uses black box tests.
+c) The light variant is applied to outputs; the heavy variant is applied to inputs.
+d) The light variant requires the whole truth table; the heavy variant does not.
+R: a
+---
+
+P: [A02-L4-Q21] On what is the error-guessing technique based?
+a) On the automatic generation of test cases in polynomial time.
+b) On the full combination (cartesian product) of all the input values.
+c) On the experience of the test engineer, who intuitively selects specific values where a failure is suspected.
+d) On the measurement of the statement coverage of the program.
+R: c
+---
+
+P: [A02-L4-Q22] Which combination strategy states that every interesting value must be used at least in one test case?
+a) All combinations.
+b) Each choice (each use).
+c) Pairwise.
+d) Anti-random.
+R: b
+---
+
+P: [A02-L4-Q23] Which combination strategy requires that every pair of values of any two parameters is visited at least once?
+a) Each choice.
+b) All combinations.
+c) Random.
+d) Pairwise.
+R: d
+---
+
+P: [A02-L4-Q24] In the anti-random combination strategy, how is the difference between test cases computed?
+a) By means of the Hamming distance between the binary code of the test cases.
+b) By means of the cartesian product of the parameters.
+c) By the number of equivalence classes covered.
+d) By the effort invested in each test case.
+R: a
+---
+
+P: [A02-L4-Q25] Which of the following is one of the two-fold goals of mutation testing?
+a) To reduce the number of test cases to zero.
+b) To generate automatically the requirements of the system.
+c) To assess the quality of the existing test suites.
+d) To replace the acceptance tests executed by the customer.
+R: c
+---
+
+P: [A02-L4-Q26] How is the mutation score computed in mutation testing?
+a) As the ratio between total mutants and killed mutants.
+b) As the ratio between killed mutants and the total mutants minus the equivalent mutants.
+c) As the ratio between equivalent mutants and total mutants.
+d) As the ratio between the test cases and the statements of the program.
+R: b
+---
+
+P: [A02-L4-Q27] Which of the following is a disadvantage of mutation testing?
+a) It does not allow improving the test suite.
+b) It can only be applied to black box tests.
+c) It removes the need of having a test suite.
+d) It is expensive in time and requires modifying the source code, so it is white box testing.
+R: d
+---
+
+P: [A02-L4-Q28] Which pattern is usually used to define the features in BDD (Behaviour-Driven Development)?
+a) Given-When-Then.
+b) Plan-Do-Check-Act.
+c) Define-Measure-Control-Improve.
+d) Inception-Elaboration-Construction-Transition.
+R: a
+---
+
+P: [A02-L4-Q29] What is the main characteristic of TDD (Test-Driven Development)?
+a) The tests are written after the system is deployed in production.
+b) The customer writes all the tests without any support from the developers.
+c) The design and creation of the software starts from the tests, which favours low dependency coupling.
+d) The tests are only defined at the acceptance level.
+R: c
+---
+
+P: [A02-L4-Q30] What is the main difference between BDD and TDD?
+a) BDD does not use any kind of test.
+b) BDD works at a higher abstraction level than TDD.
+c) TDD can only be used in waterfall projects.
+d) BDD replaces the developer by the customer during the implementation.
+R: b
+---
+
+
+T: L11
+
+P: [A02-L11-Q01] Which is the main difference between an artefact and a process on the software life cycle?
+a) A process is the tangible result while the artefact is the activity that leads to a product.
+b) The process only exists in spiral models while the artefact is in waterfall models.
+c) A process is an activity or a set of activities that transform input into outputs while an artefact is a tangible product.
+d) Processes are the requirements to obtain a task, and artefacts say how to develop those tasks.
+R: c
+---
+
+P: [A02-L11-Q02] Which model is identified because of not entering another step before the previous one has finished?
+a) Incremental model.
+b) Spiral model.
+c) Agile model.
+d) Waterfall model.
+R: d
+---
+
+P: [A02-L11-Q03] You are developing software, but you are not clear about customer requirements. Which life cycle model would you use?
+a) Incremental model.
+b) Spiral model.
+c) Waterfall model.
+d) Testing model.
+R: b
+---
+
+P: [A02-L11-Q04] What is the main difference between a life-cycle model and a process model?
+a) Life-cycle models define the order to be followed for developing software, and process models define other important processes, furthermore the productive ones.
+b) Life-cycle models are only used on waterfall models while process models are used on spiral models.
+c) A life-cycle model is used for source code while a process model defines which program language must be used.
+d) Both models are the same, but each one has its own way for developing software.
+R: a
+---
+
+P: [A02-L11-Q05] Which of these options better describes the responsible use of AI during software development?
+a) Generating code from natural language prompts and deploying it directly.
+b) Use AI as a collaborative tool to maintain human oversight and rigorous review.
+c) Eliminate all human developers and replace them with AI agents for discarding human error.
+d) Develop software only with humans and if there is any error use AI to correct it, so there will no longer be any human error.
+R: b
+---
+
+P: [A02-L11-Q06] Which of these definitions describe a process?
+a) Product used as input or generated as an output.
+b) Individual or organization having a right, share, claim or interest in a system or in its possession or in characteristics that meet their needs and expectations.
+c) Stated ways in which activities must be followed.
+d) Set of interrelated or interacting activities which transform inputs into outputs.
+R: d
+---
+
+P: [A02-L11-Q07] Which one of the following options is an advantage of the Waterfall life cycle model?
+a) It requires a large involvement of end users.
+b) It is very useful in software migration projects from legacy environments.
+c) The results are usually very positive and valuable.
+d) It takes into account risk management and quality requirements.
+R: b
+---
+
+P: [A02-L11-Q08] Which one of the following options is a disadvantage of the Spiral Model?
+a) Communication between the development team and end user is very difficult.
+b) It requires specialized managers.
+c) It is very difficult to establish milestones to determine if it is possible to go into the next cycle.
+d) It is harder to estimate the final cost of the overall project.
+R: c
+---
+
+P: [A02-L11-Q09] Which one of the following is a characteristic of Vibe Coding?
+a) Reactive development.
+b) Persistent context.
+c) Complete development process.
+d) Human validation and control.
+R: a
+---
+
+P: [A02-L11-Q10] Which one of the following is not a common element of a spec?
+a) Objectives.
+b) Business rules.
+c) Risk management decisions.
+d) Constraints.
+R: c
+---
+
+P: [A02-L11-Q11] How is software properly developed?
+a) Like a professional team, with code and fix approach.
+b) Coworking always with workmates and using the waterfall life cycle.
+c) Dividing the work in groups: One person codes, another writes documentation, another commits and push.
+d) By following: Requirements > Requirements Analysis > Design > Coding > Testing > Working Software.
+R: d
+---
+
+P: [A02-L11-Q12] What term describes anyone with interest/rights in the system?
+a) Administrator.
+b) Stakeholder.
+c) Worker.
+d) Client.
+R: b
+---
+
+P: [A02-L11-Q13] Which life cycle model is most appropriate for a problem that is well-understood from the start and highly structured such as programming fundamentals projects?
+a) Incremental model.
+b) Vibe-coding model.
+c) Waterfall model.
+d) Spiral model.
+R: c
+---
+
+P: [A02-L11-Q14] Which of the following attributes are desirable characteristic for a methodology?
+a) Existence of predefined rules, total coverage of the development cycle, intermediate verifications, effective Communications.
+b) Easy training, CASE tools, always up to date software, incremental life cycle.
+c) Maintenance support, objected oriented languages, AI support, improvement of development processes.
+d) Existence of predefined rules, CASE tools, incremental life cycle, maintenance support.
+R: a
+---
+
+P: [A02-L11-Q15] Which AI methodology suits best for: Structures AI-assisted software development around explicit, persistent, and verifiable specifications?
+a) Vibe-coding.
+b) SDD.
+c) AI-DLC.
+d) Agentic SE.
+R: b
+---
+
+P: [A02-L11-Q16] What are some standards/tools used in AI4SE?
+a) ISO/IEC 42001, 5259-2, 25059.
+b) Python, C, C++.
+c) Visual Paradigm, Eclipse.
+d) GitHub Copilot, EvoSuite.
+R: d
+---
+
+P: [A02-L11-Q17] Which of the following is the correct hierarchy of concepts in SE?
+a) A process is a set of interrelated or interacting activities, and an activity is a set of cohesive tasks.
+b) An activity is a set of interrelated or interacting tasks, which are sets of coherent processes.
+c) A process is a list of tasks, where each has a process.
+d) A task is composed of interrelated or interacting processes, and a process is a set of activities.
+R: a
+---
+
+P: [A02-L11-Q18] What are the 3 generic steps?
+a) Life cycle models, abstract models, development process.
+b) Life cycle models, waterfall model, incremental models.
+c) Life cycle models, process models, development methodologies.
+d) Spiral models, incremental models, waterfall model.
+R: c
+---
+
+P: [A02-L11-Q19] What do we have to use to produce software products with the highest possible level of quality?
+a) A framework.
+b) A productive process.
+c) A development methodology.
+d) An incremental model.
+R: b
+---
+
+P: [A02-L11-Q20] What is the definition of stakeholder?
+a) An organization that runs the company.
+b) Individual or organization having a right, share, claim or interest in a system or in its possession of characteristics that meet their needs and expectations.
+c) Individual or organization having a right, share, claim or interest in a system or in its possession of characteristics that don’t meet their needs and expectations but give them a monetary benefit.
+d) Person that has an interview to ask for the queries of the project.
+R: b
+---
+
+P: [A02-L11-Q21] In a waterfall model at the end of each stage we have to:
+a) Share the different problems of the stage.
+b) Share the project with the stakeholders.
+c) Generate the corresponding documentation.
+d) Pass the software to the AI to fix bugs.
+R: c
+---
+
+P: [A02-L11-Q22] What is the process	model NOT used for?
+a) Define the priorities and objectives of improvement.
+b) As a guide to the improvement.
+c) Define the priorities of the stakeholders.
+d) Define a common language.
+R: c
+---
+
+P: [A02-L11-Q23] Which of these isn’t a desirable characteristic in a SE methodology?
+a) Effective Communications.
+b) Existence of predefined rules.
+c) Maintenance support.
+d) Harsh training.
+R: d
+---
+
+P: [A02-L11-Q24] What concept is described as a set of philosophies, stages, procedures, rules, techniques, tools, documentation, and training concern that are to be used by Information Systems Developers?
+a) Software engineering.
+b) Development methodology.
+c) Systems architecture.
+d) AI4SE.
+R: b
+---
+
+P: [A02-L11-Q25] Waterfall, Incremental and Spiral are examples of:
+a) Life cycle models.
+b) Process models.
+c) Development methodologies.
+d) Processes.
+R: a
+---
+
+P: [A02-L11-Q26] What is a task?
+a) Set of cohesive actions inside an activity that transforms inputs into outputs.
+b) Set of interrelated activities that help to achieve the results of a project.
+c) Action that must be followed in a fixed order to produce an artefact.
+d) Requirement, recommendation, or permissible action that helps to achieve the outcomes of a process.
+R: d
+---
+
+P: [A02-L11-Q27] How does the Incremental Model work?
+a) A stage can't start until the previous one is finished and documented.
+b) The system is built in small parts that are integrated to form the final system.
+c) The project is divided into cycles and risks are checked after each one.
+d) The system is built from prototypes until the client accepts one.
+R: b
+---
+
+P: [A02-L11-Q28] What are the four parts of the Spiral Model?
+a) Planning, Risk Analysis, Prototyping and Review.
+b) Planning, Risk Analysis, Engineering and Customer Evaluation.
+c) Definition, Risk Analysis, Development and Maintenance.
+d) Planning, Design, Engineering and Customer Evaluation.
+R: b
+---
+
+P: [A02-L11-Q29] Which one is a drawback of Vibe Coding?
+a) It is slow and not very flexible.
+b) It needs planning before starting.
+c) It depends on the AI's context.
+d) It needs explicit requirements.
+R: c
+---
+
+P: [A02-L11-Q30] Which one of the following is a disadvantage of the Waterfall model?
+a) It requires a large involvement of the end users.
+b) It is very hard to set milestones to go into the next cycle.
+c) It is not recommended for low-risk projects.
+d) You only get valuable results at the end of the project.
+R: d
+---
+
+
+T: L12
+
+P: [A02-L12-Q01] Which relation exists between Use Case-Driven and Architecture in the Unified Development Process (UDP)?
+a) Architecture strictly determines all use cases before any requirement begins.
+b) UCD specifies functional requirements, while Architecture provides the structural baseline.
+c) Using UCD removes the need of using Architecture.
+d) Architecture is only defined when all use cases are fully defined.
+R: b
+---
+
+P: [A02-L12-Q02] Which statement best describes the “Iterative and Incremental” nature of Unified Development Process?
+a) The project is divided into smaller sub-projects where each one delivers a functional software increment.
+b) Requirements are only stored in the first mini-project, preventing changes.
+c) This is a bad technique, as developers prefer doing all the work at once.
+d) Increments are produced in one phase of the project and iterations in another one.
+R: a
+---
+
+P: [A02-L12-Q03] In which phase we achieve a defined and validated baseline?
+a) Inception.
+b) Construction.
+c) Elaboration.
+d) Transition.
+R: c
+---
+
+P: [A02-L12-Q04] According to the agile manifesto, which of the following is not a core value?
+a) Individuals and interactions over processes and tools.
+b) Working software over comprehensive documentation.
+c) Following a plan over responding to changes.
+d) Customer collaboration over contract negotiation.
+R: c
+---
+
+P: [A02-L12-Q05] How can we determine if a user story is well-built in Agile/Scrum?
+a) It must be fully detailed with technical architecture and estimated in calendar months.
+b) The user defines well what want to do with a functional requirement to achieve a goal.
+c) It must cover the entire system in a single task to avoid splitting.
+d) It must be frozen at the beginning, to prevent future discussion or negotiation.
+R: b
+---
+
+P: [A02-L12-Q06] What are the 3 characteristics that define UDP?
+a) Iterative, Functional requirements driven, avoidance of cycles.
+b) Incremental, architecture dispersed, use case driven.
+c) Architecture centric, Use Case driven, Iterative and Incremental.
+d) Lineal, extensive documentation-based, minimalist.
+R: c
+---
+
+P: [A02-L12-Q07] How many phases is an UDP cycle composed of?
+a) 1.
+b) 4.
+c) 3.
+d) 2.
+R: b
+---
+
+P: [A02-L12-Q08] What is the milestone in the inception phase?
+a) System Architecture Baseline.
+b) Initial Working Capability.
+c) Product Delivery.
+d) Life cycle goals.
+R: d
+---
+
+P: [A02-L12-Q09] Which is the goal for the discipline of Requirements?
+a) Describe what the system must do and make possible an agreement between developers and the customers for the description.
+b) Domain model where the fundamentals of the application domain are displayed.
+c) The commercial release/version is packaged, distributed, and installed.
+d) Working is checked by analyzing several aspects: objects such as units or integration.
+R: a
+---
+
+P: [A02-L12-Q10] Which one is an artifact of the Design discipline?
+a) Vision.
+b) Use Cases Model.
+c) Domain Model.
+d) Data Model.
+R: d
+---
+
+P: [A02-L12-Q11] What does the Transition phase involve?
+a) Writing the first version of the use case model and estimating the project cost.
+b) Designing the system architecture and detailing most of the use cases.
+c) Adding more functionalities to the system until it becomes complete.
+d) Final integration and deployment, customer training, providing a helpline and support, and correcting defects found after delivery.
+R: d
+---
+
+P: [A02-L12-Q12] What type of methodology is Scrum?
+a) A software testing methodology.
+b) A software architecture methodology.
+c) A generic project management methodology.
+d) A requirements specification methodology.
+R: c
+---
+
+P: [A02-L12-Q13] Which is the MoSCoW classification used to assign value to a user story?
+a) MUST, SHOULD, COULD, WON'T.
+b) MAY, SHALL, CAN, WILL.
+c) MAXIMUM, MEDIUM, LOW, ZERO.
+d) MANDATORY, SIMPLE, COMPLEX, WAITING.
+R: a
+---
+
+P: [A02-L12-Q14] What does RADIT stand for in the UDP methodology?
+a) Risks, Architecture, Development, Integration, Tools.
+b) Requirements, Architecture, Deployment, Implementation, Tools.
+c) Roles, Analysis, Design, Iterations, Time.
+d) Requirements, Analysis, Design, Implementation, Testing.
+R: d
+---
+
+P: [A02-L12-Q15] Which graphic is used by the Scrum Team to track the work of every Sprint?
+a) Burn-Up graphic.
+b) Burn-Down graphic.
+c) Gantt chart.
+d) Use case diagram.
+R: b
+---
+
+P: [A02-L12-Q16] Which of the development philosophies are Iterative and Incremental?
+a) UDP is iterative, and Agile is incremental.
+b) Agile is iterative, and UDP is incremental.
+c) Agile is iterative and incremental, while UDP is only iterative.
+d) Both UDP and Agile are iterative and incremental.
+R: d
+---
+
+P: [A02-L12-Q17] User stories represent:
+a) User experiences.
+b) User complaints.
+c) User needs.
+d) User biographies.
+R: c
+---
+
+P: [A02-L12-Q18] At the end of an agile sprint, what should always result?
+a) Better teamwork.
+b) A finalized project.
+c) A deliverable with value.
+d) A more complex codebase.
+R: c
+---
+
+P: [A02-L12-Q19] Which of these is NOT a property of the Product Owner.
+a) Is responsible for assuring the ROI.
+b) Accepts or rejects work results.
+c) Defines the features of the product.
+d) Provides technical assistance.
+R: d
+---
+
+P: [A02-L12-Q20] What is the schema that each iteration follows in UDP?
+a) Analysis – Design – Coding – Testing.
+b) Design – Coding – Analysis – Testing.
+c) Testing – Design – Coding – Analysis.
+d) Design – Analysis – Coding – Testing.
+R: a
+---
+
+P: [A02-L12-Q21] Which one of the following is NOT a basic characteristic of the Unified Development Process (UDP)?
+a) Use case driven.
+b) Architecture centric.
+c) Documentation driven.
+d) Iterative and incremental.
+R: c
+---
+
+P: [A02-L12-Q22] Which are the four phases of each cycle in the Unified Development Process, in the correct order?
+a) Analysis, Design, Coding, Testing.
+b) Inception, Elaboration, Construction, Transition.
+c) Inception, Construction, Elaboration, Transition.
+d) Planning, Elaboration, Delivery, Maintenance.
+R: b
+---
+
+P: [A02-L12-Q23] Which Scrum role prioritizes the Product Backlog according to the market value and accepts or rejects the work results?
+a) Product Owner.
+b) Scrum Master.
+c) Development Team.
+d) Stakeholder.
+R: a
+---
+
+P: [A02-L12-Q24] Which of these options correctly describes the Daily Scrum Meeting?
+a) It is held after every sprint, lasts between 15 and 30 minutes, and reviews what went well and what did not.
+b) It is held once per sprint, it is informal, lasts 2 hours and shows a demo of the new features.
+c) It is held daily, lasts up to 1 hour, and its aim is to solve all the problems of the team.
+d) It is held daily, lasts less than 15 minutes, is done standing up and is not aimed at solving problems.
+R: d
+---
+
+P: [A02-L12-Q25] Which of the following statements about Scrum is correct?
+a) It prescribes specific engineering practices such as pair programming and TDD.
+b) It is a heavyweight methodology derived from the Unified Development Process.
+c) It is a generic project management methodology based on incremental iterations and coordination meetings.
+d) It is only valid for software projects with closed requirements.
+R: c
+---
+
+P: [A02-L12-Q26] Which use cases must be carried out first in UDP?
+a) Those that introduce more risks in the development.
+b) The simplest ones, to obtain results quickly.
+c) Those with the lowest estimated cost.
+d) Those that require the least architectural work.
+R: a
+---
+
+P: [A02-L12-Q27] How is the work structured in UDP?
+a) In phases; each phase is composed of several cycles, and each cycle has one iteration.
+b) In iterations; each iteration is composed of several phases and cycles.
+c) In cycles; each cycle is composed of several phases, and each phase can have one or several iterations.
+d) In sprints; each sprint is composed of four phases with a fixed duration.
+R: c
+---
+
+P: [A02-L12-Q28] Which of the following is an advantage of a controlled iterative process?
+a) The risk impact on the project is reduced to only one increment.
+b) It removes the need to collect user requirements.
+c) It guarantees that the requirements will never change.
+d) It allows all the phases to be executed at the same time.
+R: a
+---
+
+P: [A02-L12-Q29] Which of the following is a responsibility of the Scrum Master?
+a) Accept or reject the work results.
+b) Assure the return of the investment.
+c) Decide the dates of publication.
+d) Shield the team from external influences.
+R: d
+---
+
+P: [A02-L12-Q30] Who selects the User Stories that will be developed in the Sprint Backlog?
+a) The Product Owner.
+b) The Scrum Master.
+c) The Development Team.
+d) The stakeholders.
+R: c
+---
+
+
+T: L21
+
+P: [A02-L21-Q01] What is a codeline in configuration management?
+a) The creation of a new baseline from an existing version.
+b) Operational version of the system or a component that incorporates a specific subset of the capabilities that the final version must have.
+c) A set of versions of a software component and other configuration elements on which that component depends.
+d) Aggregation of work products that are designed to be integrated into the configuration control and are treated as simple entities in the associated processes.
+R: c
+---
+
+P: [A02-L21-Q02] What are deltas or increments in configuration management?
+a) Any increase generated after an iteration of the development.
+b) Specific type of repository for the maintenance of CM information.
+c) Documents that establish the necessary elements to exercise configuration management.
+d) Publications or republications of a software item, associated with a complete compilation or recompilation of the configuration item.
+R: a
+---
+
+P: [A02-L21-Q03] When should the patch version number of SemVer be increased?
+a) If a new functionality compatible with the previous version is introduced.
+b) If a change compatible with the previous version is introduced.
+c) If any changes not compatible with the previous version are introduced.
+d) When the public API is defined for the first time.
+R: b
+---
+
+P: [A02-L21-Q04] What is a Minimum Viable Product?
+a) A set of versions of a software component and other configuration elements on which that component depends.
+b) An element of CM, consisting of the assessment, coordination, approval or disapproval, and the application of changes to the elements of the configuration after the formal establishment of their configuration identification.
+c) Any person or group of people designated to be responsible for ensuring that the activities of the CM are planned and executed.
+d) It is a version of a product with the minimum but sufficient characteristics that allow us to determine if the most important customer requirements are satisfied.
+R: d
+---
+
+P: [A02-L21-Q05] Which one is not a typical branch in gitflow?
+a) Development branch.
+b) Process branch.
+c) Hotfix branch.
+d) Release branch.
+R: b
+---
+
+P: [A02-L21-Q06] What is a baseline for configuration management?
+a) Released/published software package of an application, which may contain part of that application.
+b) Specification or product that has been formally reviewed and agreed upon, which serves as the basis for future developments and can only be changed using formal change procedures.
+c) Any increase generated after an iteration of the development.
+d) A publication of a software configuration item, associated with a complete compilation or recompilation of the configuration item.
+R: b
+---
+
+P: [A02-L21-Q07] Who is responsible for evaluating and accepting or rejecting proposed changes to configuration items?
+a) The Configuration Management Activity.
+b) The Configuration Management Database (CMDB).
+c) The Configuration Control Board (CCB).
+d) The developer submitted the change request.
+R: c
+---
+
+P: [A02-L21-Q08] Following the Sem Ver, the current version of a library is 2.4.7. A new functionality compatible with the previous version is introduced. What is the new version?
+a) 2.4.8.
+b) 3.0.0.
+c) 2.5.7.
+d) 2.5.0.
+R: d
+---
+
+P: [A02-L21-Q09] Which of the following is not one of the four basic configuration management activities, according to Sommerville?
+a) Change management.
+b) Version management.
+c) Requirements for elicitation.
+d) Release management.
+R: c
+---
+
+P: [A02-L21-Q10] In Git Flow, how are serious defects found in production solved?
+a) Creating a hotfix branch, whose changes are also merged into the development branch.
+b) Correcting them directly in the develop branch and releasing them with the next version.
+c) Creating a new feature branch from development.
+d) Modifying the code of the master branch directly without tagging.
+R: a
+---
+
+P: [A02-L21-Q11] In Git Flow, which branch always contains code ready to be deployed in the production environment?
+a) The develop branch.
+b) The feature branch.
+c) The release branch.
+d) The main branch.
+R: d
+---
+
+P: [A02-L21-Q12] When should the major version number of SemVer be increased?
+a) When a bug is fixed without changing the public API.
+b) When a new functionality compatible with the previous version is introduced.
+c) When any change not compatible with the previous version is introduced in the public API.
+d) When the software is tested for the first time.
+R: c
+---
+
+P: [A02-L21-Q13] What does the Alpha phase of the release cycle represent?
+a) The final delivery of the software to all the customers.
+b) The first phase of software testing, where the versions may have stability issues and are not available to customers.
+c) The phase that starts when all the bugs have been fixed and the software is in production.
+d) The phase in which the requirements of the software are defined.
+R: b
+---
+
+P: [A02-L21-Q14] According to SemVer, what does version 1.0.0 define?
+a) The first compilation of the software.
+b) The software for the initial development.
+c) The public API.
+d) The last version of the software.
+R: c
+---
+
+P: [A02-L21-Q15] What is a tag in configuration management?
+a) A request from a client to make a change to the baseline.
+b) A group of people responsible for approving the changes.
+c) A branch where the new functionalities are developed in parallel.
+d) An explicit and immutable identifier of a software version.
+R: d
+---
+
+P: [A02-L21-Q16] According to SemVer, how is the build metadata (the identifiers after a "+" sign) treated when determining the precedence of versions?
+a) It is compared first, before the major version number.
+b) It is ignored.
+c) It always gives the version a lower precedence than the associated normal version.
+d) It is treated in the same way as a pre-release identifier.
+R: b
+---
+
+P: [A02-L21-Q17] When does the Beta phase of the release cycle begin?
+a) Before any testing of the software has been performed.
+b) After all code features are complete and the bugs found during the Alpha release have been fixed.
+c) Once the software has been delivered to all customers.
+d) As soon as the public API is defined for the first time.
+R: b
+---
+
+P: [A02-L21-Q18] Which of the following is NOT one of the results of the configuration management process according to MMIS (Pino et al., 2018)?
+a) The baselines of the configuration are established.
+b) Required configuration audits are performed.
+c) The source code is guaranteed to be free of defects before every release.
+d) System releases and deliverables are controlled and approved.
+R: c
+---
+
+P: [A02-L21-Q19] Which of the following is NOT something that Version Management tools provide?
+a) Change history log.
+b) Independent development.
+c) Storage management.
+d) Cost-benefit analysis of change requests.
+R: d
+---
+
+P: [A02-L21-Q20] In release management, what characterizes the releases of customized software (e.g., drivers or embedded systems)?
+a) A single identical major release is distributed to all customers.
+b) They only contain patches for problems reported by customers.
+c) Special deliveries are made for each client, keeping the specific configuration of each client.
+d) They do not require any maintenance management.
+R: c
+---
+
+P: [A02-L21-Q21] **:** What is a Configuration Item?
+a) A group of people responsible for evaluating changes to the baseline.
+b) A specific type of repository used to record the status of configuration attributes.
+c) An explicit and immutable identifier of a software version.
+d) An aggregation of work products that are designed to be integrated into the configuration control and are treated as simple entities.
+R: d
+---
+
+P: [A02-L21-Q22] What is a Configuration Management Database (CMDB)?
+a) A specific type of repository used to record the status of configuration item attributes and their relationships throughout the life cycle.
+b) A document that establishes the necessary elements to exercise configuration management.
+c) A tool used only to compile and link the components of a system.
+d) A database that stores the personal data of the customers.
+R: a
+---
+
+P: [A02-L21-Q23] What is branching in configuration management?
+a) The deletion of old versions of a component.
+b) The fusion of two baselines into a single one.
+c) The creation of a new baseline from an existing version, so that both can be developed independently.
+d) The assignment of a unique version identifier to a software item.
+R: c
+---
+
+P: [A02-L21-Q24] What is a Release Plan?
+a) A document that establishes the necessary elements to exercise configuration management.
+b) A request from a client to change the configuration baseline.
+c) A plan that describes what portions of the system’s functionality will be implemented in each release and the rationale for each release.
+d) A plan that only includes the dates of the meetings of the Configuration Control Board.
+R: c
+---
+
+P: [A02-L21-Q25] What must the Change Management process ensure?
+a) That all the change requests are implemented immediately.
+b) That only the developers can propose changes.
+c) That the evolution of the system is a managed process in which priority is given to the most urgent and profitable changes.
+d) That no changes are made after the first release.
+R: c
+---
+
+P: [A02-L21-Q26] What is one of the purposes of an MVP?
+a) To be the first stable release of the system.
+b) To obtain feedback from the customer.
+c) To define an immutable base of the system.
+d) To deploy a finished version of the system.
+R: b
+---
+
+P: [A02-L21-Q27] What is a definition of Release?
+a) A published package of an application.
+b) A saved state of the system in the development stage.
+c) An identifier of a software version.
+d) A completely finished application.
+R: a
+---
+
+P: [A02-L21-Q28] What is the purpose of having deltas in git?
+a) To store whole snapshots of the system versions.
+b) To avoid needing to use branches and pull requests.
+c) To optimize the storage of software evolution.
+d) To facilitate LLM contributions in git.
+R: c
+---
+
+P: [A02-L21-Q29] What is the configuration management plan?
+a) A set of planned commits and their versions.
+b) The table of planned effort hours for each of the RADIT phases.
+c) A document that establishes the necessary elements to exercise configuration management.
+d) A set of all use case diagrams and how they will interconnect with each other.
+R: c
+---
+
+P: [A02-L21-Q30] In semantic versioning, the way of indicating an alpha version is:
+a) By setting the MAJOR digit to 0, as in 0.1.0.
+b) By adding “alpha” before the semantic versioning, as in Alpha 1.1.0.
+c) By substituting the PATCH digit to “alpha”, as in 1.1.Alpha.
+d) By adding “alpha” with camel case, as in 1.1.0-alpha.
+R: d
+---
+
+
+T: L51
+
+P: [A02-L51-Q01] A team refactors the code to improve its readability and removes dead code, without changing the original specification. Which type of maintenance is it?
+a) Corrective maintenance.
+b) Adaptive maintenance.
+c) Preventive maintenance.
+d) Perfective maintenance.
+R: c
+---
+
+P: [A02-L51-Q02] What are the three stages of software reengineering?
+a) Reverse engineering, restructuring and forward engineering.
+b) Analysis, design and coding.
+c) Reverse engineering, regression testing and release.
+d) Change comprehension, change design and acceptance testing.
+R: a
+---
+
+P: [A02-L51-Q03] According to ISO 25010:2011, which one of the following is NOT a subcharacteristic of Maintainability?
+a) Modularity.
+b) Analysability.
+c) Testability.
+d) Adaptability.
+R: d
+---
+
+P: [A02-L51-Q04] Which type of maintenance represents the highest relative cost?
+a) Corrective maintenance.
+b) Perfective maintenance.
+c) Adaptive maintenance.
+d) Preventive maintenance.
+R: b
+---
+
+P: [A02-L51-Q05] According to the 'Broken window' theory applied to software maintenance, what is likely to happen if one team member delivers code with poor maintainability?
+a) The rest of the team will fix it immediately to keep the quality high.
+b) Other team members will probably act in a similar way and lower the quality too.
+c) The project manager will move that member to a separate maintenance team.
+d) Nothing, since maintainability only depends on the tools that are used.
+R: b
+---
+
+P: [A02-L51-Q06] In the F.I.R.S.T. principles for tests, what does "Self-Validating" mean?
+a) Tests must be executed fast to avoid procrastination.
+b) Tests must be able to run in any environment (development, pre-production, production).
+c) Tests must not depend on each other, to avoid domino effects.
+d) Tests must return a boolean result (pass/fail) without needing a manual assessment.
+R: d
+---
+
+P: [A02-L51-Q07] In a maintenance organization, which role accepts or rejects change requests and decides which type of maintenance must be performed?
+a) Claim manager.
+b) Planner.
+c) Requester (change initiator).
+d) Maintenance manager.
+R: a
+---
+
+P: [A02-L51-Q08] According to the effort distribution of maintenance activities, which group of activities takes the most effort?
+a) Comprehension and analysis.
+b) Testing.
+c) Implementation.
+d) Design.
+R: c
+---

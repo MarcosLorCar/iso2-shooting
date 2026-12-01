@@ -23,7 +23,7 @@ body:
     id: fuente
     attributes:
       label: Fuente
-      placeholder: Apuntes del grupo AXX o enlace al material original
+      placeholder: 'Ejemplo: Apuntes del grupo AXX o enlace al material original'
     validations:
       required: true
   - type: textarea

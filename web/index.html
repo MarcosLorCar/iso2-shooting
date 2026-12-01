@@ -102,38 +102,47 @@
     </section>
     <section id="contribute" hidden>
       <h1>Aportar preguntas</h1>
-      <p>Convierte un banco Aiken o revisa un archivo en el formato del simulador.</p>
-      <div class="setup-layout">
-        <section class="panel">
-          <div class="metadata">
-            <label>Curso
-              <select id="year">
-                <option value="2026-27" selected>2026-27</option>
-                <option value="2025-26">2025-26</option>
-                <option value="2024-25">2024-25</option>
-                <option value="2023-24">2023-24</option>
-              </select>
-            </label>
-          </div>
-          <div id="drop-zone">
-            <label>Preguntas<textarea id="input" rows="13" placeholder="A01-L11-Q01: ¿Qué define la calidad según ISO 9000?&#10;A. Adecuación al uso.&#10;B. Grado en que un conjunto de características inherentes cumple con los requisitos.&#10;C. Ausencia total de defectos.&#10;D. Ninguna de las anteriores.&#10;ANSWER: B&#10;&#10;..."></textarea></label>
-            <label>Arrastra aquí un archivo o elige un .txt o .md<input id="file" type="file" accept=".txt,.md,text/plain,text/markdown"></label>
-          </div>
-        </section>
-        <section class="panel">
-          <h2>Validación y vista previa</h2>
-          <p id="validation" role="status">Introduce las preguntas para validarlas.</p>
-          <p id="bank-mode-note" class="muted"></p>
-          <ul id="warnings"></ul>
-          <label>Texto convertido<textarea id="output" rows="10" readonly spellcheck="false"></textarea></label>
-          <div class="contribution-actions">
-            <button id="open-issue" type="button" class="primary" disabled>Enviar vía Issue (bot abre el PR)</button>
-            <button id="download" type="button" disabled>Descargar .txt validado</button>
-            <button id="copy-output" type="button" disabled>Copiar texto convertido</button>
-          </div>
-          <p class="muted">Al pulsar «Enviar vía Issue», se descarga el archivo validado y se abre el formulario de GitHub con el curso pre-rellenado: arrastra el archivo (o pega el texto) y el bot detectará el grupo y abrirá el PR automáticamente. Si ese banco ya existe, las preguntas nuevas se añaden al final.</p>
-        </section>
-      </div>
+      <section class="panel contribute-hero">
+        <h2>Sube tu archivo en 1 paso</h2>
+        <p>No hace falta convertir nada antes: abre el formulario de GitHub, elige el curso y arrastra tu <code>.txt</code> o <code>.md</code> (Aiken, numerado o formato del simulador). El bot detecta el grupo desde los IDs, añade las preguntas nuevas si el banco ya existe y abre el PR automáticamente (o comenta los errores y cierra la issue).</p>
+        <div class="row">
+          <a class="btn-link primary" href="https://github.com/MarcosLorCar/iso2-shooting/issues/new?template=add-questions.yml" target="_blank" rel="noopener">Abrir formulario en GitHub →</a>
+          <a class="btn-link" href="https://github.com/MarcosLorCar/iso2-shooting/blob/main/ADD_QUESTIONS.md" target="_blank" rel="noopener">Usar con un agente de IA</a>
+        </div>
+      </section>
+      <details class="sandbox-toggle">
+        <summary>Comprobador previo (opcional) — prueba y depura errores antes de enviar</summary>
+        <div class="setup-layout sandbox-body">
+          <section class="panel">
+            <div class="metadata">
+              <label>Curso
+                <select id="year">
+                  <option value="2026-27" selected>2026-27</option>
+                  <option value="2025-26">2025-26</option>
+                  <option value="2024-25">2024-25</option>
+                  <option value="2023-24">2023-24</option>
+                </select>
+              </label>
+            </div>
+            <div id="drop-zone">
+              <label>Preguntas<textarea id="input" rows="13" placeholder="A01-L11-Q01: ¿Qué define la calidad según ISO 9000?&#10;A. Adecuación al uso.&#10;B. Grado en que un conjunto de características inherentes cumple con los requisitos.&#10;C. Ausencia total de defectos.&#10;D. Ninguna de las anteriores.&#10;ANSWER: B&#10;&#10;..."></textarea></label>
+              <label>Arrastra aquí un archivo o elige un .txt o .md<input id="file" type="file" accept=".txt,.md,text/plain,text/markdown"></label>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Validación y vista previa</h2>
+            <p id="validation" role="status">Introduce las preguntas para validarlas.</p>
+            <p id="bank-mode-note" class="muted"></p>
+            <ul id="warnings"></ul>
+            <label>Texto convertido<textarea id="output" rows="10" readonly spellcheck="false"></textarea></label>
+            <div class="contribution-actions">
+              <button id="open-issue" type="button" class="primary" disabled>Copiar y abrir formulario en GitHub</button>
+              <button id="download" type="button" disabled>Descargar .txt (opcional)</button>
+            </div>
+            <p class="muted">Si el banco es corto, se rellena solo en GitHub; si es largo, se copia al portapapeles para pegarlo con Ctrl+V (sin descargas innecesarias).</p>
+          </section>
+        </div>
+      </details>
     </section>
     <p id="notice" role="status"></p>
   </main>

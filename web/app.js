@@ -760,7 +760,7 @@ function serialize(questions, metadata, comments) {
 async function validateContribution() {
   const currentRevision = ++revision;
   contribution = null;
-  const actions = ["open-issue", "download", "copy-output"];
+  const actions = ["open-issue", "download"];
   actions.forEach(id => { $(id).disabled = true; });
   $("output").value = "";
   $("warnings").replaceChildren();
@@ -889,21 +889,24 @@ function download() {
 }
 
 $("download").onclick = download;
-$("copy-output").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(contribution.output);
-    $("notice").textContent = "Texto convertido copiado al portapapeles.";
-  } catch {
-    $("notice").textContent = "No se pudo copiar al portapapeles.";
-  }
-};
-$("open-issue").onclick = () => {
+$("open-issue").onclick = async () => {
   const params = new URLSearchParams({
     template: "add-questions.yml",
     curso: contribution.year,
   });
+  const encoded = encodeURIComponent(contribution.output);
+  if (encoded.length <= 4500) {
+    params.set("preguntas", contribution.output);
+    $("notice").textContent = "Formulario abierto en GitHub con las preguntas ya rellenadas.";
+  } else {
+    try {
+      await navigator.clipboard.writeText(contribution.output);
+      $("notice").textContent = "Texto copiado al portapapeles: pégalo (Ctrl+V) en el campo Preguntas de GitHub.";
+    } catch {
+      $("notice").textContent = "No se pudo copiar automáticamente; copia el texto convertido o usa «Descargar .txt».";
+    }
+  }
   window.open(`${repository}/issues/new?${params.toString()}`, "_blank", "noopener");
-  download();
 };
 
 async function initialize() {

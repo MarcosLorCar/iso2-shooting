@@ -17,9 +17,9 @@ La aplicación sincroniza el catálogo automáticamente cuando hay conexión. Pa
 
 ## Aportar preguntas
 
+- **Desde GitHub (1 paso)** · Abre el [formulario Aportar preguntas](https://github.com/MarcosLorCar/iso2-shooting/issues/new?template=add-questions.yml), elige el curso y pega o arrastra tu archivo (`.txt` o `.md`); el grupo se detecta automáticamente desde los IDs de las preguntas. El bot valida el banco, añade las preguntas nuevas si ese curso y grupo ya existen y abre el PR automáticamente (o comenta los errores y cierra la issue).
 - **Con un agente de IA** · Pásale [ADD_QUESTIONS.md](ADD_QUESTIONS.md) o su [versión en texto](https://raw.githubusercontent.com/MarcosLorCar/iso2-shooting/main/ADD_QUESTIONS.md). La guía orienta la conversión, validación y apertura del PR.
-- **Desde el simulador** · Abre «Aportar preguntas», pega o arrastra el archivo Aiken o canónico y descarga el banco validado. La vista también enlaza a las opciones de envío.
-- **Desde GitHub** · Rellena el [formulario Aportar preguntas](https://github.com/MarcosLorCar/iso2-shooting/issues/new?template=add-questions.yml) eligiendo el curso y pegando o adjuntando el archivo (`.txt` o `.md`); el grupo se detecta automáticamente desde los IDs de las preguntas. El bot valida el banco, añade las preguntas nuevas si ese curso y grupo ya existen y abre el PR automáticamente (o comenta los errores y cierra la issue).
+- **Comprobador previo (opcional)** · En la pestaña «Aportar preguntas» del simulador web tienes el enlace directo al formulario y un comprobador desplegable para depurar errores de formato en vivo antes de enviar.
 
 Cada PR de preguntas incluye únicamente los archivos de `preguntas/<curso>/`. Añade el grupo o autor al banco (y la fuente si procede). GitHub Pages genera el catálogo a partir de los bancos publicados.
 

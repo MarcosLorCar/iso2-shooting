@@ -36,10 +36,16 @@ p { margin: .55rem 0 1rem; }
 .setup-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 3vw, 1.6rem); min-width: 0; overflow-wrap: anywhere; }
 button, input, select, textarea { font: inherit; }
-button { min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); background: var(--panel); cursor: pointer; }
-button:hover:not(:disabled), .selected, button[aria-pressed="true"], button[aria-current="step"] { background: var(--tint); border-color: var(--accent); }
+button, .btn-link { min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); background: var(--panel); cursor: pointer; }
+.btn-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+button:hover:not(:disabled), .btn-link:hover, .selected, button[aria-pressed="true"], button[aria-current="step"] { background: var(--tint); border-color: var(--accent); }
 button:disabled { opacity: .55; cursor: default; }
-.primary, .primary:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650; }
+.primary, .primary:hover:not(:disabled), .btn-link.primary, .btn-link.primary:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 650; }
+.contribute-hero { margin-bottom: 1.25rem; }
+.sandbox-toggle { margin-top: 1rem; }
+.sandbox-toggle > summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: .5rem 0; }
+.sandbox-toggle > summary:hover { color: var(--ink); }
+.sandbox-body { margin-top: .75rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .chips button { border-radius: 2rem; }
 .selection { margin-block: 1rem .65rem; }

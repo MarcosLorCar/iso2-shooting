@@ -1,0 +1,12 @@
+# Runtime state & local cache
+cache_catalogo/
+fallos/
+ajustes.json
+
+# Build & Python artifacts
+_site/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store

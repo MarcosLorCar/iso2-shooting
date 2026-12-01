@@ -16,6 +16,15 @@ BRACKET_ID = re.compile(r"^\[([^\]\n]+)\]\s*")
 NOISE = re.compile(r"^pregunta\s*:\s*", re.I)
 AIKEN_OPTION = re.compile(r"^([a-h])[.):]\s*(.*)$", re.I)
 INLINE_ANSWER = re.compile(r"\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s*$", re.I)
+LEADING_ANSWER_ID = re.compile(
+    rf"^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s+({ID.pattern}\b.*)$",
+    re.I,
+)
+LEADING_ANSWER_GAP = re.compile(
+    r"^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)(?:\t| {2,})(\S.*)$",
+    re.I,
+)
+MARKDOWN_HEADING = re.compile(r"^#{1,6}\s+\S")
 INLINE_OPTION_MARKER = re.compile(r"(^|\s)([a-h])([.):])(?=\s)", re.I)
 
 
@@ -141,6 +150,9 @@ def split_inline_aiken(raw, next_letter="a", next_line="", has_options=False):
     line = raw.strip()
     if not line:
         return [raw]
+    lead = LEADING_ANSWER_ID.match(line) or LEADING_ANSWER_GAP.match(line)
+    if lead:
+        return [lead[1].strip(), *split_inline_aiken(lead[2], "a", next_line, False)]
     answer_match = INLINE_ANSWER.search(line)
     trailing_answer = answer_match[1].strip() if answer_match and answer_match.start() > 0 else ""
     body = line[:answer_match.start()].rstrip() if trailing_answer else line
@@ -314,6 +326,8 @@ def _parse(text, aiken):
                     current.explanation = line[2:].lstrip()
                     target = "explanation"
                     open_fence(current.explanation)
+                continue
+            if aiken and current is None and MARKDOWN_HEADING.match(line):
                 continue
             has_id = bool(aiken and line and split_prompt(line, aiken=True)[0])
             if aiken and line and (current is None or has_id):

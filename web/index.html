@@ -106,7 +106,14 @@
       <div class="setup-layout">
         <section class="panel">
           <div class="metadata">
-            <label>Curso<input id="year" value="2026-27" placeholder="2026-27" pattern="[0-9]{4}-[0-9]{2}" maxlength="7"></label>
+            <label>Curso
+              <select id="year">
+                <option value="2026-27" selected>2026-27</option>
+                <option value="2025-26">2025-26</option>
+                <option value="2024-25">2024-25</option>
+                <option value="2023-24">2023-24</option>
+              </select>
+            </label>
             <label>Grupo o autor<input id="group" placeholder="AXX"></label>
           </div>
           <div id="drop-zone">
@@ -117,14 +124,15 @@
         <section class="panel">
           <h2>Validación y vista previa</h2>
           <p id="validation" role="status">Introduce las preguntas para validarlas.</p>
+          <p id="bank-mode-note" class="muted"></p>
           <ul id="warnings"></ul>
           <label>Texto convertido<textarea id="output" rows="10" readonly spellcheck="false"></textarea></label>
           <div class="contribution-actions">
-            <button id="download" type="button" class="primary" disabled>Descargar .txt validado</button>
-            <button id="upload" type="button" disabled>Subir a GitHub (crear PR)</button>
-            <button id="open-issue" type="button" disabled>Enviar vía Issue (bot abre el PR)</button>
+            <button id="open-issue" type="button" class="primary" disabled>Enviar vía Issue (bot abre el PR)</button>
+            <button id="download" type="button" disabled>Descargar .txt validado</button>
+            <button id="copy-output" type="button" disabled>Copiar texto convertido</button>
           </div>
-          <p class="muted">Al subir un archivo, GitHub te ofrece crear un fork si lo necesitas y abrir una solicitud de cambios. Si eliges la issue, adjunta el archivo descargado al formulario.</p>
+          <p class="muted">Al pulsar «Enviar vía Issue», se descarga el archivo validado y se abre el formulario de GitHub con curso y grupo pre-rellenados: arrastra el archivo (o pega el texto) y el bot abrirá el PR automáticamente. Si el banco de ese curso y grupo ya existe, las preguntas nuevas se añaden al final.</p>
         </section>
       </div>
     </section>

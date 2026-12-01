@@ -171,11 +171,16 @@ function normalizeTopic(value) {
 
 const aikenOptionRe = /^([a-h])[.):]\s*(.*)$/i;
 const inlineAnswerRe = /\s+((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s*$/i;
+const leadingAnswerIdRe = /^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)\s+([a-z0-9]+(?:\s*-\s*L\d+)?\s*-\s*Q\d+\b.*)$/i;
+const leadingAnswerGapRe = /^((?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*)(?:\t| {2,})(\S.*)$/i;
+const markdownHeadingRe = /^#{1,6}\s+\S/;
 const inlineOptionMarkerRe = /(^|\s)([a-h])([.):])(?=\s)/gi;
 
 function splitInlineAiken(raw, nextLetter = "a", nextLine = "", hasOptions = false) {
   const line = raw.trim();
   if (!line) return [raw];
+  const lead = leadingAnswerIdRe.exec(line) || leadingAnswerGapRe.exec(line);
+  if (lead) return [lead[1].trim(), ...splitInlineAiken(lead[2], "a", nextLine, false)];
   const answerMatch = inlineAnswerRe.exec(line);
   let trailingAnswer = answerMatch && answerMatch.index > 0 ? answerMatch[1].trim() : "";
   const body = trailingAnswer ? line.slice(0, answerMatch.index).trimEnd() : line;
@@ -368,6 +373,8 @@ function parseBank(text, aiken = false) {
           field = [question, "explanation"];
           fence = fenceLength(question.explanation);
         }
+      } else if (aiken && !question && markdownHeadingRe.test(line)) {
+        continue;
       } else if (aiken && line && (!question || splitPrompt(line, true)[0])) {
         if (question && !question.identifier && !question.options.length && !question.answers.length) {
           question = undefined;
@@ -718,10 +725,11 @@ function serialize(questions, metadata, comments) {
 async function validateContribution() {
   const currentRevision = ++revision;
   contribution = null;
-  const actions = ["download", "upload", "open-issue"];
+  const actions = ["open-issue", "download", "copy-output"];
   actions.forEach(id => { $(id).disabled = true; });
   $("output").value = "";
   $("warnings").replaceChildren();
+  $("bank-mode-note").textContent = "";
   const input = $("input").value;
   if (!input.trim()) {
     $("validation").textContent = "Introduce las preguntas para validarlas.";
@@ -769,15 +777,20 @@ async function validateContribution() {
     }
   }
   $("output").value = accepted.length ? output : "";
+  const blockingErrors = errors.length - duplicates;
   $("validation").textContent = [
     `${accepted.length} ${accepted.length === 1 ? "válida" : "válidas"}`,
-    `${duplicates} ${duplicates === 1 ? "duplicada" : "duplicadas"}`,
-    `${errors.length} ${errors.length === 1 ? "aviso" : "avisos"}`,
-  ].join(" · ");
+    `${duplicates} ${duplicates === 1 ? "duplicada omitida" : "duplicadas omitidas"}`,
+    `${blockingErrors} ${blockingErrors === 1 ? "error" : "errores"}`,
+  ].join(" · ") + (blockingErrors ? " — corrige los errores para activar el envío." : "");
+  const existing = catalog?.banks?.find(bank => bank.year === year && bank.group.toLowerCase() === group.toLowerCase());
+  $("bank-mode-note").textContent = existing
+    ? `El banco ${existing.year}/${existing.group} ya existe (${existing.question_count} preguntas): al enviarlo, las preguntas nuevas se añadirán al final.`
+    : "";
   $("warnings").replaceChildren(...errors.map(error => element("li", error)));
-  if (accepted.length && errors.length === duplicates) {
+  if (accepted.length && blockingErrors === 0) {
     const name = group.normalize("NFKD").replace(/[^\x00-\x7F]/g, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^[-_]+|[-_]+$/g, "").slice(0, 64);
-    contribution = { output, year, filename: `${name || "preguntas"}.txt` };
+    contribution = { output, year, group, filename: `${name || "preguntas"}.txt` };
     actions.forEach(id => { $(id).disabled = false; });
   }
 }
@@ -797,7 +810,8 @@ async function ingestFile(file) {
   }
 }
 
-for (const id of ["input", "year", "group"]) $(id).addEventListener("input", validateContribution);
+for (const id of ["input", "group"]) $(id).addEventListener("input", validateContribution);
+$("year").addEventListener("change", validateContribution);
 $("file").onchange = () => ingestFile($("file").files[0]);
 $("drop-zone").ondragover = event => {
   if (!Array.from(event.dataTransfer.types).includes("Files")) return;
@@ -822,11 +836,21 @@ function download() {
 }
 
 $("download").onclick = download;
-$("upload").onclick = () => {
-  window.open(`${repository}/upload/main/preguntas/${contribution.year}`, "_blank", "noopener");
+$("copy-output").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(contribution.output);
+    $("notice").textContent = "Texto convertido copiado al portapapeles.";
+  } catch {
+    $("notice").textContent = "No se pudo copiar al portapapeles.";
+  }
 };
 $("open-issue").onclick = () => {
-  window.open(`${repository}/issues/new?template=add-questions.yml`, "_blank", "noopener");
+  const params = new URLSearchParams({
+    template: "add-questions.yml",
+    curso: contribution.year,
+    grupo: contribution.group,
+  });
+  window.open(`${repository}/issues/new?${params.toString()}`, "_blank", "noopener");
   download();
 };
 

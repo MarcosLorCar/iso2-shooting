@@ -1,7 +1,7 @@
 name: Preparar aportación desde una issue
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, reopened, labeled]
 permissions:
   contents: write
   pull-requests: write
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   contribuir:
-    if: contains(github.event.issue.labels.*.name, 'add-questions') && (github.event.action == 'opened' || github.event.label.name == 'add-questions')
+    if: contains(github.event.issue.labels.*.name, 'add-questions') && (github.event.action == 'opened' || github.event.action == 'reopened' || github.event.label.name == 'add-questions')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -92,42 +92,69 @@ jobs:
               fenced = re.fullmatch(r"`{3,}(?:txt|text|md|markdown)?[^\S\n]*\n(.*)\n`{3,}[^\S\n]*", text.strip(), re.S | re.I)
               if fenced:
                   text = fenced[1]
-              target = Path("preguntas") / year / f"{slug}.txt"
-              if target.exists():
-                  raise ValueError(f"{target} ya existe. Usa un nombre de grupo distinto para un banco nuevo.")
-              target.parent.mkdir(parents=True, exist_ok=True)
-              if (
-                  re.search(r"^\s*(?:ANSWER|RESPUESTA)\s*:", text, re.M | re.I)
-                  or re.search(r"(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*\s*$", text, re.M | re.I)
+              year_dir = Path("preguntas") / year
+              year_dir.mkdir(parents=True, exist_ok=True)
+              existing_match = next(
+                  (p for p in sorted(year_dir.glob("*.txt")) if p.stem.lower() == slug.lower()),
+                  None,
+              )
+              target = existing_match or (year_dir / f"{slug}.txt")
+              canonical_group = target.stem
+              is_aiken = (
+                  bool(re.search(r"^\s*(?:ANSWER|RESPUESTA)\s*:", text, re.M | re.I))
+                  or bool(re.search(r"(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*\s*$", text, re.M | re.I))
                   or not re.search(r"^\s*(?:@[a-z]+:|[PT]:)", text, re.M)
-              ):
-                  incoming = Path(os.environ["RUNNER_TEMP"]) / "entrada-iso2.txt"
-                  incoming.write_text(text, encoding="utf-8")
-                  subprocess.run([
-                      sys.executable, "scripts/import_aiken.py", str(incoming), "--year", year,
-                      "--group", slug, "--output", str(target),
-                  ], check=True)
-                  parsed = core.parse_canonical(target.read_text(encoding="utf-8"))
-                  comments = [c for c in parsed.comments if not c.lower().startswith("fuente:")]
-                  metadata = {k: v for k, v in parsed.metadata.items() if k != "fuente"}
-              else:
-                  parsed = core.parse_canonical(text)
-                  comments = list(parsed.comments)
-                  metadata = dict(parsed.metadata)
+              )
+              parsed = core.parse_aiken(text) if is_aiken else core.parse_canonical(text)
               if parsed.errors or not parsed.questions:
                   for error in parsed.errors:
                       print(error, file=sys.stderr)
                   raise ValueError("El archivo debe contener preguntas válidas.")
-              metadata = {**metadata, "curso": year, "grupo": group}
+              incoming_questions, _ = core.deduplicate(parsed.questions)
+
+              if existing_match:
+                  prev = core.parse_canonical(target.read_text(encoding="utf-8-sig"))
+                  if prev.errors:
+                      for error in prev.errors:
+                          print(error, file=sys.stderr)
+                      raise ValueError(f"El banco existente {target} contiene errores previos.")
+                  seen_stems = {core.stem_hash(q.prompt) for q in prev.questions}
+                  appended = []
+                  for q in incoming_questions:
+                      h = core.stem_hash(q.prompt)
+                      if h not in seen_stems:
+                          seen_stems.add(h)
+                          appended.append(q)
+                  if not appended:
+                      raise ValueError(f"Todas las preguntas enviadas ya existen en {target}.")
+                  all_questions = core.group_topics(list(prev.questions) + appended)
+                  comments = list(prev.comments)
+                  metadata = dict(prev.metadata)
+                  added_count = len(appended)
+                  action = "Actualizar"
+              else:
+                  all_questions = core.group_topics(incoming_questions)
+                  comments = [] if is_aiken else list(parsed.comments)
+                  metadata = {} if is_aiken else dict(parsed.metadata)
+                  added_count = len(incoming_questions)
+                  action = "Añadir"
+
+              metadata.setdefault("titulo", f"ISO II ({year}) — Grupo {canonical_group}")
+              metadata["curso"] = year
+              metadata.setdefault("grupo", group)
+              metadata.setdefault("tiempo", core.DEFAULTS["tiempo"])
+              metadata.setdefault("penalizacion", core.DEFAULTS["penalizacion"])
+              metadata.setdefault("preguntas", core.DEFAULTS["preguntas"])
               if source:
                   metadata["fuente"] = source
-              metadata.setdefault("titulo", f"ISO II ({year}) — Grupo {group}")
-              target.write_text(core.format_canonical(parsed.questions, metadata, comments=comments),
+              target.write_text(core.format_canonical(all_questions, metadata, comments=comments),
                                 encoding="utf-8", newline="\n")
               subprocess.run([sys.executable, "scripts/build_catalog.py", "--check"], check=True)
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                   print(f"path={target}", file=output)
-                  print(f"branch=contrib/{issue['number']}-{year}-{slug}", file=output)
+                  print(f"branch=contrib/{issue['number']}-{year}-{canonical_group}", file=output)
+                  print(f"action={action}", file=output)
+                  print(f"added={added_count}", file=output)
 
           try:
               prepare()
@@ -140,6 +167,8 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
           BANK_PATH: ${{ steps.banco.outputs.path }}
           BRANCH: ${{ steps.banco.outputs.branch }}
+          ACTION: ${{ steps.banco.outputs.action }}
+          ADDED: ${{ steps.banco.outputs.added }}
         run: |
           existing=$(gh pr list --state all --head "$BRANCH" --base main --json url --jq '.[0].url // empty')
           if [ -n "$existing" ]; then
@@ -151,11 +180,12 @@ jobs:
           if ! git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" >/dev/null; then
             git switch -c "$BRANCH"
             git add -- "$BANK_PATH"
-            git commit -m "Añadir banco $BANK_PATH"
+            git commit -m "$ACTION banco $BANK_PATH (+$ADDED preguntas)"
             git push origin "HEAD:refs/heads/$BRANCH"
           fi
-          gh pr create --base main --head "$BRANCH" --title "Añadir banco de preguntas (#$ISSUE)" --body "Closes #$ISSUE"
-      - name: Publicar errores de validación
+          pr_url=$(gh pr create --base main --head "$BRANCH" --title "$ACTION banco $BANK_PATH (+$ADDED preguntas) (#$ISSUE)" --body "Closes #$ISSUE")
+          gh issue comment "$ISSUE" --body "Validación correcta (+$ADDED preguntas en \`$BANK_PATH\`). PR abierto: $pr_url"
+      - name: Publicar errores de validación y cerrar issue
         if: failure() && steps.banco.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -172,7 +202,12 @@ jobs:
               log = log[:26000] + "\n[… consulta el registro de la ejecución para ver el detalle completo …]\n" + log[-26000:]
           size = max((len(run) for run in re.findall(r"`+", log)), default=0) + 1
           fence = "`" * max(3, size)
-          body = f"No se pudo validar el banco. Corrige estos avisos y vuelve a solicitar la etiqueta.\n\n{fence}text\n{log}\n{fence}\n"
+          body = (
+              "No se pudo validar el banco, así que cierro esta issue automáticamente. "
+              "Corrige los errores y **reabre la issue** (o abre una nueva) para volver a intentarlo.\n\n"
+              f"{fence}text\n{log}\n{fence}\n"
+          )
           (temporary / "comentario-iso2.md").write_text(body, encoding="utf-8")
           PY
           gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comentario-iso2.md"
+          gh issue close "$ISSUE" --reason "not planned"

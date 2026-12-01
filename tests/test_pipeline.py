@@ -106,12 +106,12 @@ class ParserTests(unittest.TestCase):
         if not node:
             self.skipTest("node is not installed")
         sample = "\n".join([
+            "# Software Engineering Questions",
             "A04-L11-Q01: Single line?   A. One. B. Two.   C. Three.   D. Four. ANSWER: B",
             "2º Term questions",
             "A04-L41-Q09: Mutant?",
             "A. Small change.     B. No bugs.     C. Extra.     D. Fails.",
-            "Answer: A",
-            "A04-L12-Q01: Choose a) cohesion and b) coupling?",
+            "Answer: A  A04-L12-Q01: Choose a) cohesion and b) coupling?",
             "A. Plan A beats Plan B. Indeed.",
             "B. Real option B.",
             "ANSWER: B",
@@ -295,8 +295,7 @@ class PipelineTests(unittest.TestCase):
             preview = cli("contribute.py", *args, "--dry-run", cwd=root)
             self.assertEqual(preview.returncode, 0, preview.stderr)
             self.assertIn("1 stems already in the catalog", preview.stdout)
-            self.assertIn("/upload/main/preguntas/2026-27", preview.stdout)
-            self.assertIn("template=add-questions.yml", preview.stdout)
+            self.assertIn("template=add-questions.yml&curso=2026-27&grupo=otros", preview.stdout)
             self.assertFalse(output.exists())
             prepared = cli("contribute.py", *args, cwd=root)
             self.assertEqual(prepared.returncode, 0, prepared.stderr)

@@ -172,8 +172,7 @@ def main(argv=None):
         if args.submit and (authenticated or fork):
             submit(year, group, text, authenticated, fork)
         else:
-            print(f"Upload: {GITHUB}/upload/main/preguntas/{year}")
-            print(f"Issue:  {GITHUB}/issues/new?template=add-questions.yml")
+            print(f"Issue:  {GITHUB}/issues/new?template=add-questions.yml&curso={year}&grupo={group}")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(error, file=sys.stderr)
         return 1

@@ -35,7 +35,7 @@ p { margin: .55rem 0 1rem; }
 .muted, small, #catalog-status { color: var(--muted); }
 .setup-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 3vw, 1.6rem); min-width: 0; overflow-wrap: anywhere; }
-button, input, textarea { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); background: var(--panel); cursor: pointer; }
 button:hover:not(:disabled), .selected, button[aria-pressed="true"], button[aria-current="step"] { background: var(--tint); border-color: var(--accent); }
 button:disabled { opacity: .55; cursor: default; }
@@ -52,8 +52,8 @@ fieldset { padding: .8rem; border: 1px solid var(--line); border-radius: .45rem;
 .mode-option { display: flex; align-items: flex-start; gap: .55rem; cursor: pointer; }
 .mode-option input { margin-top: .3rem; }
 .mode-option small { display: block; font-size: .88rem; line-height: 1.35; }
-fieldset label:not(.mode-option), label:has(> input:not([type="checkbox"]):not([type="radio"])), label:has(> textarea) { display: block; }
-input:not([type="checkbox"]):not([type="radio"]), textarea { width: 100%; padding: .48rem .6rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; }
+fieldset label:not(.mode-option), label:has(> input:not([type="checkbox"]):not([type="radio"])), label:has(> select), label:has(> textarea) { display: block; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { width: 100%; padding: .48rem .6rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; }
 input:is([type="checkbox"], [type="radio"]) { accent-color: var(--accent); }
 textarea { display: block; resize: vertical; font: .9rem/1.45 ui-monospace, monospace; }
 #drop-zone { margin-top: 1rem; padding: .8rem; border: 1px dashed var(--line); border-radius: .45rem; }

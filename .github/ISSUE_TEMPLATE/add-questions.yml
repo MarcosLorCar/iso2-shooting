@@ -19,18 +19,11 @@ body:
       placeholder: AXX
     validations:
       required: true
-  - type: input
-    id: fuente
-    attributes:
-      label: Fuente
-      placeholder: 'Ejemplo: Apuntes del grupo AXX o enlace al material original'
-    validations:
-      required: true
   - type: textarea
     id: preguntas
     attributes:
       label: Preguntas
-      description: Pega las preguntas o arrastra un único archivo .txt en UTF-8. Incluye la respuesta de cada pregunta.
+      description: Pega las preguntas o arrastra un único archivo .txt o .md en UTF-8. Incluye la respuesta de cada pregunta.
       placeholder: |
         A01-L11-Q01: ¿Qué define la calidad según ISO 9000?
         A. Adecuación al uso.

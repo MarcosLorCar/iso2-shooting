@@ -56,8 +56,8 @@ jobs:
               target = urlsplit(url)
               path = unquote(target.path)
               prefixes = ("/user-attachments/files/", f"/{repo}/files/")
-              if target.netloc != "github.com" or not path.startswith(prefixes) or not path.lower().endswith(".txt"):
-                  raise ValueError("Adjunta un archivo .txt desde el formulario de GitHub.")
+              if target.netloc != "github.com" or not path.startswith(prefixes) or not path.lower().endswith((".txt", ".md")):
+                  raise ValueError("Adjunta un archivo .txt o .md desde el formulario de GitHub.")
               with build_opener(GitHubRedirect()).open(url, timeout=20) as response:
                   data = response.read(LIMIT + 1)
               if len(data) > LIMIT:
@@ -70,48 +70,59 @@ jobs:
               form = re.fullmatch(
                   r"\s*### (?:Curso(?:/Year)?|Year)\s*\n(.*?)\n"
                   r"### Grupo(?: o autor)?\s*\n(.*?)\n"
-                  r"### Fuente\s*\n(.*?)\n"
+                  r"(?:### Fuente\s*\n(.*?)\n)?"
                   r"### Preguntas\s*\n(.*)",
                   (issue["body"] or "").replace("\r\n", "\n"), re.S | re.I,
               )
               if not form:
                   raise ValueError("Faltan campos del formulario. Usa la plantilla Aportar preguntas.")
-              year, group, source, payload = (value.strip() for value in form.groups())
+              year, group, raw_source, payload = ((value or "").strip() for value in form.groups())
+              source = "" if raw_source in ("", "_No response_") else raw_source
               if not re.fullmatch(core.YEAR_PATTERN, year) or (int(year[:4]) + 1) % 100 != int(year[-2:]):
-                  raise ValueError("Curso inválido. Usa el formato YYYY-YY (por ejemplo, 2025-26).")
-              if any(not value or "\n" in value or "\r" in value for value in (group, source)):
-                  raise ValueError("Indica el grupo y la fuente, cada uno en una sola línea.")
+                  raise ValueError("Curso inválido. Usa el formato YYYY-YY (por ejemplo, 2026-27).")
+              if not group or "\n" in group or "\r" in group:
+                  raise ValueError("Indica el grupo o autor en una sola línea.")
+              if source and ("\n" in source or "\r" in source):
+                  raise ValueError("La fuente debe ocupar una sola línea.")
               slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", unicodedata.normalize("NFKD", group)
                             .encode("ascii", "ignore").decode()).strip("-_")[:64]
               if not re.fullmatch(core.GROUP_PATTERN, slug):
-                  raise ValueError("El grupo debe contener un identificador válido, por ejemplo B05.")
+                  raise ValueError("El grupo debe contener un identificador válido, por ejemplo A01.")
               text = extract(payload, event["repository"]["full_name"])
-              fenced = re.fullmatch(r"`{3,}(?:txt|text)?[^\S\n]*\n(.*)\n`{3,}[^\S\n]*", text.strip(), re.S | re.I)
+              fenced = re.fullmatch(r"`{3,}(?:txt|text|md|markdown)?[^\S\n]*\n(.*)\n`{3,}[^\S\n]*", text.strip(), re.S | re.I)
               if fenced:
                   text = fenced[1]
               target = Path("preguntas") / year / f"{slug}.txt"
               if target.exists():
                   raise ValueError(f"{target} ya existe. Usa un nombre de grupo distinto para un banco nuevo.")
               target.parent.mkdir(parents=True, exist_ok=True)
-              if re.search(r"^\s*(?:ANSWER|RESPUESTA)\s*:", text, re.M | re.I) or not re.search(
-                  r"^\s*(?:@[a-z]+:|[PT]:)", text, re.M
+              if (
+                  re.search(r"^\s*(?:ANSWER|RESPUESTA)\s*:", text, re.M | re.I)
+                  or re.search(r"(?:^|\s)(?:ANSWER|RESPUESTA)\s*:\s*[a-h](?:\s*,\s*[a-h])*\s*$", text, re.M | re.I)
+                  or not re.search(r"^\s*(?:@[a-z]+:|[PT]:)", text, re.M)
               ):
                   incoming = Path(os.environ["RUNNER_TEMP"]) / "entrada-iso2.txt"
                   incoming.write_text(text, encoding="utf-8")
                   subprocess.run([
                       sys.executable, "scripts/import_aiken.py", str(incoming), "--year", year,
-                      "--group", slug, f"--source={source}", "--output", str(target),
+                      "--group", slug, "--output", str(target),
                   ], check=True)
                   parsed = core.parse_canonical(target.read_text(encoding="utf-8"))
+                  comments = [c for c in parsed.comments if not c.lower().startswith("fuente:")]
+                  metadata = {k: v for k, v in parsed.metadata.items() if k != "fuente"}
               else:
                   parsed = core.parse_canonical(text)
+                  comments = list(parsed.comments)
+                  metadata = dict(parsed.metadata)
               if parsed.errors or not parsed.questions:
                   for error in parsed.errors:
                       print(error, file=sys.stderr)
                   raise ValueError("El archivo debe contener preguntas válidas.")
-              metadata = {**parsed.metadata, "curso": year, "grupo": group, "fuente": source}
+              metadata = {**metadata, "curso": year, "grupo": group}
+              if source:
+                  metadata["fuente"] = source
               metadata.setdefault("titulo", f"ISO II ({year}) — Grupo {group}")
-              target.write_text(core.format_canonical(parsed.questions, metadata, comments=parsed.comments),
+              target.write_text(core.format_canonical(parsed.questions, metadata, comments=comments),
                                 encoding="utf-8", newline="\n")
               subprocess.run([sys.executable, "scripts/build_catalog.py", "--check"], check=True)
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:

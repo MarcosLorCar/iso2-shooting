@@ -735,10 +735,9 @@ async function validateContribution() {
   const metadata = parsed.metadata;
   const year = $("year").value.trim() || metadata.curso || "";
   const group = $("group").value.trim() || metadata.grupo || "";
-  const source = $("source").value.trim() || metadata.fuente || "";
   const errors = [...parsed.errors];
-  if (!validYear(year)) errors.push("Indica un curso académico válido (por ejemplo, 2025-26).");
-  if (!group || !source) errors.push("Indica el grupo o autor y la fuente.");
+  if (!validYear(year)) errors.push("Indica un curso académico válido (por ejemplo, 2026-27).");
+  if (!group) errors.push("Indica el grupo o autor.");
   if (!parsed.questions.length) errors.push("No se encontraron preguntas.");
   if (!catalog) errors.push("El catálogo no está disponible para comprobar duplicados.");
   const accepted = [];
@@ -761,7 +760,7 @@ async function validateContribution() {
   }
   if (revision !== currentRevision) return;
   const output = serialize(accepted, {
-    ...metadata, titulo: metadata.titulo || `ISO II (${year}) — Grupo ${group}`, curso: year, grupo: group, fuente: source,
+    ...metadata, titulo: metadata.titulo || `ISO II (${year}) — Grupo ${group}`, curso: year, grupo: group,
   }, parsed.comments);
   if (accepted.length) {
     const check = parseBank(output);
@@ -785,8 +784,8 @@ async function validateContribution() {
 
 async function ingestFile(file) {
   if (!file) return;
-  if (!/\.txt$/i.test(file.name)) {
-    $("notice").textContent = "Selecciona un archivo .txt.";
+  if (!/\.(?:txt|md)$/i.test(file.name)) {
+    $("notice").textContent = "Selecciona un archivo .txt o .md.";
     return;
   }
   try {
@@ -798,7 +797,7 @@ async function ingestFile(file) {
   }
 }
 
-for (const id of ["input", "year", "group", "source"]) $(id).addEventListener("input", validateContribution);
+for (const id of ["input", "year", "group"]) $(id).addEventListener("input", validateContribution);
 $("file").onchange = () => ingestFile($("file").files[0]);
 $("drop-zone").ondragover = event => {
   if (!Array.from(event.dataTransfer.types).includes("Files")) return;

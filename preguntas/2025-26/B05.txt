@@ -1,0 +1,437 @@
+% Fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@titulo: ISO II (2025-26) — Grupo B05
+@curso: 2025-26
+@grupo: B05
+@fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L04
+
+P: [B05-L4-Q01] ¿Qué es una equivocación realizada por una persona?
+a) Error.
+b) Defecto.
+c) Falta.
+d) Fallo.
+R: a
+---
+
+P: [B05-L4-Q02] ¿Qué tipo de pruebas centran su aplicación en lo que se denomina la "unidad de prueba"?
+a) Pruebas de integración.
+b) Pruebas de aceptación.
+c) Pruebas unitarias.
+d) Pruebas de sistema.
+R: c
+---
+
+P: [B05-L4-Q03] ¿Cuál de las siguientes recomendaciones para el éxito de las pruebas es correcta?
+a) Usar el menor mayor número de valores posible.
+b) Maximizar la cobertura.
+c) No asumir que aparecerán fallos usando otros valores no probados.
+d) Minimizar la cobertura.
+R: b
+---
+
+P: [B05-L4-Q04] ¿Cuál de los siguientes es un criterio de cobertura?
+a) Cada uso (Each use).
+b) Todos los pares (pairwise).
+c) Todas las tuplas de n elementos (n-wise)
+d) Todas las anteriores son correctas.
+R: d
+---
+
+P: [B05-L4-Q05] Según el documento, ¿qué concepto describe el agente encargado de decidir si un programa se comporta adecuadamente para un conjunto de datos dado?
+a) Tester.
+b) Oráculo.
+c) Mutante.
+d) Suite de pruebas.
+R: b
+---
+
+P: [B05-L4-Q06] ¿Cuál de los siguientes tipos de pruebas se caracteriza por ser realizadas por el cliente al final del desarrollo?
+a) Pruebas unitarias.
+b) Pruebas de sistema.
+c) Pruebas de integración.
+d) Pruebas de aceptación.
+R: d
+---
+
+P: [B05-L4-Q07] ¿Cuál de los siguientes criterios de cobertura requiere que cada condición individual se evalúe a true y false al menos una vez?
+a) Cobertura de sentencias.
+b) Cobertura de decisiones.
+c) Cobertura de condiciones.
+d) Cobertura MC/DC.
+R: c
+---
+
+P: [B05-L4-Q08] En el contexto de pruebas de mutación, ¿qué término describe a las versiones alteradas del programa original utilizadas para evaluar la capacidad del conjunto de pruebas?
+a) Estados.
+b) Variantes.
+c) Mutantes.
+d) Escenarios.
+R: c
+---
+
+P: [B05-L4-Q09] ¿Qué tipo de pruebas se basan en conocer únicamente las entradas y salidas del sistema sin considerar su estructura interna?
+a) Pruebas de caja blanca.
+b) Pruebas de caja negra.
+c) Pruebas de mutación.
+d) Pruebas de aceptación.
+R: b
+---
+
+P: [B05-L4-Q10] ¿Cuál de los siguientes niveles de prueba verifica que el sistema completo interactúa correctamente con su entorno?
+a) Pruebas unitarias.
+b) Pruebas de integración.
+c) Pruebas de sistema.
+d) Pruebas de regresión.
+R: c
+---
+
+P: [B05-L4-Q11] ¿Qué criterio de cobertura exige recorrer todas las combinaciones posibles de verdad de las condiciones de una decisión?
+a) Cobertura de decisiones.
+b) Cobertura MC/DC.
+c) Cobertura de condiciones.
+d) Cobertura múltiple de condiciones.
+R: d
+---
+
+P: [B05-L4-Q12] ¿Cuál de las siguientes metodologías se basa en definir características en formato Given-When-Then, facilitando la participación del cliente (mayor abstracción)?
+a) TDD.
+b) BDD.
+c) MC/DC.
+d) AETG.
+R: b
+---
+
+P: [B05-L4-Q13] ¿Qué es lo primero que tenemos que analizar de cara a comprobar que un método funciona correctamente?
+a) Los bloques condicionales.
+b) Los parámetros que toma como entrada el método.
+c) Los atributos de la clase en la que se encuentra el método.
+d) Las pruebas no están destinadas a métodos, sino a clases.
+R: b
+---
+
+P: [B05-L4-Q14] ¿Cuál es la mejor estrategia que se puede utilizar para asignar valores de prueba en un caso de prueba?
+a) Una estrategia Each Use.
+b) Una estrategia Pairwise.
+c) Una estrategia N-Wise.
+d) Todo depende del tipo de producto a probar, de la parte del código, la criticidad, etc.
+R: d
+---
+
+P: [B05-L4-Q15] ¿Cómo se puede medir el nivel de cobertura de sentencias?
+a) Mediante un determinado porcentaje de líneas de código recorridas.
+b) Verificando que cada condición se evalúe a "true" y "false" al menos una vez.
+c) Verificando que cada decisión se evalúe a "true" y a "false" al menos una vez.
+d) Ninguna de las anteriores respuestas es correcta.
+R: a
+---
+
+P: [B05-L4-Q16] A la hora de seleccionar valores para una clase de equivalencia, deberíamos buscar:
+a) Asignar exclusivamente valores dentro del rango de la clase de equivalencia.
+b) No asignar valores no esperados, pues podría fallar nuestro programa.
+c) Asignar valores límite de los rangos de la clase de equivalencia.
+d) Asignar la mayor cantidad de valores posibles para así cubrir más posibilidades en las pruebas.
+R: c
+---
+
+P: [B05-L4-Q17] ¿Qué elemento permite determinar automáticamente si la salida de un programa es la correcta para un caso de prueba?
+a) Test suite.
+b) Mutante.
+c) Oráculo.
+d) Valor límite.
+R: c
+---
+
+P: [B05-L4-Q18] ¿qué criterio de cobertura garantiza que cada decisión completa sea evaluada al menos una vez a true y a false?
+a) Cobertura de sentencias.
+b) Cobertura de decisiones.
+c) MC/DC.
+d) Cobertura múltiple de condiciones.
+R: b
+---
+
+P: [B05-L4-Q19] ¿Qué técnica consiste en proponer valores basados en la intuición del tester sobre dónde puede fallar el sistema?
+a) Valores límite.
+b) Particiones de equivalencia.
+c) Conjetura de errores.
+d) Pairwise.
+R: c
+---
+
+P: [B05-L4-Q20] ¿Cuál de las siguientes afirmaciones define correctamente las pruebas de mutación?
+a) Comparan diferentes conjuntos de datos con el mismo programa.
+b) Evalúan la robustez del software ejecutándolo en hardware distinto.
+c) Generan versiones modificadas del programa para comprobar si el test suite detecta cambios.
+d) Solo se aplican a pruebas de caja negra.
+R: c
+---
+
+P: [B05-L4-Q21] ¿qué objetivo clave tienen las pruebas además de demostrar que el programa funciona bien?
+a) Reducir el número total de líneas de código.
+b) Encontrar fallos antes del paso a producción.
+c) Aumentar el rendimiento del sistema.
+d) Minimizar el número de módulos.
+R: b
+---
+
+P: [B05-L4-Q22] ¿Qué característica define a las pruebas de caja negra?
+a) Analizan únicamente los flujos internos del código.
+b) Se centran en la estructura del programa y sus decisiones.
+c) Se basan en conocer entradas y salidas, sin ver el interior.
+d) Buscan maximizar la cobertura MC/DC.
+R: c
+---
+
+P: [B05-L4-Q23] ¿Qué criterio de cobertura requiere que todas las combinaciones de verdad posibles de las condiciones sean evaluadas?
+a) Cobertura de decisiones.
+b) Cobertura de sentencias.
+c) Cobertura modificada de condiciones/decisiones.
+d) Cobertura múltiple de condiciones.
+R: d
+---
+
+P: [B05-L4-Q24] ¿Cuál es la ventaja principal sobre las pruebas de mutación?
+a) Reducen drásticamente el número de casos de prueba necesarios.
+b) Permiten evaluar y mejorar la calidad de un conjunto de pruebas.
+c) Eliminan la necesidad de testers humanos.
+d) Automatizan por completo la generación de requisitos.
+R: b
+---
+
+P: [B05-L4-Q17] Según el PDF, ¿qué objetivo clave tienen las pruebas además de demostrar que el programa funciona bien?
+a) Reducir el número total de líneas de código.
+b) Encontrar fallos antes del paso a producción.
+c) Aumentar el rendimiento del sistema.
+d) Minimizar el número de módulos.
+R: b
+---
+
+
+T: L21
+
+P: [B05-L21-Q01] ¿Qué entendemos por "Branching" o "Ramificación"?
+a) La creación de una nueva versión del sistema que incorpora un subconjunto de las capacidades de la versión final del mismo.
+b) La creación de una nueva línea base o rama que se desarrollará siempre en conjunto con las ramas ya existentes.
+c) La creación de una nueva línea base o rama que puede desarrollarse independientemente con respecto a las ya existentes.
+d) La evaluación, coordinación y aprobación de cambios a los elementos de la configuración del sistema.
+R: c
+---
+
+P: [B05-L21-Q02] Al conjunto de software publicado de una aplicación, el cual puede contener únicamente una parte de la misma se le conoce como:
+a) Release.
+b) Branch.
+c) Change Request.
+d) MVP.
+R: a
+---
+
+P: [B05-L21-Q03] Uno de los formatos de versionado más utilizados es:
+a) MMP (Minor, Mirror, Path)
+b) MMP (Major, Minor, Patch)
+c) YRP (Year, Release, Patch)
+d) Todos los anteriores son formatos de versionado muy utilizados hoy en día.
+R: b
+---
+
+P: [B05-L21-Q04] La afirmación "GitHub es una de las herramientas de gestión de versiones más utilizadas y aceptadas hoy en día." es...:
+a) Verdadera.
+b) Falsa, la herramienta de gestión de versiones por excelencia es Maven.
+c) Falsa, GitHub no es una herramienta de gestión de versiones, sino de gestión de recursos humanos.
+d) Falsa, Git es una de las herramientas más utilizadas para el control de versiones, mientras que GitHub es una plataforma utilizada por Git para gestionar repositorios.
+R: d
+---
+
+P: [B05-L21-Q05] ¿Qué tipo de liberalizaciones podemos encontrar en los sistemas software?
+a) Software masivo y software minimo.
+b) Software masivo y software a medida.
+c) Software libre y software de propietario.
+d) Software funcional y software estructurado.
+R: b
+---
+
+P: [B05-L21-Q06] En el proceso de ramificación, la rama principal con la revisión en desarrollo o mantenimiento se llama:
+a) Rama master.
+b) Rama de características.
+c) Rama de release.
+d) Rama de desarrollo.
+R: d
+---
+
+P: [B05-L21-Q07] El documento que establece los elementos necesarios para ejercer la gestión de configuración lo llamamos:
+a) Configuration Management Plan.
+b) Codeline.
+c) Change Request.
+d) Baseline.
+R: a
+---
+
+P: [B05-L21-Q08] ¿Cuál de las siguientes ventajas no es aportada por las herramientas de gestión de versiones?
+a) Gestión de almacenamiento.
+b) Soporte al proyecto.
+c) Seguridad al código implementado.
+d) Identificación de versión y liberalización.
+R: c
+---
+
+P: [B05-L21-Q09] ¿Cuál es el principal beneficio de establecer líneas base durante el ciclo de vida del software?
+a) Permitir que los desarrolladores trabajen sin control ni restricciones.
+b) Facilitar la identificación y control formal de versiones aprobadas del sistema.
+c) Garantizar que el software se ejecute más rápido.
+d) Reemplazar el proceso de gestión de versiones.
+R: b
+---
+
+P: [B05-L21-Q10] ¿Qué resultado se obtiene al aplicar correctamente la Gestión de Configuración según IEEE 828?
+a) Mayor velocidad en la compilación del sistema.
+b) Integridad y trazabilidad de los elementos de configuración a lo largo de su vida útil.
+c) Disminución del número de líneas de código del proyecto.
+d) Automatización completa del proceso de pruebas.
+R: b
+---
+
+P: [B05-L21-Q11] En la gestión de cambios, ¿qué papel cumple el Configuration Control Board (CCB)?
+a) Ejecutar pruebas unitarias automáticas.
+b) Aprobar o rechazar las solicitudes de cambio a la configuración del sistema.
+c) Compilar los diferentes componentes del sistema.
+d) Crear ramas paralelas de desarrollo.
+R: b
+---
+
+P: [B05-L21-Q12] ¿Qué elemento forma parte del conjunto de productos de trabajo de la gestión de configuración?
+a) Informe del estado de la configuración.
+b) Documento de requisitos del usuario.
+c) Manual de usuario final.
+d) Plan de mantenimiento correctivo.
+R: a
+---
+
+P: [B05-L21-Q13] ¿Cuál de las siguientes actividades básicas NO es encargada la gestión de configuración?
+a) Gestión de entregas.
+b) Implementación del código.
+c) Construcción de la solución.
+d) Gestión de cambios.
+R: b
+---
+
+P: [B05-L21-Q14] A la hora de realizar el versionado del proyecto: Ejemplo: "1.3.4", el segundo numero, ¿como se denomina?
+a) Patch.
+b) Mayor.
+c) Minor.
+d) Ninguna de las anteriores.
+R: c
+---
+
+P: [B05-L21-Q15] ¿Cual de las siguientes afirmaciones sobre la liberalización es FALSA?
+a) La liberalización beta se usa para recibir feedback de tu proyecto.
+b) La liberalización final que se entrega a la comunidad o cliente tiene el versionado 1.0.0.
+c) Las liberalizaciones no son ejecutables.
+d) Todas son falsas.
+R: c
+---
+
+P: [B05-L21-Q16] Estoy desarrollando un proyecto que he liberado y actualmente se encuentra en la versión 1.5.8, ¿Si quiero añadirle una nueva interfaz con nuevas funcionalidad, y después de un tiempo arreglo unos "bugs", que versión tendría?
+a) 1.6.9
+b) 2.6.8
+c) 2.1.0
+d) 2.0.1
+R: d
+---
+
+P: [B05-L21-Q17] ¿Qué propósito tiene la auditoría de configuración dentro del proceso de Gestión de la Configuración?
+a) Detectar errores de programación antes de la compilación.
+b) Verificar que los elementos de configuración y sus versiones cumplen con los estándares y procedimientos establecidos.
+c) Sustituir la gestión de versiones en el control del proyecto.
+d) Automatizar la documentación del sistema.
+R: b
+---
+
+P: [B05-L21-Q18] ¿Cuál de los siguientes NO es un producto de trabajo típico de la Gestión de Configuración?
+a) Registro de gestión de configuración.
+b) Plan de gestión de configuración.
+c) Manual de usuario.
+d) Informe de evaluación de configuración.
+R: c
+---
+
+P: [B05-L21-Q19] ¿Qué ocurre cuando una nueva línea base es establecida en un proyecto?
+a) Se eliminan las versiones anteriores del sistema.
+b) Se bloquean los elementos de configuración y solo pueden modificarse mediante procedimientos formales de cambio.
+c) Se reinicia el versionado desde 0.0.0.
+d) Se sustituye automáticamente el sistema en producción.
+R: b
+---
+
+P: [B05-L21-Q20] ¿Qué tipo de rama se crea específicamente para resolver defectos graves encontrados en producción?
+a) Rama feature.
+b) Rama release.
+c) Rama hotfix.
+d) Rama develop.
+R: c
+---
+
+P: [B05-L21-Q21] El propósito de la gestión de la configuración es...
+a) Gestionar y controlar los elementos y configuraciones del sistema durante el ciclo de vida.
+b) Gestionar la coherencia entre un producto y su definición de configuración asociada.
+c) Todas las anteriores son correctas.
+d) Ninguna de las anteriores.
+R: c
+---
+
+P: [B05-L21-Q22] ¿De qué se encarga el consejo de control de configuración?
+a) Se trata de cualquier persona o grupo de personas designado para ser responsable de que las actividades de la CM sean planificadas y ejecutadas
+b) Se trata del grupo de personas responsables de evaluar y aceptar o rechazar los cambios propuestos a los elementos de configuración, y de asegurar la implementación de los cambios propuestos.
+c) Se trata del grupo de personas que implementan los cambios en la configuración del proyecto, así como actualizaciones y cambios funcionales, sin revisión o aceptación previa, ya que esta vendrá después por otro grupo autorizado.
+d) No existe dicho grupo en un plan de gestión de configuración.
+R: b
+---
+
+P: [B05-L21-Q23] ¿Qué entendemos por versioning?
+a) Es la asignación de un único identificador de versión a estados específicos de elementos de configuración del software.
+b) Una publicación o republicación de un elemento de configuración software, asociado con una compilación completa o recompilación del elemento de configuración
+c) Gestión de las actividades encaminadas a la publicación de una o más versiones de software a uno o más clientes.
+d) Todas son correctas.
+R: a
+---
+
+P: [B05-L21-Q24] -¿Cuáles de las siguientes son resultados de de la realización del proceso de gestión de configuración?
+a) Se identifican y gestionan los elementos que requieran de la gestión de configuración.
+b) Se establecen las líneas base de la configuración.
+c) La información del estado de la configuración está disponible
+d) Todas las anteriores.
+R: d
+---
+
+P: [B05-L21-Q25] ¿Cuál es el propósito principal del proceso de gestión de versiones?
+a) Asegurar que los cambios realizados por los desarrolladores no interfieran entre sí.
+b) Gestionar las auditorías del sistema y controlar los defectos en producción.
+c) Coordinar la documentación y los informes del proyecto.
+d) Automatizar la creación de scripts de construcción.
+R: a
+---
+
+P: [B05-L21-Q26] ¿Qué representa una “línea de código” en el contexto de la gestión de versiones?
+a) Una colección de archivos de configuración aprobados.
+b) Una secuencia de versiones de código fuente derivadas unas de otras.
+c) Un conjunto de scripts de construcción y compilación.
+d) Un repositorio donde se almacenan únicamente las versiones liberadas.
+R: b
+---
+
+P: [B05-L21-Q27] ¿Cuál es el objetivo principal del proceso de ramificación (branching)?
+a) Reducir el tamaño del repositorio principal.
+b) Evitar conflictos entre programadores mediante la creación de líneas de trabajo independientes.
+c) Acelerar la compilación y el despliegue de versiones.
+d) Eliminar ramas obsoletas para mejorar la trazabilidad del código.
+R: b
+---
+
+P: [B05-L21-Q28] ¿Qué tipo de liberación se caracteriza por incluir todas las funcionalidades completas y corregir los errores de la fase anterior?
+a) Liberación Alpha.
+b) Liberación Beta.
+c) Liberación Final o de Producción.
+d) Liberación Delta.
+R: b
+---

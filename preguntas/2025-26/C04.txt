@@ -1,0 +1,1617 @@
+% Fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@titulo: ISO II (2025-26) — Grupo C04
+@curso: 2025-26
+@grupo: C04
+@fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L02
+
+P: [C04-L2-Q01] ¿Cuáles son las actividades básicas de la Gestión de la Configuración?:
+a) Análisis de riesgos, estimación de costes y personal.
+b) Gestión de requisitos, planificación del proyecto y control de calidad.
+c) Gestión del cambio, gestión de versiones, construcción del sistema y entregas.
+d) Diseño de la arquitectura del sistema, codificación y pruebas unitarias.
+R: c
+---
+
+P: [C04-L2-Q02] ¿Cuál es la definición correcta de la línea base?:
+a) Un conjunto aleatorio de componentes del proyecto.
+b) Una colección organizada del proyecto sin posibilidad de trazabilidad.
+c) Un producto no revisado ni acordado formalmente.
+d) Una colección del proyecto controlada y aprobada formalmente en un momento específico.
+R: d
+---
+
+P: [C04-L2-Q03] ¿Cuál es la diferencia principal entre una versión Alpha y una versión Beta?:
+a) La versión Alpha es la primera fase de pruebas y puede tener problemas de estabilidad.
+b) La versión Alpha se lanza después de la Beta y está lista para empezar a generar dinero.
+c) La versión Beta se lanza antes que la Alpha y contiene más errores.
+d) La versión Beta es la primera fase de pruebas y puede tener problemas de estabilidad.
+R: a
+---
+
+P: [C04-L2-Q04] ¿Qué elementos puede incluir una nueva liberación de software según el proceso de liberalización ?:
+a) El código fuente y los informes de errores.
+b) Código ejecutable, archivos de configuración, archivos de datos, programa de instalación y documentación.
+c) Documentación escrita y los manuales de usuario.
+d) Archivos temporales y registros de compilación.
+R: b
+---
+
+P: [C04-L2-Q05] ¿Cómo tiene que ser evaluada una petición de cambio?:
+a) Se tiene que hacer un estudio viabilidad económica.
+b) Se tiene que hacer un estudio de viabilidad temporal.
+c) Se tiene que hacer un estudio de viabilidad técnica.
+d) Todas las anteriores son correctas.
+R: d
+---
+
+P: [C04-L2-Q06] ¿Cuál es el principal propósito de la Gestión de la Configuración según la norma ISO 12207?:
+a) Asegurar la disponibilidad del software en entornos de producción.
+b) Gestionar y controlar los elementos y configuraciones del sistema durante su ciclo de vida.
+c) Documentar exclusivamente los cambios realizados en el código fuente.
+d) Mantener la trazabilidad únicamente de los requisitos funcionales.
+R: b
+---
+
+P: [C04-L2-Q07] En el contexto de la gestión de configuración, ¿qué responsabilidad tiene el Consejo de Control de Configuración (CCB)?:
+a) Desarrollar código fuente y gestionar las ramas de desarrollo.
+b) Evaluar, aprobar o rechazar las peticiones de cambio a los elementos de configuración.
+c) Diseñar la interfaz pública del sistema.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L2-Q08] ¿Qué tipo de información se almacena en una Base de Datos de Gestión de Configuración (CMDB)?:
+a) Los registros de auditoría de seguridad del sistema operativo.
+b) El estado y las relaciones de los elementos de configuración a lo largo del ciclo de vida.
+c) Las métricas de rendimiento del sistema en ejecución.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L2-Q09] ¿Cuál es la función principal del proceso de liberación (release management)?:
+a) Eliminar versiones antiguas del sistema.
+b) Planificar, empaquetar y entregar versiones del software a los clientes.
+c) Controlar únicamente las pruebas del sistema.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L2-Q010] ¿Qué sucede cuando se detecta un error grave en producción según Git Flow?:
+a) Se corrige directamente en develop.
+b) Se crea una rama hotfix para resolver el problema y luego se fusiona.
+c) Se elimina la versión anterior del repositorio.
+d) Se “fusiona” la rama develop con la rama main.
+R: b
+---
+
+P: [C04-L2-Q011] Según la IEEE 828, la gestión de configuración establece y protege ____ de un producto, o de los componentes de un producto:
+a) La integridad.
+b) La seguridad.
+c) La implementación.
+d) El beneficio.
+R: a
+---
+
+P: [C04-L2-Q12] ¿Cuál es la función de la actividad de Gestión del cambio?:
+a) Hacer el seguimiento de las peticiones de cambios al software por parte de clientes y desarrolladores, estimar los costes y el efecto de realizar dichos cambios.
+b) Cuando cambiamos de versión, tenemos que documentar cada cambio que se ha producido entre la anterior versión y la nueva y el por qué se ha hecho.
+c) La gestión del cambio sirve como historial de todos los cambios que ya se han hecho en el Proyecto y el por qué se hizo el cambio y por quién.
+d) Esa actividad no existe en la gestión de la configuración.
+R: a
+---
+
+P: [C04-L2-Q13] ¿Para qué nos sirve hacer “branching” (rama) en nuestro proyecto?:
+a) Para cuando terminamos una versión crear una rama que contiene esa versión y ya no la seguimos más.
+b) Para crear una nueva línea base a partir de una versión existente, y poder desarrollar de forma independiente ambas líneas.
+c) Ese término no lo usamos para gestionar la configuración.
+d) Es un conjunto de versiones de un componente de software y otros elementos de configuración de los cuales depende dicho componente.
+R: b
+---
+
+P: [C04-L2-Q14] ¿Qué es la gestión de versiones?:
+a) Es el seguimiento de las diferentes versiones de los componentes y comprobar que los cambios hechos por los diferentes desarrolladores no interfieren entre sí.
+b) Es la gestión de las peticiones de cambio al software para estimar costes, el efecto de realizar los cambios, y si debemos implementarlos o no para crear una nueva versión.
+c) Es el ensamblado de los componentes del programa para crear una nueva versión con todos los cambios desde la anterior.
+d) Esa gestión no existe.
+R: a
+---
+
+P: [C04-L2-Q15] ¿Qué son los deltas o incrementos?:
+a) Son, únicamente, los avances que hagamos en la fase de implementación del proyecto.
+b) Los deltas son solo la documentación que hacemos cada vez que pasamos de una versión a otra.
+c) Cualquier avance generado tras una iteración del desarrollo, puede ser un módulo, una clase, un documento, etc.
+d) Cada vez que nos reunimos con el cliente, generamos un incremento con todos los cambios que hayamos hecho hasta ese momento.
+R: c
+---
+
+P: [C04-L2-Q16] ¿Cuál de las siguientes afirmaciones sobre los baselines (líneas base) es incorrecta?:
+a) Es un producto que ha sido formalmente revisado y sobre el que se ha alcanzado un acuerdo.
+b) Solo se pueden modificar mediante un procedimiento formal.
+c) Representa un hito de cada fase de desarrollo.
+d) Se pueden actualizar libremente por cualquier desarrollador sin aprobación.
+R: d
+---
+
+P: [C04-L2-Q17] ¿Cuál de las siguientes aportaciones de las herramientas de gestión de versiones NO es correcta?:
+a) Gestión de almacenamiento.
+b) Registro del historial de cambios.
+c) Identificación de versión y liberalización.
+d) Eliminación automática de versiones antiguas sin aprobación.
+R: d
+---
+
+P: [C04-L2-Q18] ¿Cuál de las siguientes afirmaciones sobre un MVP (Producto Mínimo Viable) es correcta?:
+a) Es una versión final del producto completamente desarrollada y lista para su lanzamiento masivo.
+b) Es una versión del producto con las características mínimas necesarias para validar si aporta valor al cliente y obtener retroalimentación.
+c) Es una versión muy básica del producto, incompleta y sin valor para el usuario final.
+d) Es un prototipo interno que nunca se muestra a los clientes reales.
+R: b
+---
+
+P: [C04-L2-Q19] ¿Cuál es la diferencia entre una línea de código y una línea base?:
+a) Una línea de código es una secuencia evolutiva de versiones del código fuente a lo largo del tiempo, mientras que una línea base es un punto concreto y aprobado que define una versión específica y completa del sistema.
+b) Una línea de código contiene solo librerías y configuraciones, mientras que una línea base contiene únicamente el código fuente.
+c) No hay diferencia, ambos términos se refieren a lo mismo en el contexto de la gestión de versiones.
+d) Una línea de código es una versión estable y aprobada del sistema completo, mientras que una línea base es simplemente una secuencia histórica de cambios de código.
+R: a
+---
+
+P: [C04-L2-Q20] ¿Cuál es el propósito de una rama hotfix en Git Flow?:
+a) Desarrollar nuevas funcionalidades de largo plazo.
+b) Corregir defectos graves encontrados en producción de forma urgente.
+c) Sustituir la rama develop como principal de desarrollo.
+d) Probar nuevas versiones experimentales antes de liberarlas.
+R: b
+---
+
+P: [C04-L2-Q21] ¿Cuál de las siguientes actividades forma parte del proceso de Gestión de la Configuración según ISO 12207?:
+a) Diseño de la arquitectura del sistema.
+b) Gestión del cambio, gestión de versiones, construcción del sistema y gestión de liberaciones.
+c) Validación y verificación de requisitos.
+d) Análisis de impacto de fallos en el hardware.
+R: b
+---
+
+P: [C04-L2-Q22] ¿Cuál de los siguientes elementos forma parte del Plan de Gestión de Configuración (CM Plan)?:
+a) Solo las políticas de control de versiones.
+b) Los criterios para la identificación de los elementos de configuración y las responsabilidades de CM.
+c) Únicamente el cronograma de entregas del proyecto.
+d) El listado de incidencias detectadas durante las pruebas.
+R: b
+---
+
+P: [C04-L2-Q23] ¿Qué papel desempeña el Configuration Control Board (CCB)?:
+a) Es el equipo encargado de ejecutar las pruebas unitarias.
+b) Evalúa, acepta o rechaza las peticiones de cambio y controla su implementación.
+c) Supervisa el rendimiento del sistema en producción.
+d) Define la interfaz pública del software.
+R: b
+---
+
+P: [C04-L2-Q24] Según el versionado semántico (Semantic Versioning), ¿cuándo debe incrementarse el número major (X)?:
+a) Cuando se añaden nuevas funciones compatibles con versiones anteriores.
+b) Cuando se corrigen errores menores sin afectar la API.
+c) Cuando se introducen cambios incompatibles con versiones anteriores.
+d) Cuando se agrega metadatos de compilación al código.
+R: c
+---
+
+P: [C04-L2-Q25] En el flujo Git Flow, ¿cuál es el propósito principal de la rama release?:
+a) Integrar nuevas funcionalidades experimentales antes de ser aprobadas.
+b) Preparar la versión en preproducción corrigiendo defectos antes de su liberación final.
+c) Contener únicamente versiones estables ya liberadas.
+d) Desarrollar parches urgentes para errores críticos en producción.
+R: b
+---
+
+P: [C04-L2-Q26] ¿Qué documento registra el estado actual de los elementos de configuración y su evolución a lo largo del ciclo de vida?:
+a) El Plan de Gestión de Configuración.
+b) El Informe del Estado de la Configuración.
+c) El Registro de Peticiones de Cambio.
+d) El Informe de Evaluación de la Configuración.
+R: b
+---
+
+P: [C04-L2-Q27] Según la IEEE 828, ¿en qué fase del ciclo de vida comienza la gestión de la configuración?:
+a) Solo durante el mantenimiento del software.
+b) Desde la determinación de las necesidades de los usuarios y la definición de requisitos.
+c) Únicamente en la fase de pruebas y entrega del producto.
+d) Cuando se crea la primera versión estable del sistema.
+R: b
+---
+
+P: [C04-L2-Q28] ¿Qué significa que una línea base esté “controlada” ?:
+a) Que solo puede modificarse con aprobación formal siguiendo un procedimiento de cambio.
+b) Que se puede alterar libremente para adaptarla a los cambios del cliente.
+c) Que no tiene restricciones de acceso para los desarrolladores.
+d) Que es una copia temporal del sistema en desarrollo.
+R: a
+---
+
+P: [C04-L2-Q29] ¿Cuál de los siguientes elementos NO forma parte de los productos de trabajo de la Gestión de la Configuración según Pino et al. (2018) ?:
+a) Registro de gestión de configuración.
+b) Informe de entrega del sistema.
+c) Especificación de requisitos del usuario.
+d) Línea base de configuración.
+R: c
+---
+
+P: [C04-L2-Q30] ¿Qué caracteriza a las herramientas de Gestión de Configuración (CM Tools) ?:
+a) Permiten rastrear versiones, cambios y liberaciones dentro de un proyecto software.
+b) Se utilizan únicamente para documentar los requisitos del sistema.
+c) Solo almacenan los binarios finales del sistema.
+d) Sustituyen el control de cambios manual en los documentos legales del proyecto.
+R: a
+---
+
+P: [C04-L2-Q31] ¿Cuál de las siguientes actividades corresponde a la Gestión de la configuración?:
+a) Gestión del cambio.
+b) Gestión de liberaciones / entregas.
+c) Todas las respuestas son correctas.
+d) Gestión de versiones.
+R: c
+---
+
+P: [C04-L2-Q32] ¿Cuál de los siguientes no es un concepto de la gestión de la configuración?
+a) Baseline.
+b) Stakeholder.
+c) Branching.
+d) Change request.
+R: b
+---
+
+P: [C04-L2-Q33] Introduce en su proyecto con versión 2.0.1 un cambio menor, compatible con la versión anterior. ¿Cómo deberá incrementar el versionado?:
+a) 3.0.0.
+b) 2.0.2.
+c) 2.1.0.
+d) 2.1.1
+R: c
+---
+
+P: [C04-L2-Q34] Si realiza un cambio no compatible con versiones anteriores en su proyecto con versión 3.2.2 y después realiza un parche menor, ¿Con qué versión queda el proyecto?:
+a) 4.2.2.
+b) 3.2.3.
+c) 3.3.1.
+d) 4.0.1.
+R: d
+---
+
+P: [C04-L2-Q35] ¿Para qué sirve el versionado?:
+a) B y D son correctas.
+b) Para la publicación/liberación de un producto software.
+c) Para marcar grandes cambios en el proyecto.
+d) Para la especificación de una baseline concreta.
+R: a
+---
+
+
+T: L03
+
+P: [C04-L3-Q01] ¿Cuál de las opciones NO ES una de las columnas de modelo MMIS 2.0 AENOR-AQCLAB?:
+a) Proceso de evaluación.
+b) Marco de medición.
+c) Modelo de procesos.
+d) Modelo de productos.
+R: d
+---
+
+P: [C04-L3-Q02] ¿Cuáles son las fases del ciclo de mejora continuo?:
+a) Plan-Do-Check-Act.
+b) Plan-Act-Improve-Repeat.
+c) Think-Make-Improve-Act.
+d) Ese concepto no existe.
+R: a
+---
+
+P: [C04-L3-Q03] ¿Cuál es una de las características del concepto de calidad?:
+a) Los criterios de calidad son independientes.
+b) Es absoluta.
+c) Está sujeta a restricciones.
+d) Todas son una característica.
+R: c
+---
+
+P: [C04-L3-Q04] ¿Con que breve definición se relaciona más la calidad?:
+a) Adecuación al uso.
+b) Especificaciones técnicas inmensas en todos los aspectos.
+c) Cumplimiento de todos los requisitos.
+d) Todas son correctas.
+R: a
+---
+
+P: [C04-L3-Q05] ¿Qué ISO trata la evaluación de los procesos?:
+a) ISO 33000.
+b) ISO 25000.
+c) ISO 12207.
+d) ISO 9000.
+R: a
+---
+
+P: [C04-L3-Q06] ¿Qué característica NO forma parte de la “Fiabilidad” en el modelo ISO 25010?:
+a) Madurez.
+b) Disponibilidad.
+c) Tolerancia a fallos.
+d) Modularidad.
+R: d
+---
+
+P: [C04-L3-Q07] En el modelo ISO 25010, la “Mantenibilidad” incluye entre sus subcaracterísticas:
+a) Reusabilidad, Capacidad para ser analizado y Capacidad para ser probado.
+b) Madurez, Disponibilidad y Tolerancia a fallos.
+c) Autenticidad, Integridad y No repudio.
+d) Capacidad de recuperación, Estética de la interfaz y Accesibilidad.
+R: a
+---
+
+P: [C04-L3-Q08] En el marco ISO/IEC 33000, el nivel 0 de madurez se denomina:
+a) Inmadura.
+b) Básica.
+c) Establecida.
+d) Predecible.
+R: a
+---
+
+P: [C04-L3-Q09] ¿Qué diferencia hay entre una evaluación por capacidad y una por madurez?:
+a) La primera se aplica a procesos y la segunda a la organización.
+b) La primera se aplica a organizaciones y la segunda a procesos.
+c) Ambas miden lo mismo con distinto nombre.
+d) Ninguna de las opciones es correcta.
+R: a
+---
+
+P: [C04-L3-Q10] ¿Cuál de los siguientes autores asocia la calidad al concepto de “cero defectos”?:
+a) Juran.
+b) Crosby.
+c) Deming.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L3-Q11] Según la norma ISO 25010, la “Fiabilidad” de un producto software incluye características como:
+a) Completitud funcional, adecuación y corrección funcional.
+b) Adaptabilidad, capacidad para ser instalado y reemplazado.
+c) Madurez, disponibilidad, tolerancia a fallos y capacidad de recuperación.
+d) Coexistencia y multiplataforma.
+R: c
+---
+
+P: [C04-L3-Q12] En el contexto de calidad, la definición de Juran describe la calidad como:
+a) Grado en que un conjunto de características cumple los requisitos.
+b) Cero defectos.
+c) Adecuación al uso.
+d) Conformidad con requisitos y confiabilidad en funcionamiento.
+R: c
+---
+
+P: [C04-L3-Q13] Según el modelo de evaluación ISO 33000, una organización en el nivel de madurez “Predecible” se caracteriza por:
+a) Gestionar cuantitativamente sus procesos.
+b) No tener implementación efectiva de los procesos.
+c) Mejora constante de sus procesos.
+d) Implementar y alcanzar los objetivos pautados de los procesos.
+R: a
+---
+
+P: [C04-L3-Q14] En la norma ISO 25010, la característica “Capacidad de uso” incluye entre otras:
+a) Coexistencia y multiplataforma.
+b) Modularidad y Reusabilidad.
+c) Capacidad para ser instalado y reemplazado.
+d) Capacidad para reconocer su adecuación, estética de la interfaz y accesibilidad.
+R: d
+---
+
+P: [C04-L3-Q15] Según el ciclo de mejora continua (PDCA), la fase “Check” consiste en:
+a) Implementar los procesos planificados.
+b) Medir y evaluar los resultados frente a los objetivos establecidos.
+c) Identificar oportunidades de mejora y estandarizar los procesos.
+d) Definir los objetivos y planificar los siguientes pasos.
+R: b
+---
+
+P: [C04-L3-Q16] ¿Qué principio de calidad establece que “la calidad de un producto es determinada por la calidad del proceso usado para desarrollarlo”?:
+a) Principio de mejora continua.
+b) Principio de gestión de calidad.
+c) Principio de proceso de calidad.
+d) Principio de Humphrey.
+R: d
+---
+
+P: [C04-L3-Q17] Según el modelo CMMI, ¿cuál de los siguientes NO es un tipo de constelación?:
+a) CMMI-DEV.
+b) CMMI-SVC.
+c) CMMI-QA.
+d) CMMI-ACQ.
+R: c
+---
+
+P: [C04-L3-Q18] En el modelo de madurez de procesos ISO 33000, ¿qué nivel corresponde a una organización que mejora continuamente sus procesos?:
+a) Establecida.
+b) Predecible.
+c) Innovada.
+d) Gestionada.
+R: c
+---
+
+P: [C04-L3-Q19] ¿Cuál de los siguientes modelos está orientado a PYMEs y pequeños grupos de desarrollo, con menor inversión y burocracia?:
+a) ISO/IEC 12207.
+b) CMMI.
+c) ISO 33000.
+d) MMIS 2.0.
+R: d
+---
+
+P: [C04-L3-Q20] ¿Qué responsabilidad clave de la mejora del proceso implica identificar oportunidades para optimizar los resultados?:
+a) Definir el proceso.
+b) Medir el proceso.
+c) Controlar el proceso.
+d) Mejorar el proceso.
+R: d
+---
+
+P: [C04-L3-Q21] Según ISO 25010, la característica “Seguridad” incluye:
+a) Completitud funcional y adecuación funcional.
+b) Confidencialidad, integridad y autenticidad.
+c) Coexistencia e interoperabilidad.
+d) Modularidad y capacidad para ser probado.
+R: b
+---
+
+P: [C04-L3-Q22] ¿Cuál es la primera fase del proceso de evaluación de calidad definido en ISO 25040?:
+a) Diseñar la evaluación.
+b) Finalizar la evaluación.
+c) Establecer requisitos de evaluación.
+d) Llevar a cabo la evaluación.
+R: c
+---
+
+P: [C04-L3-Q23] ¿Qué nivel del modelo ISO 33000 describe a una organización que “gestiona cuantitativamente sus procesos”?:
+a) Nivel 1 – Básica.
+b) Nivel 3 – Establecida.
+c) Nivel 4 – Predecible.
+d) Nivel 5 – Innovada.
+R: c
+---
+
+P: [C04-L3-Q24] ¿Qué responsabilidad de la mejora del proceso implica recopilar datos sobre su rendimiento?:
+a) Definir el proceso.
+b) Medir el proceso.
+c) Controlar el proceso.
+d) Mejorar el proceso.
+R: b
+---
+
+P: [C04-L3-Q25] ¿Cuál de las siguientes NO es subcaracterística de la portabilidad en 25010?:
+a) Adaptabilidad.
+b) Capacidad para ser instalado.
+c) Capacidad para ser reemplazado.
+d) Disponibilidad.
+R: d
+---
+
+P: [C04-L3-Q26] ¿Cuál de las siguientes afirmaciones refleja mejor el concepto de adecuación al uso?:
+a) El producto cumple todas las especificaciones internas aunque no satisfaga al usuario.
+b) El producto es visualmente atractivo aunque no funcione correctamente.
+c) El producto satisface las necesidades expresadas o implícitas del usuario bajo condiciones determinadas.
+d) El producto tiene el menor coste posible sin importar su funcionamiento.
+R: c
+---
+
+P: [C04-L3-Q27] ¿Cuál de los siguientes atributos pertenece a la característica Fiabilidad del modelo ISO 25010?:
+a) Modularidad.
+b) Tolerancia a fallos.
+c) Estética de la interfaz de usuario.
+d) Portabilidad.
+R: b
+---
+
+P: [C04-L3-Q28] En el ciclo PDCA, la fase Check corresponde a:
+a) Ejecutar los procesos planificados.
+b) Evaluar y medir los resultados obtenidos.
+c) Planificar objetivos y procesos necesarios.
+d) Implementar acciones de mejora.
+R: b
+---
+
+P: [C04-L3-Q29] En el modelo de madurez ISO/IEC 33000, el nivel 3 Establecida se caracteriza por:
+a) No tener procesos implementados de manera efectiva.
+b) Gestionar cuantitativamente los procesos.
+c) Utilizar procesos definidos basados en estándares.
+d) Mejorar continuamente los procesos para cumplir objetivos de negocio.
+R: c
+---
+
+P: [C04-L3-Q30] ¿Cuál de las siguientes NO es una responsabilidad clave de la mejora de procesos?:
+a) Definir el proceso.
+b) Medir el proceso.
+c) Automatizar completamente el proceso.
+d) Controlar el proceso.
+R: c
+---
+
+P: [C04-L3-Q31] ¿Cuál de los siguientes conceptos no está relacionado con la calidad de un producto software?:
+a) Adecuación funcional.
+b) Modelo de procesos.
+c) Mantenibilidad.
+d) Seguridad.
+R: b
+---
+
+P: [C04-L3-Q32] ¿Cuál de los siguientes conceptos no está relacionado con la seguridad?:
+a) Autenticidad.
+b) Integridad.
+c) Tolerancia a fallos.
+d) Confidencialidad.
+R: c
+---
+
+P: [C04-L3-Q33] ¿Cuál de los siguientes artefactos no es necesario para mejorar los procesos?:
+a) Modelos de ciclo de vida.
+b) Modelos de evaluación.
+c) Modelos de mejora de procesos.
+d) Modelos de referencia de procesos.
+R: a
+---
+
+P: [C04-L3-Q34] ¿Cuál de las siguientes definiciones se ajusta menos al concepto de calidad de software?:
+a) Grado en el que un conjunto de características inherentes cumple con los requisitos.
+b) Conformidad con requisitos y confiabilidad en funcionamiento.
+c) Adecuación del producto al uso.
+d) Grado en que el desarrollo del producto se ajusta al calendario.
+R: d
+---
+
+P: [C04-L3-Q35] ¿Cuál de los siguientes conceptos está relacionado con la calidad?:
+a) Reparación.
+b) Stakeholder.
+c) Modelo de calidad.
+d) A y C son correctas.
+R: d
+---
+
+
+T: L04
+
+P: [C04-L4-Q01] ¿Cuál es el principal objetivo de las pruebas de software?:
+a) Demostrar que el software no tiene ningún error.
+b) Encontrar fallos antes del paso a producción.
+c) Garantizar que el usuario nunca detecte un fallo.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L4-Q02] Caso de prueba: ¿qué NO forma parte de su definición de conjunto?:
+a) Valores de entrada.
+b) Precondiciones de ejecución.
+c) Código fuente interno evaluado.
+d) Resultados esperados.
+R: c
+---
+
+P: [C04-L4-Q03] ¿Cuál es el propósito de un oráculo en pruebas?:
+a) Automatizar la ejecución de los casos de prueba.
+b) Determinar la salida esperada y verificar si el resultado es correcto.
+c) Decidir si una condición es dominante.
+d) Reemplazar al tester humano durante la integración.
+R: b
+---
+
+P: [C04-L4-Q04] ¿Qué metodología se centra en escribir primero una prueba que falla?:
+a) BDD.
+b) TDD.
+c) ABDD.
+d) TAAZZ.
+R: b
+---
+
+P: [C04-L4-Q05] ¿Qué implica la técnica “each use”?:
+a) Probar todas las combinaciones posibles para un caso de prueba.
+b) Usar cada valor interesante al menos una vez en un caso de prueba.
+c) Elegir parámetros al azar en un caso de prueba.
+d) Ninguna combinación debe repetirse.
+R: b
+---
+
+P: [C04-L4-Q06] ¿Cuál es el concepto fundamental que tenemos que recordar en el tema de Gestión de Pruebas?:
+a) La cobertura.
+b) La planificación.
+c) La automatización.
+d) La documentación.
+R: a
+---
+
+P: [C04-L4-Q07] ¿Que es una clase de equivalencia?:
+a) Una clase que equivale a otra.
+b) Un conjunto de valores que se seleccionan de manera completamente aleatoria.
+c) Los intervalos de valores que pueden tomar las diferentes variables de un código.
+d) Una clase especial en orientación a objetos.
+R: c
+---
+
+P: [C04-L4-Q08] ¿Si hemos recorrido todas las líneas de un código, podemos estar seguros de que nuestro sistema es robusto y no falla?:
+a) Sí, con total seguridad.
+b) No.
+c) Sí, pero solo en el entorno del desarrollador.
+d) Ninguna de las anteriores es correcta.
+R: b
+---
+
+P: [C04-L4-Q09] ¿Que se considera una buena prueba de mutación?:
+a) Aquella que se ejecuta en paralelo con las pruebas unitarias.
+b) La que cubre todos los casos de uso.
+c) Las pruebas que se hacen al final del proyecto.
+d) Aquella, que es capaz de detectar a los mutantes.
+R: d
+---
+
+P: [C04-L4-Q10] ¿Que es una prueba de Regresión?:
+a) Una prueba que se ejecuta solo en los sistemas antiguos.
+b) Una prueba de rendimiento.
+c) Pruebas para ver la funcionalidad de la interfaz gráfica.
+d) Aquellas pruebas que consisten en, cuando hacemos un cambio en el sistema, ejecutar de nuevo las pruebas esenciales de lo implementado anteriormente, más las que necesitemos para probar lo nuevo.
+R: b
+---
+
+P: [C04-L4-Q11] Hacer debug o depurar un código ¿en qué nivel de prueba entra?:
+a) Pruebas de caja negra o funcionales.
+b) Pruebas de caja blanca o estructurales.
+c) Pruebas de mutación.
+d) Pruebas finales.
+R: b
+---
+
+P: [C04-L4-Q12] Comparar la salida de un método con el resultado que esperábamos, ¿en qué nivel de prueba entra?:
+a) Pruebas de caja negra o funcionales.
+b) Pruebas de caja blanca o estructurales.
+c) Pruebas de mutación.
+d) Pruebas finales.
+R: a
+---
+
+P: [C04-L4-Q13] Cuál de las opciones es una metodología basada en pruebas:
+a) TDD (Test-Driven Development).
+b) BDD (Behaviour-Driven Development).
+c) ABDD (Acceptance-Behaviour-Driven Development).
+d) Todas son correctas.
+R: d
+---
+
+P: [C04-L4-Q14] Cuál de las opciones tiene un mayor nivel de cobertura:
+a) Sentencias.
+b) Condiciones.
+c) Cobertura de requisitos.
+d) Múltiple de condiciones.
+R: d
+---
+
+P: [C04-L4-Q15] ¿Cuántos casos de prueba tendremos que hacer como mínimo si usamos pair-wise?:
+a) Tendremos que usar el número de valores del parámetro que tenga más.
+b) Tendremos que usar el doble del número de valores del parámetro que más valores tenga.
+c) Tendremos que usar el multiplo del número de valores de los dos parámetros que más valores tengan.
+d) Pair-wise no está relacionado con valores ni los casos de prueba.
+R: c
+---
+
+P: [C04-L4-Q16] ¿Qué relación existe entre error, defecto y fallo según el tema?:
+a) Un error siempre provoca un fallo automáticamente.
+b) Un defecto es causado por un error y puede derivar en un fallo.
+c) Un fallo aparece antes de que exista un defecto.
+d) Error y fallo son sinónimos.
+R: b
+---
+
+P: [C04-L4-Q17] ¿Qué tipo de prueba comprueba que el sistema interactúa correctamente con su entorno (hardware, redes, otras máquinas…)?:
+a) Pruebas unitarias.
+b) Pruebas de integración.
+c) Pruebas de sistema.
+d) Pruebas de mutación.
+R: c
+---
+
+P: [C04-L4-Q18] ¿Qué técnica de valores de prueba se basa en seleccionar datos en los límites de las clases de equivalencia?:
+a) Conjetura de errores.
+b) Valores límite.
+c) Pair-wise.
+d) MC/DC.
+R: b
+---
+
+P: [C04-L4-Q19] ¿Qué técnica de combinación busca recorrer todas las tuplas posibles de n parámetros?:
+a) Each use.
+b) Pair-wise.
+c) n-wise.
+d) Random.
+R: c
+---
+
+P: [C04-L4-Q20] ¿Qué desventaja importante tienen las pruebas de mutación?:
+a) No permiten evaluar la calidad de un conjunto de pruebas.
+b) Requieren modificar el código, lo que las hace costosas y lentas.
+c) No detectan mutantes en ningún caso.
+d) Solo funcionan con pruebas de caja negra.
+R: b
+---
+
+P: [C04-L4-Q21] ¿Qué afirma la cobertura en pruebas?:
+a) Una alta cobertura garantiza que el software está libre de errores.
+b) La cobertura indica qué partes del sistema han sido probadas.
+c) La cobertura es irrelevante para los contratos de desarrollo.
+d) La cobertura solo se utiliza en pruebas de aceptación.
+R: b
+---
+
+P: [C04-L4-Q22] ¿Qué tipo de prueba suele automatizarse mediante scripts como JUnit?:
+a) Pruebas de aceptación.
+b) Pruebas unitarias.
+c) Pruebas de sistema.
+d) Pruebas de mutación.
+R: b
+---
+
+P: [C04-L4-Q23] Las pruebas de sistema incluyen subtipos como:
+a) Pruebas unitarias y de integración.
+b) Pruebas de recuperación, seguridad, estrés y rendimiento.
+c) Pruebas de mutación y de aceptación.
+d) Pruebas estructurales y funcionales.
+R: b
+---
+
+P: [C04-L4-Q24] ¿Qué característica tiene la técnica de “conjetura de errores”?:
+a) Se basa en recorrer la tabla de verdad completa.
+b) Selecciona valores elegidos exclusivamente al azar.
+c) Se basa en la intuición del tester sobre posibles fallos.
+d) Requiere conocer los valores límite de cada parámetro.
+R: c
+---
+
+P: [C04-L4-Q25] ¿Cuál es el objetivo principal de las pruebas de aceptación?:
+a) Comprobar que las unidades del sistema funcionan entre sí.
+b) Validar que el sistema cumple los requisitos del cliente para aprobar o rechazar el software.
+c) Medir la cobertura estructural del código.
+d) Asegurar que la arquitectura está correctamente implementada.
+R: b
+---
+
+P: [C04-L4-Q26] Según la definición del tema, un “fallo” se produce cuando:
+a) Un programador comete una equivocación al escribir código.
+b) Se detecta un comportamiento incorrecto del sistema respecto a lo requerido.
+c) El tester identifica un defecto en el software.
+d) Se incumple una precondición del caso de prueba.
+R: b
+---
+
+P: [C04-L4-Q27] Las pruebas de integración tienen como objetivo principal:
+a) Validar individualmente métodos o clases.
+b) Verificar que el sistema completo se comporta correctamente con su entorno.
+c) Comprobar que las unidades funcionan juntas correctamente.
+d) Asegurar que el cliente acepta el software desarrollado.
+R: c
+---
+
+P: [C04-L4-Q28] En los niveles de cobertura, la “Cobertura de decisión” se satisface cuando:
+a) Todas las sentencias del programa se ejecutan al menos una vez.
+b) Cada condición se evalúa a true y false al menos una vez.
+c) Cada decisión se evalúa a true y false al menos una vez.
+d) Se recorre la tabla de verdad completa de una decisión.
+R: c
+---
+
+P: [C04-L4-Q29] La técnica de particiones de equivalencia se basa en:
+a) Probar todos los valores posibles del dominio de entrada.
+b) Dividir el dominio de entrada en grupos donde el programa se comporta igual.
+c) Generar mutaciones del código para identificar defectos.
+d) Comprobar la influencia de cada condición sobre el resultado de una decisión.
+R: b
+---
+
+P: [C04-L4-Q30] ¿Cuál de las siguientes afirmaciones describe correctamente TDD (Test-Driven Development)?:
+a) Se escriben primero las características en Given-When-Then.
+b) Dirige el diseño escribiendo primero el código y después las pruebas.
+c) Se enfoca en definir pruebas de aceptación basadas en objetivos de negocio.
+d) Requiere escribir primero un test que falla antes de implementar el código.
+R: d
+---
+
+P: [C04-L4-Q31] ¿Cuál de las siguientes afirmaciones no es verdadera con respecto a los oráculos en las pruebas?:
+a) Automatizarlos resulta una tarea simple.
+b) Normalmente comparan la salida obtenida con la esperada.
+c) Buscan conocer cuando un programa falla para un conjunto de datos dado.
+d) Emiten un veredicto de paso o fallo.
+R: a
+---
+
+P: [C04-L4-Q32] ¿Cuál de las siguientes no es una estrategia de cobertura?:
+a) Each use.
+b) Use-wise.
+c) Pairwise.
+d) N-wise.
+R: b
+---
+
+P: [C04-L4-Q33] ¿Cuál de las siguientes no es una metodología basada en pruebas?:
+a) TDD.
+b) TD.
+c) ABD.
+d) ABDD.
+R: b
+---
+
+P: [C04-L4-Q34] ¿Cuál de los siguientes no es un nivel de la generación de mutantes?:
+a) Nivel de sentencias.
+b) Nivel de valores.
+c) Nivel de integración.
+d) Nivel de decisión.
+R: c
+---
+
+P: [C04-L4-Q35] ¿Cuál de las siguientes no es un tipo de prueba?:
+a) Pruebas unitarias.
+b) Pruebas de cobertura.
+c) Pruebas de aceptación.
+d) Pruebas de sistema.
+R: b
+---
+
+
+T: L05
+
+P: [C04-L5-Q01] ¿Qué tipo de mantenimiento se orienta a corregir fallos en el comportamiento respecto a la especificación?:
+a) Preventivo.
+b) Perfectivo.
+c) Correctivo.
+d) Adaptativo.
+R: c
+---
+
+P: [C04-L5-Q02] ¿Por qué no suele ser viable reescribir completamente un sistema heredado?:
+a) Porque los usuarios prefieren sistemas antiguos.
+b) Porque supone una gran carga financiera y requiere amortización.
+c) Porque el hardware moderno no lo permite.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L5-Q03] ¿Qué rol decide si se acepta o rechaza una petición de modificación?:
+a) Equipo de mantenimiento.
+b) Atención a usuarios.
+c) Gestor de peticiones.
+d) Cliente final.
+R: c
+---
+
+P: [C04-L5-Q04] ¿Cuál de los principios de Clean Code implica evitar duplicación de lógica?:
+a) YAGNI.
+b) DRY.
+c) KISS.
+d) Single Responsibility.
+R: b
+---
+
+P: [C04-L5-Q05] ¿Qué principio indica que una clase debe tener solo una razón para cambiar?:
+a) Open-Closed.
+b) KISS.
+c) Single Responsibility.
+d) DRY.
+R: c
+---
+
+P: [C04-L5-Q06] ¿Qué opción NO pertenece a los principios del Clean-Code?:
+a) DRY.
+b) Least Surprise.
+c) Testability.
+d) KISS.
+R: c
+---
+
+P: [C04-L5-Q07] ¿Cúal de las opciones NO es una fase de la reingeniería de software?:
+a) Ingeniería Inversa.
+b) Restructuración.
+c) Ingeniería Directa.
+d) Ingeniería de Mantenibilidad.
+R: d
+---
+
+P: [C04-L5-Q08] ¿Cúal NO es un tipo de mantenimiento?:
+a) Preventivo.
+b) Perfectivo o Evolutivo.
+c) Adaptativo.
+d) Transitivo.
+R: d
+---
+
+P: [C04-L5-Q09] ¿Para qué nos sirve el mantenimiento preventivo?:
+a) Reestructurar programas para mejorar su legibilidad.
+b) Comprender mejor nuestros programas.
+c) Eliminar código que no vamos a usar o que no sirve.
+d) Todas son correctas.
+R: d
+---
+
+P: [C04-L5-Q010] ¿Cuál no es una característica dentro de ISO 25010:2011, Mantenibilidad?:
+a) Modularidad.
+b) Analizabilidad.
+c) Reusabilidad.
+d) Correctividad.
+R: d
+---
+
+P: [C04-L5-Q11] Según la ISO 12207 (2017), ¿cuál es el propósito del Proceso de Mantenimiento?:
+a) Modificar el producto software para corregir defectos, mejorar rendimiento o adaptarlo a cambios del entorno de despliegue.
+b) Desarrollar nuevo software desde cero para reemplazar sistemas heredados.
+c) Dar soporte a la capacidad de un sistema de proporcionar un servicio mediante modificaciones que preserven su integridad.
+d) Eliminar código innecesario para reducir costes de mantenimiento.
+R: c
+---
+
+P: [C04-L5-Q12] El principio YAGNI (You Ain’t Gonna Need It) en Clean Code hace referencia a:
+a) Evitar la duplicación de código.
+b) Escribir tests antes que el código de producción.
+c) Enfocarse solo en lo necesario para que el software funcione, sin añadir funcionalidad anticipada.
+d) Mantener las clases abiertas a extensión, pero cerradas a modificación.
+R: c
+---
+
+P: [C04-L5-Q13] Según los datos presentados en el tema, ¿cuál es el tipo de mantenimiento que supone un mayor porcentaje del coste relativo total?:
+a) Correctivo.
+b) Adaptativo.
+c) Preventivo.
+d) Perfectivo o Evolutivo.
+R: d
+---
+
+P: [C04-L5-Q14] En el contexto de la Mantenibilidad según ISO 25010 (2011), ¿qué característica se refiere al “grado en que un sistema está compuesto de componentes discretos de forma que un cambio en uno tenga un impacto mínimo en los demás” ?:
+a) Analizabilidad.
+b) Modularidad.
+c) Reusabilidad.
+d) Capacidad para ser probado.
+R: b
+---
+
+P: [C04-L5-Q015] ¿Cuál de los siguientes principios de Clean Code se enuncia como “una clase debe tener una y solo una razón para cambiar” ?:
+a) Principio Single Responsibility.
+b) Principio DRY.
+c) Principio Open Closed.
+d) Principio KISS.
+R: a
+---
+
+P: [C04-L5-Q16] ¿Cuál es el objetivo principal del mantenimiento adaptativo?:
+a) Corregir defectos que causan un comportamiento diferente al de la especificación.
+b) Adaptar el software a cambios en el entorno de trabajo, como nuevo hardware o sistema operativo.
+c) Mejorar la eficiencia de ejecución del programa sin alterar su funcionalidad.
+d) Facilitar el mantenimiento futuro mediante la reestructuración del código.
+R: b
+---
+
+P: [C04-L5-Q17] Según el gráfico de coste relativo aproximado de corrección de defectos, ¿cuánto más costoso es corregir un defecto en la fase de mantenimiento comparado con la fase de requerimientos?:
+a) 10 veces más.
+b) 35 veces más.
+c) 60 veces más.
+d) 100 veces más.
+R: d
+---
+
+P: [C04-L5-Q18] ¿Qué teoría psicológica menciona que la permisividad con el "mal código" o bajos niveles de mantenibilidad por parte de un miembro del equipo provoca que otros actúen de forma similar?:
+a) La teoría de la Disonancia Cognitiva.
+b) El principio de YAGNI.
+c) La teoría de las Ventanas Rotas.
+d) La ley de Murphy.
+R: c
+---
+
+P: [C04-L5-Q19] Dentro de las soluciones técnicas de mantenimiento, ¿qué actividad consiste en inspeccionar un artefacto software para ofrecer una representación a un nivel de mayor abstracción?:
+a) Ingeniería Directa.
+b) Reestructuración.
+c) Ingeniería Inversa.
+d) Mantenimiento Perfectivo.
+R: c
+---
+
+P: [C04-L5-Q20] ¿En qué consisten las pruebas de regresión durante las actividades de mantenimiento?:
+a) En someter el software modificado a casos de prueba previos para asegurar que no se han introducido nuevos defectos.
+b) En comprobar la integración de los nuevos componentes con el resto del sistema.
+c) En la validación final del cambio por parte del usuario.
+d) En la codificación y prueba unitaria de cada módulo modificado.
+R: a
+---
+
+P: [C04-L5-Q21] ¿Cuál de las siguientes actividades de mantenimiento se centra en analizar alternativas y evaluar impacto en planificación y costes?:
+a) Pruebas de regresión.
+b) Análisis de impacto y costes/beneficios.
+c) Documentación del sistema.
+d) Pruebas de aceptación.
+R: b
+---
+
+P: [C04-L5-Q22] ¿Cuál es uno de los principales riesgos de asignar personal nuevo e inexperto al mantenimiento software?:
+a) Incremento del rendimiento del sistema.
+b) Mayor facilidad para encontrar defectos.
+c) Desconocimiento técnico y del dominio del negocio.
+d) Reducción del esfuerzo de mantenimiento.
+R: c
+---
+
+P: [C04-L5-Q23] Dentro de la documentación de los cambios, ¿qué información pertenece a la descripción del problema?:
+a) Líneas de código modificadas.
+b) Tipo de mantenimiento aplicado.
+c) Causa y origen del defecto.
+d) Esfuerzo dedicado al cambio.
+R: c
+---
+
+P: [C04-L5-Q24] ¿Qué característica de la mantenibilidad según ISO 25010 se refiere a la facilidad para diagnosticar fallos e identificar las partes a modificar?:
+a) Modularidad.
+b) Analizabilidad.
+c) Reusabilidad.
+d) Testabilidad.
+R: b
+---
+
+P: [C04-L5-Q25] Según el reparto del esfuerzo en actividades de mantenimiento, ¿qué grupo concentra el mayor porcentaje de esfuerzo?:
+a) Análisis y comprensión.
+b) Diseño.
+c) Implementación.
+d) Pruebas.
+R: d
+---
+
+P: [C04-L5-Q26] ¿Cuál es la causa principal que más conduce a que se produzca el mantenimiento de tipo correctivo?
+a) En la especificación de requisitos o diseño.
+b) Interfaz software.
+c) Manejo de errores.
+d) Comprobación de errores.
+R: a
+---
+
+P: [C04-L5-Q27] Dentro de la gestión estructurada del mantenimiento, una buena práctica es:
+a) Realizar cambios sin respetar el estilo del código previo.
+b) Evitar usar herramientas de análisis y compiladores.
+c) Añadir comentarios para facilitar el entendimiento futuro.
+d) No registrar las actividades de mantenimiento para agilizar el proceso.
+R: c
+---
+
+P: [C04-L5-Q28] ¿Cuál de los siguientes factores dificulta el mantenimiento?
+a) Documentación abundante y bien actualizada.
+b) Estructura del programa cada vez más compleja tras sucesivos cambios.
+c) Disminución progresiva del coste de mantenimiento.
+d) Equipos altamente experimentados en el dominio del negocio.
+R: b
+---
+
+P: [C04-L5-Q29] ¿Qué rol dentro de la organización de mantenimiento es responsable de planificar la cola de peticiones de modificación?
+a) Responsable del mantenimiento
+b) Planificador.
+c) Equipo de mantenimiento.
+d) atención al cliente.
+R: b
+---
+
+P: [C04-L5-Q30] Según la ISO 14764:2006, el mantenimiento consiste en modificar el software con el fin de:
+a) Añadir solo nuevas funcionalidades.
+b) Reducir el tamaño del código fuente.
+c) Reescribir por completo sistemas heredados.
+d) Corregir defectos, mejorar atributos o adaptarlo a cambios del entorno.
+R: d
+---
+
+P: [C04-L5-Q31] Elige la opción correcta:
+a) El mantenimiento adaptativo tiene como objetivo adaptarse a los cambios en ámbitos legales.
+b) El mantenimiento adaptativo tiene como objetivo adaptarse a los cambios en hardware.
+c) El mantenimiento adaptativo tiene como objetivo adaptarse a los cambios en software.
+d) Todas las respuestas anteriores son correctas.
+R: d
+---
+
+P: [C04-L5-Q32] ¿Cuál de los siguientes tipos de mantenimiento es más importante?:
+a) Preventivo.
+b) Adaptativo.
+c) Todos ellos son igual de importantes.
+d) Perfectivo.
+R: c
+---
+
+P: [C04-L5-Q33] ¿Cuál de las siguientes actividades no es una prueba de mantenimiento?:
+a) Pruebas de aceptación.
+b) Pruebas de usabilidad.
+c) Pruebas de regresión.
+d) Pruebas de integración.
+R: b
+---
+
+P: [C04-L5-Q34] ¿Cuál de las actividades de mantenimiento supone un menor esfuerzo temporal?:
+a) Diseño.
+b) Análisis y comprensión.
+c) Pruebas.
+d) Documentación del sistema u otras actividades relacionadas.
+R: b
+---
+
+P: [C04-L5-Q35] ¿Cuál de las siguientes dificultades no está relacionada con el mantenimiento?:
+a) Código heredado.
+b) Necesidad del cambio continuo.
+c) Cambios en la planificación inicial.
+d) Incremento en la complejidad.
+R: c
+---
+
+
+T: L11
+
+P: [C04-L11-Q01] ¿QUÉ MODELO DEBEMOS SEGUIR PARA SABER EN QUE ORDEN SE DESARROLLA EL SOFTWARE?:
+a) Metodologías de Desarrollo.
+b) Modelo de Ciclos de Vida.
+c) Modelo de Orden.
+d) Modelo de Procesos.
+R: b
+---
+
+P: [C04-L11-Q02] ¿EN QUÉ FASE ESTAREMOS SI QUEREMOS SABER CÓMO SE TRABAJA, LAS HERRAMIENTAS QUE USAREMOS Y QUÉ PROCESOS OBTENDREMOS?:
+a) Metodologías de Desarrollo.
+b) Modelo de Orden.
+c) Modelo de Procesos.
+d) Modelo de Ciclos de Vida.
+R: a
+---
+
+P: [C04-L11-Q03] ¿CÚAL DE LAS OPCIONES NO SIRVE PARA HACER UN CICLO DE VIDA?:
+a) Modelo en Cascada.
+b) Metodologías Agiles.
+c) Modelo Incremental.
+d) Modelo en Espiral.
+R: b
+---
+
+P: [C04-L11-Q04] SI TENEMOS UN PROYECTO EN EL QUE DESDE EL PRINCIPIO SABEMOS QUE NO VAMOS A NECESITAR MÁS CAMBIOS, ¿QUÉ MODELO USAREMOS?:
+a) Metodologías Ágiles.
+b) Modelo Incremental.
+c) Modelo en Espiral.
+d) Modelo en Cascada.
+R: d
+---
+
+P: [C04-L11-Q05] ¿CUÁL DE ESTAS ES UNA METODOLOGÍA ESTRUCTURADA ORIENTADA A PROCESOS?:
+a) OMT.
+b) De Marco.
+c) Métrica v3 OO.
+d) Ninguna de las anteriores.
+R: b
+---
+
+P: [C04-L11-Q06] ¿CUÁL ES UNA DESVENTAJA DEL MODELO INCREMENTAL?
+a) Dificultad de estimar el coste total.
+b) Mayor riesgo que el cascada.
+c) No permite entregar nada al usuario hasta el final.
+d) Ninguna de las anteriores.
+R: a
+---
+
+P: [C04-L11-Q07] ¿CUÁL DE LAS SIGUIENTES AFIRMACIONES SOBRE EL MODELO EN CASCADA ES CORRECTA?:
+a) Permite comenzar una fase sin terminar la anterior.
+b) Es secuencial-lineal y genera documentación al final de cada fase.
+c) Refleja fielmente la realidad del desarrollo de software.
+d) Todas las anteriores.
+R: b
+---
+
+P: [C04-L11-Q08] UNA DIFERENCIA CLAVE DEL MODELO ESPIRAL RESPECTO OTROS MODELOS ES:
+a) Dividir el proyecto en fases secuenciales y rígidas.
+b) Adaptarse a cualquier tipo de actividad, incluidas algunas que no existen en otros modelos.
+c) No considerar alternativas al inicio del proyecto.
+d) No permitir retroalimentación.
+R: b
+---
+
+P: [C04-L11-Q09] ¿CUALES SON LOS PROCESOS QUE SE LLEVAN ACABO PARA EL DESARROLLO DE UN PROYECTO SOFTWARE?:
+a) Definición (Análisis de requisitos del sistema, Planificación del proyecto), Desarrollo (Diseño, Generación del código, Pruebas) y Despliegue/Mantenimiento (Corrección, Adaptación, Mejora, Prevención)
+b) Recolección de hardware, configuración de servidores, instalación de redes y pruebas de seguridad.
+c) Diseño gráfico de la interfaz, marketing digital, control de usuarios y soporte técnico en producción.
+d) Planificación financiera, contratación de personal, evaluación de proveedores y negociación con clientes.
+R: a
+---
+
+P: [C04-L11-Q10] ¿CUALES SON LAS DIFERENCIAS ENTRE LOS MODELOS DE PROCESOS Y DE METODOLOGÍA?:
+a) Un modelo de procesos se centra en diseñar la parte visual del software, y la metodología se ocupa de cómo hacer la publicidad del producto.
+b) Un modelo de procesos trata de cómo conseguir dinero para el proyecto, y la metodología indica cómo contratar al equipo de programadores.
+c) Un modelo de procesos marca las buenas prácticas y la forma general de organizar el desarrollo del software, mientras que una metodología concreta esas ideas: dice en qué fases se divide el proyecto, qué tareas se hacen, qué entregables salen de cada fase y qué herramientas se usan.
+d) Un modelo de procesos explica cómo configurar el hardware necesario, y la metodología detalla qué sistemas operativos hay que instalar.
+R: c
+---
+
+P: [C04-L11-Q11] ¿QUÉ PAPEL JUEGA EL CICLO DE VIDA DEL SOFTWARE EN UN PROYECTO DE DESARROLLO SOFTWARE DE UNA EMPRESA?:
+a) Se centra en la fase de codificación del proyecto, indicando en qué orden se deben escribir las distintas partes del código, para que se reparta el proyecto de manera más cómoda.
+b) Documento fijo que se redacta al principio del proyecto y ya no cambia durante el desarrollo, a no ser que haya un malentendido entre el gestor del proyecto y el cliente.
+c) Describe únicamente las diferentes herramientas que se deben usarse en el proyecto y cómo configurarlas.
+d) Es un documento que organiza los procesos y tareas desde que se definen los requisitos hasta que el software se da por finalizado, ayudando a mantener orden y calidad en todo el proyecto.
+R: d
+---
+
+P: [C04-L11-Q12] ¿QUÉ DISTINGUE A LAS FASES DE DESPLIEGUE Y MANTENIMIENTO EN EL CICLO DE VIDA DEL SOFTWARE?:
+a) Que estas incluyen actividades como corregir errores, adaptar el software a diferentes entornos, mejorarlo y prevenir futuros problemas.
+b) Se centran en instalar el software en los equipos de los usuarios y ofrecer soporte técnico.
+c) Es la documentación de los resultados finales, cierre del proyecto y archivado de los diferentes entregables sin modificaciones posteriores.
+d) Consisten en actualizar el hardware y la infraestructura tecnológica para garantizar que el software funcione.
+R: a
+---
+
+P: [C04-L11-Q13] ¿CUÁL DE LOS SIGUIENTES MODELOS DE CICLO DE VIDA NO PRODUCE RESULTADOS HASTA EL FINAL?:
+a) Modelo en espiral.
+b) Modelo incremental.
+c) Modelo en cascada.
+d) Todos producen resultados antes del final.
+R: c
+---
+
+P: [C04-L11-Q14] INDICA LA AFIRMACIÓN INCORRECTA SOBRE LOS MODELOS DE PROCESOS:
+a) Definen las prioridades y los objetivos para la mejora.
+b) Se utilizan como guía para la mejora.
+c) Permiten implicar más al cliente.
+d) Definen un lenguaje común.
+R: c
+---
+
+P: [C04-L11-Q15] ¿CUÁL DE LAS SIGUIENTES NO ES UNA CARACTERÍSTICA DESEABLE EN UNA METODOLOGÍA?:
+a) Complejidad profunda.
+b) Fácil formación.
+c) Uso de herramientas CASE.
+d) Comunicación efectiva.
+R: a
+---
+
+P: [C04-L11-Q16] ¿CUÁL DE LAS SIGUIENTES NO ES UNA METODOLOGÍA DEL DESARROLLO?:
+a) Métrica v3.
+b) LLP.
+c) Metodología de Marco.
+d) PUD.
+R: b
+---
+
+P: [C04-L11-Q17] ¿CUÁL DE LAS SIGUIENTES CARACTERÍSTICAS CORRESPONDE A LAS METODOLOGÍAS CONVENCIONALES?:
+a) Diseño Estructurado.
+b) Tratamiento conjunto de datos y procesos.
+c) Resultados finales impredecibles.
+d) Tratamiento separado de datos y procesos.
+R: c
+---
+
+P: [C04-L11-Q18] ¿CON QUE TIPO DE PROCESOS DEL CICLO DE VIDA CORRESPONDE EL PROCESO DE IMPLEMENTACIÓN RESPECTO AL ESTANDAR ISO 11207 2017?:
+a) Procesos de acuerdo.
+b) Procesos técnicos.
+c) Procesos de gestión técnica.
+d) Procesos organizacionales del proyecto.
+R: b
+---
+
+P: [C04-L11-Q19] ¿QUÉ ES EL ENTORNO DE DESARROLLO DE SOFTWARE QUE INTERACTUA CON LA METODOLOGÍA DE DESARROLLO?:
+a) El entorno de desarrollo integrado o IDE.
+b) El conjunto de elementos y eventos que participan, directa o indirectamente, en la metodología de desarrollo.
+c) El departamento de desarrollo de software de una empresa u organización.
+d) El conjunto de herramientas utilizadas para organizar y desarrollar software.
+R: b
+---
+
+P: [C04-L11-Q20] ¿CUÁL DE LAS SIGUIENTES METODOLOGÍAS DE DESARROLLO ES ORIENTADA A OBJETOS Y FUE PROMOVIDA EN ESPAÑA?:
+a) Métrica v3 OO.
+b) Proceso Unificado de Desarrollo (PUD).
+c) Metodología de De Marco.
+d) Ninguna de las anteriores.
+R: a
+---
+
+P: [C04-L11-Q21] ¿CUÁL DE LAS SIGUIENTES VENTAJAS SOBRE EL MODELO EN CASCADA ES INCORRECTA?:
+a) Útil en proyectos complejos que se definen bien desde el principio.
+b) Es adaptable para equipos de desarrollo poco experimentados y cualificados.
+c) Permite iteraciones, vuelta atrás y finalizaciones rápidas.
+d) Útil para migraciones de software con entornos tecnológicos obsoletos.
+R: c
+---
+
+P: [C04-L11-Q22] ¿CUÁL DE LOS SIGUIENTES USOS DE LOS MODELOS DE PROCESOS ES CORRECTO?:
+a) Selección automática de herramientas de programación.
+b) Determinar la productividad individual de los desarrolladores.
+c) Utilizar equipos de soporte para evitar errores.
+d) Definición de las prioridades y objetivos de mejora.
+R: d
+---
+
+P: [C04-L11-Q23] ¿CUÁL DE LAS SIGUIENTES CARACTERÍSTICAS CORRESPONDE A UNA METODOLOGÍA CONVENCIONAL?:
+a) Gestión de los datos en tiempo real.
+b) Tratamiento separado de datos y procesos.
+c) Ninguna de las opciones es correcta.
+d) Los cambios organizativos afectan al proceso de desarrollo.
+R: d
+---
+
+P: [C04-L11-Q24] ¿CUÁL DE LOS SIGUIENTES MODELOS DE CICLO DE VIDA CORRESPONDE CON LA IDENTIFICACIÓN DE RIESGOS COMO BASE DEL MODELO?:
+a) Modelo en Espiral.
+b) Modelo en Cascada.
+c) Modelo Incremental.
+d) Todas las opciones son correctas.
+R: a
+---
+
+
+T: L12
+
+P: [C04-L12-Q01] ¿Cuántos tipos de metodologías de desarrollo existen?:
+a) Tenemos 1.
+b) Tenemos 3.
+c) Tenemos 5.
+d) Hay infinitas metodologías de desarrollo.
+R: d
+---
+
+P: [C04-L12-Q02] Las metodologías ágiles, como Scrum, son una metodología de:
+a) Procesos.
+b) Cascada.
+c) Gestión de proyectos.
+d) Desarrollo.
+R: c
+---
+
+P: [C04-L12-Q03] ¿Cuántas filosofías podemos seguir en las metodologías de desarrollo?:
+a) Tenemos 2 tipos, las estructuradas o clásicas, y las ágiles.
+b) Tenemos las metodologías estructuradas o clásicas.
+c) Tenemos las metodologías agiles.
+d) Ninguna de estas es una de las filosofías.
+R: a
+---
+
+P: [C04-L12-Q04] ¿Cuáles de estas opciones NO ES una de las características del Proceso Unificado de desarrollo (PUD)?:
+a) Centrado en la arquitectura.
+b) Rígida y secuencial.
+c) Iterativo e incremental.
+d) Dirigido por Casos de Uso.
+R: b
+---
+
+P: [C04-L12-Q05] ¿Cuáles de estas NO ES una razón por la que los casos de uso y la arquitectura del sistema están relacionados?:
+a) Los casos de uso deben encajar en el sistema.
+b) La arquitectura que tengamos del sistema debe soportar los casos de uso.
+c) Una vez los casos de uso estén completados, comenzaremos con la arquitectura del sistema desde 0 a partir de ellos.
+d) Los casos de uso y la arquitectura del sistema deben desarrollarse en paralelo.
+R: c
+---
+
+P: [C04-L12-Q06] ¿Cuáles son las fases que tiene un ciclo de desarrollo?:
+a) Captura de requisitos, elaboración del modelo, codificación y pruebas.
+b) La A y la D son correctas.
+c) Inicio, Elaboración, Construcción y Transición.
+d) Compra de licencias, instalación del sistema y pruebas de usuario.
+R: c
+---
+
+P: [C04-L12-Q07] ¿Cuál de estas NO es una de las ventajas del PUD?:
+a) Reducción del coste del riesgo.
+b) Mejor gestión/adaptabilidad a los requisitos variables.
+c) Los desarrolladores son más eficaces, ya que trabajan con metas a corto plazo.
+d) Reduce la documentación al mínimo.
+R: d
+---
+
+P: [C04-L12-Q08] ¿Qué casos de uso tendremos que centrarnos primero a la hora de desarrollar software?:
+a) Iremos desde lo más básico hasta lo más complicado de programar.
+b) Nos centraremos primero en lo que consideremos los cimientos de nuestro software, que pueden ser los casos de uso más críticos.
+c) Iremos desde lo más complicado hasta lo más básico, quitándonos los problemas lo antes posible.
+d) Ninguna de las anteriores es correcta.
+R: b
+---
+
+P: [C04-L12-Q09] ¿Que preguntas son las que deben plantearse a la hora de planificar un proyecto?:
+a) “¿Cuánto tiempo durará el proyecto?”.
+b) “¿Cuándo se acabará dicho proyecto?”.
+c) “¿Cuánto costará el proyecto?”.
+d) Todas las anteriores son correctas.
+R: d
+---
+
+P: [C04-L12-Q10] ¿Cuáles son las partes de las historias de usuario?:
+a) Inicio, desarrollo, desenlace y conclusión.
+b) Las historias de usuario no tienen partes.
+c) Descripción, conversación, conversión.
+d) Desarrollo de propuesta, votación, selección.
+R: c
+---
+
+P: [C04-L12-Q11] ¿Qué gráfico Scrum permite al Product Owner monitorizar el avance del proyecto?:
+a) Burn-Down Chart.
+b) Burn-Up Chart.
+c) Gráfico de Gantt.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L12-Q12] ¿Qué es una historia de usuario en metodologías ágiles?:
+a) Un diagrama UML de casos de uso.
+b) Una descripción breve de una funcionalidad desde la perspectiva del usuario.
+c) Una lista de requisitos técnicos de la arquitectura.
+d) Ninguna de las opciones es correcta.
+R: b
+---
+
+P: [C04-L12-Q13] ¿Qué actividades son propias de la fase de Transición en PUD?:
+a) Integración final, despliegue, formación y corrección de defectos.
+b) Definición de la arquitectura y casos de uso críticos.
+c) Planificación detallada de recursos.
+d) Ninguna de las opciones es correcta.
+R: a
+---
+
+P: [C04-L12-Q14] ¿Qué significa que el PUD sea “dirigido por casos de uso”?:
+a) Que el sistema se desarrolla únicamente con prototipos.
+b) Que los requisitos funcionales se capturan y guían el desarrollo.
+c) Que los casos de prueba determinan la arquitectura.
+d) Todas las anteriores.
+R: b
+---
+
+P: [C04-L12-Q15] ¿Qué cualidad NO corresponde a un Product Backlog?:
+a) Emergente.
+b) Estimado.
+c) Priorizado.
+d) Inmutable.
+R: d
+---
+
+P: [C04-L12-Q16] ¿Cuál es la secuencia correcta de las fases del PUD?:
+a) Inicio ? Construcción ? Elaboración ? Transición.
+b) Inicio ? Elaboración ? Construcción ? Transición.
+c) Elaboración ? Inicio ? Construcción ? Transición.
+d) Inicio ? Construcción ? Transición ? Elaboración.
+R: b
+---
+
+P: [C04-L12-Q17] ¿Cuál es la principal característica del Proceso Unificado de Desarrollo (PUD)?:
+a) Se centra exclusivamente en la programación sin documentación.
+b) Es un proceso iterativo e incremental orientado a casos de uso.
+c) Propone un ciclo de vida en cascada con entregas únicas.
+d) Está basado únicamente en pruebas automatizadas.
+R: b
+---
+
+P: [C04-L12-Q18] ¿Cuál de los siguientes principios pertenece al Manifiesto Ágil?:
+a) Contratos rígidos antes que colaboración con el cliente.
+b) Procesos y herramientas estrictas antes que individuos y su interacción.
+c) Respuesta al cambio antes que seguir un plan.
+d) Documentación extensiva antes que software funcionando.
+R: c
+---
+
+P: [C04-L12-Q19] En Scrum, ¿quién es responsable de maximizar el valor del producto?:
+a) El Scrum Master.
+b) El Product Owner.
+c) El equipo de desarrollo.
+d) El cliente.
+R: b
+---
+
+P: [C04-L12-Q20] ¿Cuál de las siguientes afirmaciones sobre historias de usuario es incorrecta?:
+a) Una historia de usuario bien redactada debe ser pequeña y estimable.
+b) Se expresan desde la perspectiva del usuario o cliente.
+c) Deben aportar valor al producto o negocio.
+d) Las historias de usuario siempre deben incluir el diseño de interfaz gráfica final.
+R: d
+---
+
+P: [C04-L12-Q21] ¿Cuál de las siguientes características no corresponde a PUD?:
+a) Centrado en la arquitectura.
+b) Iterativo e incremental.
+c) Centrado en la adaptabilidad.
+d) Dirigido por casos de uso.
+R: c
+---
+
+P: [C04-L12-Q22] ¿Cuál de las siguientes afirmaciones acerca de los Sprints en Scrum es falsa?:
+a) Cada Sprint da como resultado un propotipo operativo.
+b) El equipo de desarrollo selecciona los casos de uso a desarrollar formando el Sprint backlog.
+c) El Sprint backlog se define en la reunión de planificación del Sprint.
+d) Tienen una duración típica de 2 a 4 semanas.
+R: b
+---
+
+P: [C04-L12-Q23] ¿Cuál de las siguientes características corresponde a una Historia de Usuario?:
+a) Representan requisitos funcionales.
+b) Guían la arquitectura del sistema, y la arquitectura del sistema influye en su selección.
+c) Plasman una funcionalidad software tal y como la percibe el usuario.
+d) Tanto la arquitectura como las HU avanzan con el desarrollo del sistema.
+R: c
+---
+
+P: [C04-L12-Q24] ¿Cuál de las siguientes afirmaciones es incorrecta sobre el Product Owner?:
+a) Define el producto a desarrollar.
+b) Es el usuario final que va a utilizar el producto.
+c) Busca maximizar el valor del producto.
+d) Gestiona el product backlog.
+R: b
+---
+
+P: [C04-L12-Q25] ¿Cuál de las siguientes fases no es una de las fases de un ciclo de PUD?:
+a) Construcción.
+b) Mantenimiento.
+c) Transición.
+d) Elaboración.
+R: b
+---
+
+P: [C04-L12 -Q26] ¿Cuál de las siguientes es una característica fundamental del Proceso Unificado de Desarrollo (PUD)?:
+a) Está basado únicamente en pruebas automatizadas.
+b) Está dirigido por casos de uso.
+c) Se centra exclusivamente en la programación sin documentación.
+d) Se basa en entregas únicas al final del ciclo.
+R: b
+---
+
+P: [C04-L12 -Q27] ¿Qué fase del PUD tiene como hito principal la definición de la arquitectura del sistema?:
+a) Inicio.
+b) Elaboración.
+c) Construcción.
+d) Transición.
+R: b
+---
+
+P: [C04-L12 -Q28] En la fase de construcción del PUD se busca principalmente:
+a) Planificar en detalle la fase de elaboración.
+b) Crear un prototipo mínimo para validar requisitos.
+c) Construir la capacidad operacional inicial del producto.
+d) Implantar el sistema en el cliente final.
+R: c
+---
+
+P: [C04-L12 -Q29] En Scrum, el conjunto de historias de usuario seleccionadas para desarrollarse en un sprint se denomina:
+a) Product Backlog.
+b) Iteration List.
+c) Sprint Backlog.
+d) Release Plan.
+R: c
+---
+
+P: [C04-L12 -Q30] ¿Quién es el responsable de priorizar las características del producto en el Product Backlog en Scrum?:
+a) El Scrum Master.
+b) El Product Owner.
+c) El Equipo de Desarrollo.
+d) El Cliente Final.
+R: b
+---
+
+P: [C04-L12 -Q31] ¿Qué gráfica de Scrum utilizan los desarrolladores para seguir el trabajo pendiente en un sprint?:
+a) Gráfica Burn-Up.
+b) Gráfica Burn-Down.
+c) Gráfica de Gant.
+d) Gráfica RoadMap.
+R: b
+---
+
+P: [C04-L12 -Q32] ¿Cuál no es una de las características del PUB?:
+a) Iterativo e incremental.
+b) Dirigido por casos de uso.
+c) Centrado en la arquitectura.
+d) Minimizar la documentación.
+R: d
+---
+
+P: [C04-L12 -Q33] ¿Qué causa suele obligar a cambiar una planificación predictiva a una adaptativa?:
+a) Rotación del equipo.
+b) Cambio de requisitos.
+c) Falta de presupuesto inicial.
+d) Descoordinación del equipo.
+R: b
+---
+
+P: [C04-L12 -Q34] ¿Qué relación se establece entre los casos de uso y la arquitectura en el PUD?:
+a) La arquitectura no es importante en el PUD.
+b) Deben identificarse los casos de uso y posteriormente, definir la arquitectura.
+c) Deben desarrollarse paralelamente.
+d) Debe definirse la arquitectura y posteriormente, identificar los casos de uso.
+R: c
+---
+
+P: [C04-L12 -Q35] ¿Qué lenguaje de modelado se utiliza en el PUD para representar las diferentes disciplinas?:
+a) UML.
+b) BPMN.
+c) APF.
+d) LMU.
+R: a
+---

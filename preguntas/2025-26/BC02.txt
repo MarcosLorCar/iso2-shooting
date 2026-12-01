@@ -1,0 +1,899 @@
+% Fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@titulo: ISO II (2025-26) — Grupo BC02
+@curso: 2025-26
+@grupo: BC02
+@fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L03
+
+P: [BC02-L3-Q01] ¿Cómo se determina la madurez de una empresa?:
+a) Con el valor del nivel mínimo de capacidad.
+b) Con el promedio de los niveles de capacidad de los procesos.
+c) Con el número de proyectos ejecutados exitosamente.
+d) Con el tiempo que la empresa lleva operando.
+R: a
+---
+
+P: [BC02-L3-Q02] ¿Qué evalúa la madurez?
+a) El rendimiento individual de cada empleado.
+b) El nivel de capacidad de un proceso específico.
+c) Se evalúa el nivel de la empresa como conjunto.
+d) Los resultados financieros obtenidos en el último periodo.
+R: c
+---
+
+P: [BC02-L3-Q03] ¿Es lo mismo hacer bien software que buen software?
+a) Sí, ambos conceptos significan desarrollar software de calidad.
+b) No, ya que hacer bien software es seguir una metodología de desarrollo mientras que un buen software es un software robusto.
+c) No, porque hacer buen software depende solo de la creatividad del programador.
+d) Sí, siempre que se cumplan los plazos de entrega.
+R: b
+---
+
+P: [BC02-L3-Q04] ¿Qué es lo que mejor define la calidad?:
+a) Adecuación al uso.
+b) Grandes especificaciones técnicas.
+c) El mejor producto posible.
+d) Ninguna de las anteriores.
+R: a
+---
+
+P: [BC02-L3-Q05] ¿Es lo mismo una actividad correctiva que de corrección?
+a) No, ya que la actividad correctiva es el porqué, mientras que la corrección es la acción en sí.
+b) Sí, ambos términos se refieren a eliminar el error detectado.
+c) No, porque la corrección solo aplica a procesos y no a productos.
+d) Sí, siempre que la causa del problema sea conocida.
+R: a
+---
+
+P: [BC02-L3-Q06] ¿Cuál es la dificultad de alcanzar el nivel 4 de madurez?
+a) Se necesita un mayor numero de procesos.
+b) Se deben usar procesos basados en estándares.
+c) Se necesita tener muchos datos sobre los procesos anteriores.
+d) No hay ninguna dificultad para alcanzar el nivel 4.
+R: c
+---
+
+P: [BC02-L3-Q07] ¿Cuál es el principal problema que presenta CMMI?
+a) Es un modelo de evaluación que no se puede usar en empresas pequeñas.
+b) No permite comprender el estado de los procesos.
+c) Proporciona mecanismos para mejorar que no son aplicables a empresas grandes.
+d) Solo es aplicable a empresas grandes.
+R: d
+---
+
+P: [BC02-L3-Q11] En el contexto del modelo CMMI, ¿Qué papel cumple la constelación CMMI?
+a) Proporcionar ejemplos prácticos de mejora continua.
+b) Agrupar componentes usados para construir modelos y materiales de entrenamiento.
+c) Determinar el grado de madurez de una organización.
+d) Definir los requisitos de evaluación según ISO 9001.
+R: b
+---
+
+P: [BC02-L3-Q12] ¿Qué principio de calidad de Humphrey destaca que “para obtener un producto de calidad al final de las pruebas, debe ponerse un producto de calidad al inicio”?
+a) Principio de medición de la calidad.
+b) Principio de prevención de defectos.
+c) Principio de causalidad del proceso.
+d) Principio de entrada-salida de calidad.
+R: d
+---
+
+P: [BC02-L3-Q13] En el modelo MMIS 2.0, una de sus ventajas respecto a otros modelos de madurez es:
+a) Requiere una gran inversión inicial.
+b) Está orientado a grandes corporaciones.
+c) Se adapta a PYMEs con menor burocracia y recursos.
+d) No permite certificación organizacional.
+R: c
+---
+
+P: [BC02-L3-Q14] ¿Cuál es la relación correcta entre la calidad del producto y la calidad del proceso?
+a) Son totalmente independientes.
+b) Un proceso bien definido y controlado mejora la calidad del producto resultante.
+c) La calidad del proceso depende de la interfaz del producto.
+d) La calidad del producto no influye en la percepción del proceso.
+R: b
+---
+
+P: [BC02-L3-Q15] En el ciclo de mejora continua (PDCA), ¿Qué representa la fase “Check”?
+a) Planificar los objetivos y procesos necesarios.
+b) Verificar los resultados obtenidos respecto a los objetivos.
+c) Ejecutar las tareas planificadas.
+d) Implementar las acciones correctivas.
+R: b
+---
+
+P: [BC02-L3-Q16] ¿Qué definición de Calidad está asociada con la frase "Fitness for use"?
+a) Cero defectos.
+b) Conformidad con requisitos y confiabilidad en funcionamiento.
+c) Adecuación del producto al uso.
+d) Grado en el que un conjunto de características inherentes cumple con los requisitos.
+R: c
+---
+
+P: [BC02-L3-Q17] ¿Qué parte de la gestión de la calidad elimina la causa de una no conformidad potencial u otra situación potencialmente indeseable?
+a) Acción Correctiva.
+b) Corrección.
+c) Acción Preventiva.
+d) Reparación.
+R: c
+---
+
+P: [BC02-L3-Q18] ¿Cuál de las siguientes características corresponde a la fiabilidad en el modelo ISO 25010?
+a) Utilización de los recursos.
+b) Madurez.
+c) Coexistencia.
+d) Adaptabilidad.
+R: b
+---
+
+P: [BC02-L3-Q19] ¿Qué modelo permite evaluar y certificar organizaciones desarrolladoras de software por medio de niveles de madurez organizacional en la industria iberoamericana?
+a) CMMI.
+b) ISO/IEC 12207:2017.
+c) ISO/IEC 33000.
+d) Modelo de Madurez de Ingeniería de Software MMIS 2.0.
+R: d
+---
+
+P: [BC02-L3-Q20] ¿Cuál de las siguientes es una característica principal del concepto de Calidad?
+a) Está sujeta a restricciones.
+b) Es unidimensional.
+c) Es absoluta.
+d) Los criterios de calidad son independientes.
+R: a
+---
+
+P: [BC02-L3-Q21] ¿Cómo empieza la evaluación de calidad de un producto?:
+a) Estableciendo requisitos de la evaluación.
+b) Analizando la calidad del producto en cuanto a los casos de uso.
+c) Realizando pruebas de calidad del proyecto.
+d) Dando mantenimiento al producto.
+R: a
+---
+
+P: [BC02-L3-Q22] ¿Cuáles son las características necesarias para que un producto tenga compatibilidad?:
+a) Que pueda usarse a nivel internacional.
+b) Que sea capaz de intercambiar datos entre sistemas de información.
+c) Que esté disponible para varias personas a la vez.
+d) B y C son correctas.
+R: d
+---
+
+P: [BC02-L3-Q23] Según el modelo de evaluación ISO 33000, ¿Cuál es el nivel 2 de dicho modelo?:
+a) Que la organización asegure que su producto sea compatible y seguro.
+b) Que la organización gestione que sus procesos y productos resultantes se establecen, se controlen y se mantienen.
+c) Que la organización mejore continuamente los procesos para cumplir sus objetivos de negocio.
+d) Que la organización use los procesos definidos basados en estándares.
+R: b
+---
+
+P: [BC02-L3-Q24] ¿Qué significa capacidad en cuanto a la gestión de calidad de procesos?:
+a) La aptitud de la que dispone el proceso para realizar un buen ejercicio.
+b) Las mejoras que da un proceso.
+c) Hacer cada vez mejor un proceso.
+d) La habilidad de obtener resultados que cumplan las necesidades del proceso.
+R: d
+---
+
+P: [BC02-L3-Q25] ¿En qué consiste la política de calidad?:
+a) En las reglas que se deben de cumplir para hacer calidad de un producto.
+b) En los derechos que tiene hacer un producto de calidad.
+c) En intenciones globales y orientativas a la calidad, según la alta dirección.
+d) Ninguna respuesta es correcta.
+R: c
+---
+
+P: [BC02-L3-Q26] ¿Qué significa “calidad” según ISO 25000 en el contexto del software?
+a) Que el software tenga la mejor interfaz posible.
+b) Que el software satisfaga necesidades expresadas o implícitas bajo condiciones determinadas.
+c) Que el software tenga cero errores.
+d) Que el software sea rápido.
+R: b
+---
+
+P: [BC02-L3-Q27] ¿A qué parte del modelo ISO 25010 pertenece la característica “Tolerancia a fallos”?
+a) Seguridad.
+b) Usabilidad.
+c) Fiabilidad.
+d) Compatibilidad.
+R: c
+---
+
+P: [BC02-L3-Q28] ¿Qué característica de la calidad evalúa si un sistema puede instalarse fácilmente en diferentes entornos?
+a) Portabilidad.
+b) Eficiencia del desempeño.
+c) Mantenibilidad.
+d) Compatibilidad.
+R: a
+---
+
+P: [BC02-L3-Q29] En el ciclo de mejora continua (PDCA), la fase “Do” corresponde a:
+a) Ejecutar lo planificado.
+b) Verificar los resultados.
+c) Implementar acciones de mejora.
+d) Definir objetivos de calidad.
+R: a
+---
+
+P: [BC02-L3-Q30] ¿Cuál es la característica de calidad relacionada con la facilidad para modificar y analizar el código en el futuro?
+a) Capacidad de Uso.
+b) Mantenibilidad.
+c) Seguridad.
+d) Eficiencia.
+R: b
+---
+
+
+T: L04
+
+P: [BC02-L4-Q01] ¿Porqué la cobertura es vital a la hora de realizar pruebas?:
+a) La cobertura indica las partes del sistema que ya hemos recorrido para hacer mas énfasis en probar lo que queda por recorrer.
+b) La cobertura indica las partes del sistema que quedan por recorrer para hacer mas énfasis en probar lo que ya hemos recorrido.
+c) La cobertura nos ayuda a comprobar que el funcionamiento del sistema al realizar las pruebas sea el esperado.
+d) La cobertura no forma parte de las pruebas, es una característica de calidad.
+R: a
+---
+
+P: [BC02-L4-Q02] ¿Cuándo se satisface una cobertura de decisiones?:
+a) Cuando las condiciones que forman parte de ella se evalúan a true y false al menos una vez.
+b) Cuando la decisión se evalúa a true y false al menos una vez.
+c) Cuando las condiciones que forman parte de ella se evalúan a true y false siempre.
+d) Cuando las condiciones y la propia decisión se evalúan a true y false al menos una vez.
+R: b
+---
+
+P: [BC02-L4-Q03] ¿Cuál es el verdadero objetivo de las pruebas?:
+a) Comprobar el correcto funcionamiento del sistema. Que todas las partes funcionen como es requerido.
+b) Encontrar que partes del sistema faltan por ser desarrollados aun.
+c) Que el cliente quede satisfecho con el producto desarrollado.
+d) Encontrar fallos antes de la producción.
+R: d
+---
+
+P: [BC02-L4-Q04] ¿Qué nos permite obtener la función MINMAX?:
+a) Máximo tiempo invertido en probar y mínimo tiempo en implementar.
+b) Máximo tiempo dedicado a pruebas con el mínimo numero de casos de prueba.
+c) Máxima eficacia de las pruebas y mínimo tiempo invertido en probar.
+d) Máximo nivel de cobertura y mínimo tiempo en solucionar problemas.
+R: c
+---
+
+P: [BC02-L4-Q05] ¿Cuáles son las diferencias entre error, defecto y fallo?:
+a) El error es realizado por una persona, el defecto es un error en el software y el fallo es un desvío en el comportamiento requerido del sistema.
+b) El defecto es realizado por una persona, el fallo es un error en el software y el error es un desvío en el comportamiento requerido del sistema.
+c) El fallo es realizado por una persona, el error es un fallo en el software y el defecto es un desvío en el comportamiento requerido del sistema.
+d) Ninguna es correcta.
+R: a
+---
+
+P: [BC02-L4-Q06] ¿Qué es una caja negra?:
+a) Una caja de color negro diseñado en el software.
+b) Una conjunto de programas de los que se conocen sus funciones.
+c) Aquella maquina o software de la que solo interesa lo que realiza, sin importar como.
+d) Todas son correctas.
+R: c
+---
+
+P: [BC02-L4-Q07] ¿Cuál de las siguientes es una desventaja de las pruebas de mutación?:
+a) Que esta disponible para cualquier proyecto.
+b) Que lleva mucho tiempo probar todos los conjuntos de casos de pruebas.
+c) Que, a pesar de ser barato, tiene mejor probabilidad de fallar.
+d) Que hay mas posibilidad de fallar, ya que es un proceso recursivo.
+R: b
+---
+
+P: [BC02-L4-Q08] ¿Qué no índica una cobertura?:
+a) Que la parte que cubre de los casos de prueba este libre de errores.
+b) Que haya buena conexión entre pruebas.
+c) Que se hayan probado todas las partes de un proyecto.
+d) Ninguna respuesta es correcta.
+R: a
+---
+
+P: [BC02-L4-Q09] ¿En qué consiste la estrategia de combinación random?:
+a) En combinar los valores de casos de prueba de manera aleatoria.
+b) En realizar pruebas aleatorias.
+c) En que los resultados de las pruebas sean aleatorios.
+d) No existe la estrategia de combinación random.
+R: a
+---
+
+P: [BC02-L4-Q10] ¿Cuál es el significado de las siglas TDD, una metodología basada en pruebas?:
+a) Test Development Distribiution.
+b) Test Distribution Driven.
+c) Test Driven Dopping.
+d) Test Driven Development.
+R: d
+---
+
+P: [BC02-L4-Q11] ¿Para que sirven las metodologías de desarrollo basándose en pruebas?:
+a) Desarrollar código a base de pruebas.
+b) Hacer pruebas ya teniendo una versión final para ver su validez.
+c) Probar cada método al terminarlo para ver que no hay errores.
+d) Ninguna de las anteriores.
+R: a
+---
+
+P: [BC02-L4-Q12] ¿Cuáles son las metodologías de desarrollo basadas en pruebas?:
+a) IUE, DDBB, AGD.
+b) TDD, BDD, ABDD.
+c) UUI, NEI, TDD.
+d) TDD, AGD, DDBB.
+R: b
+---
+
+P: [BC02-L4-Q13] ¿Las pruebas de regresión son exclusivas de TDD?:
+a) Si son exclusivas de esta metodología.
+b) No son exclusivas.
+c) Solo son exclusivas con algunos lenguajes de programacion.
+d) Todas son falsas.
+R: b
+---
+
+P: [BC02-L4-Q14] ¿Son similares BDD y TDD?:
+a) No, son completamente diferentes.
+b) Son iguales.
+c) Son similares pero TDD trabaja a mas alto nivel.
+d) Todas son falsas.
+R: c
+---
+
+P: [BC02-L4-Q15] ¿Cómo funciona la metodología TDD?:
+a) Escribir un test que falla, hacer que el código funcione, eliminar redundancia.
+b) Escribir un test que falla, ver donde ha fallado el código, arreglarlo.
+c) Escribir un test que falla, hacer que el código funcione, seguir con el sigueinte.
+d) Todas son falsas.
+R: a
+---
+
+P: [BC02-L4-Q16] ¿Qué elemento se utiliza para determinar si un programa ha fallado o ha pasado una prueba?
+a) El caso de uso.
+b) El oráculo.
+c) El tester.
+d) El cliente.
+R: b
+---
+
+P: [BC02-L4-Q17] ¿Qué tipo de prueba se centra en verificar que una clase o método funciona correctamente de manera aislada?
+a) Prueba de aceptación.
+b) Prueba de integración.
+c) Prueba unitaria.
+d) Prueba de sistema.
+R: c
+---
+
+P: [BC02-L4-Q18] ¿Qué criterio de cobertura se cumple cuando todas las sentencias del código son recorridas al menos una vez?
+a) Cobertura de decisiones.
+b) Cobertura de condiciones.
+c) Cobertura de sentencias.
+d) Cobertura múltiple.
+R: c
+---
+
+P: [BC02-L4-Q19] ¿Qué técnica divide los valores de entrada en grupos que se comportan de forma similar para reducir el número de pruebas necesarias?
+a) Clases de equivalencia.
+b) Valores límite.
+c) Conjetura de errores.
+d) Pruebas aleatorias.
+R: a
+---
+
+P: [BC02-L4-Q20] ¿Qué metodología basada en pruebas permite al cliente definir características usando el formato Given-When-Then?
+a) TDD.
+b) BDD.
+c) ABDD.
+d) MDD.
+R: b
+---
+
+P: [BC02-L4-Q21] ¿Qué características definen a un Conjunto de prueba (Test suite)?:
+a) Es un conjunto de valores de entrada y resultados esperados con el objetivo de ejercitar un camino de un programa particular.
+b) Es un agente que emite un veredicto de "paso" o "fallo" comparando la salida esperada.
+c) Uno o más casos de prueba, con propósito y base de datos común, ejecutados en conjunto.
+d) Ninguna de las anteriores es correcta.
+R: c
+---
+
+P: [BC02-L4-Q22] ¿Cuál es una característica principal de las Pruebas de Aceptación?
+a) Comprueban que las unidades de prueba funcionan correctamente al integrarse.
+b) Siempre son de caja negra.
+c) Prueban la arquitectura del software.
+d) Su objetivo es encontrar fallos de rendimiento.
+R: b
+---
+
+P: [BC02-L4-Q23] En el Modelo en V del testing, ¿qué fase de diseño sirve de base para el diseño de las Pruebas de Integración?
+a) Diseño de Arquitectura.
+b) Análisis de Requisitos.
+c) Diseño de Modulos.
+d) Diseño del Sistema.
+R: a
+---
+
+P: [BC02-L4-Q24] ¿Cómo funciona la estrategia de combinación "Antirandom"?:
+a) Genera en tiempo polinomial un conjunto de casos de prueba de tamaño aceptable que consigue cobertura de valores pairwise.
+b) Partiendo de un caso de prueba, el siguiente en ser elegido es aquél que resulte "más diferente" del caso de prueba.
+c) Calcula el producto cartesiano de todas las combinaciones posibles de valores.
+d) Usa diferentes técnicas de aleatoriedad para combinar los valores en casos de prueba.
+R: b
+---
+
+P: [BC02-L4-Q25] ¿En qué consiste la técnica de selección de valores de prueba conocida como Conjetura de errores (error-guessing)?
+a) En dividir el dominio de entrada de cada parámetro en clases de equivalencia.
+b) En seleccionar los valores situados en los límites de las clases de equivalencia.
+c) En que el ingeniero de pruebas propone valores para los que intuye que el sistema puede mostrar un comportamiento erróneo.
+d) En tomar como valores de prueba los propios valores límite de la clase y los valores adyacentes de las clases de equivalencia adyacentes.
+R: c
+---
+
+P: [BC02-L4-Q26] ¿Qué criterio de cobertura se satisface cuando cada posible valor de una condición individual dentro de una decisión lógica debe determinar la salida final de dicha decisión al menos una vez?
+a) Cobertura de condiciones/decisiones (DCC).
+b) Cobertura múltiple de condiciones (MCC).
+c) Cobertura de decisiones (o de ramas).
+d) Cobertura modificada de condiciones/decisiones (MC/DC).
+R: d
+---
+
+P: [BC02-L4-Q27] En el contexto de las definiciones del testing, ¿qué término describe específicamente un desvío respecto al comportamiento requerido del sistema que es detectado por el usuario?
+a) Error, que es una equivocación realizada por el programador.
+b) Defecto, que es un error en el software percibido por el tester.
+c) Fallo, que es la manifestación de un defecto en tiempo de ejecución.
+d) Fallo, que se produce cuando una prueba de mutación no es "asesinada".
+R: c
+---
+
+P: [BC02-L4-Q28] ¿Cuál de las siguientes afirmaciones describe la función clave del Conjunto de Prueba (Test Suite)?
+a) Es un agente mecánico que compara la salida esperada con la recibida (Oráculo).
+b) Es un conjunto de valores de entrada, precondiciones y resultados esperados para ejercitar un camino específico (Caso de Prueba).
+c) Es un grupo de uno o más casos de prueba ejecutados en conjunto, que comparten un propósito y una base de datos común.
+d) Es la técnica que divide el dominio de entrada en conjuntos disjuntos (Clases de equivalencia).
+R: c
+---
+
+P: [BC02-L4-Q29] Si el objetivo de las pruebas es maximizar la eficacia (mayor número de defectos) y minimizar el tiempo invertido (menor número de casos), ¿qué principio de gestión se está aplicando?
+a) Cobertura de Sentencias (Statement Coverage).
+b) Pruebas de Mutación, dado que mejoran la calidad de los casos de prueba.
+c) Principio de Oráculo (Oracle Principle).
+d) Función MINIMAX.
+R: d
+---
+
+P: [BC02-L4-Q30] ¿Qué nivel de prueba se enfoca en verificar que el sistema se comporta correctamente interactuando con elementos externos como otras máquinas, hardware o redes, y suele estar relacionado con características de calidad ISO 25010?
+a) Pruebas de Integración.
+b) Pruebas Unitarias.
+c) Pruebas de Aceptación.
+d) Pruebas de Sistema.
+R: d
+---
+
+
+T: L05
+
+P: [BC02-L5-Q01] ¿Qué describe el estándar ISO 12207:2017?:
+a) Describe el proceso del mantenimiento en detalle.
+b) Describe el modelo de procesos del sistema.
+c) Describe los requisitos de calidad y evaluación.
+d) Describe los procesos del ciclo de vida del software.
+R: d
+---
+
+P: [BC02-L5-Q02] ¿Cuál de estas no se encuentra dentro de la descripción del problema en la documentación del cambio?:
+a) Dificultad.
+b) Cantidad de esfuerzo dedicado.
+c) Experiencia del personal de mantenimiento.
+d) Decisiones que podrían haber reducido la cantidad de errores.
+R: c
+---
+
+P: [BC02-L5-Q03] ¿En que consiste la actividad de comprensión del cambio?:
+a) Localizar el error y determinar su causa, o comprender los requisitos de una mejora.
+b) Análisis de alternativas de implementación y comprobación del impacto en el coste, planificación y facilidad de operación.
+c) Diseño propuesto para el cambio.
+d) Codificación y pruebas unitarias de cada componente modificado.
+R: a
+---
+
+P: [BC02-L5-Q04] ¿En que consiste en mantenimiento preventivo?:
+a) Adaptarse a los cambios en el entorno de trabajo.
+b) Mejorar o añadir funcionalidad debido a cambios en los requisitos.
+c) Modificar el software para mejorar sus propiedades.
+d) No existe ese tipo de mantenimiento.
+R: c
+---
+
+P: [BC02-L5-Q05] ¿Cuál no es un tipo de fallo encontrado en el mantenimiento correctivo?:
+a) Procesamiento.
+b) Funcionamiento inconsistente.
+c) Documentación.
+d) Rendimiento.
+R: b
+---
+
+P: [BC02-L5-Q06] ¿Cuál es el objetivo principal del Mantenimiento Perfectivo (Evolutivo)?:
+a) Localizar y eliminar defectos que pueden causar fallos.
+b) Mejorar o añadir funcionalidad debido a cambios en los requisitos.
+c) Adaptar el software a cambios en el entorno de trabajo.
+d) Modificar el software para mejorar sus propiedades sin alterar sus especificaciones funcionales.
+R: b
+---
+
+P: [BC02-L5-Q07] ¿En qué consisten las pruebas de regresión?:
+a) En comprobar la integración de los componentes modificados con el resto del sistema.
+b) En comprobar por parte del usuario, la adecuación del cambio a sus necesidades.
+c) En someter el software modificado a casos de pruebas previamente almacenados por los que ya pasó.
+d) Ninguna es correcta.
+R: c
+---
+
+P: [BC02-L5-Q08] Según el acrónimo F.I.R.S.T, ¿qué implica la propiedad "Timely"?:
+a) Que los tests deben ejecutarse rápidamente para evitar la pereza de ejecutarlos.
+b) Que los tests deben ser independientes unos de otros para evitar fallos en cascada.
+c) Que los tests deben ser escritos antes que el código de producción.
+d) Que los tests deben devolver una respuesta booleana (pasan o no pasan).
+R: c
+---
+
+P: [BC02-L5-Q09] Según el estándar ISO 25010:2011, ¿qué describe la característica de "Modularidad" dentro de la mantenibilidad?:
+a) El grado en que un sistema está compuesto de componentes discretos de forma que un cambio en uno tenga un impacto mínimo en los demás.
+b) La capacidad de utilizar un activo en más de un sistema software.
+c) La facilidad con la que se pueden establecer criterios de prueba para un sistema, producto o componente.
+d) El grado de efectividad para diagnosticar las causas de fallos en un producto.
+R: a
+---
+
+P: [BC02-L5-Q10] ¿Qué establece el Principio Open Closed?:
+a) Que una función debe hacer solo lo que su nombre expresa claramente.
+b) Que se debe evitar el código duplicado para prevenir inconsistencias.
+c) Que una clase debe tener una y solo una razón para cambiar.
+d) Que una clase debe estar abierta a extensiones pero cerrada a modificaciones.
+R: d
+---
+
+P: [BC02-L5-Q11] ¿Cuál es la gestión de mantenimiento menos costosa?:
+a) Preventiva.
+b) Adaptativa.
+c) Perfectiva.
+d) Correctiva.
+R: a
+---
+
+P: [BC02-L5-Q12] ¿Qué significa el acrónimo FIRST en cuanto a la mantenibilidad?:
+a) Fast, inmediately, reusable, self-validating y timely.
+b) Fast, independient, repeatable, self-validating y timely.
+c) Fast, independient, reusable, self-validating y timely.
+d) Ninguna respuesta es correcta.
+R: b
+---
+
+P: [BC02-L5-Q13] ¿En qué consisten las pruebas de aceptación?:
+a) En aceptar que el software funciona.
+b) En someter el software modificado a casos de prueba previamente almacenados, por los cuales el usuario ya pasó.
+c) En comprobar si el software está adaptado a las necesidades del usuario.
+d) Ninguna respuesta es correcta.
+R: c
+---
+
+P: [BC02-L5-Q14] ¿En qué consiste la dificultad del mantenimiento del software de código heredado?:
+a) En un conjunto de código que puede cargarse completamente el software.
+b) En un código que hereda de otro.
+c) En un código antiguo sin mantenimiento que se está usándose en una parte del proyecto software.
+d) Todas son correctas.
+R: c
+---
+
+P: [BC02-L5-Q15] ¿Cuál es un subtipo del mantenimiento perfectivo?:
+a) Mantenimiento de eficiencia.
+b) Mantenimiento de mejora.
+c) Mantenimiento de ampliación.
+d) La A y la C son correctas.
+R: d
+---
+
+P: [BC02-L5-Q16] ¿Qué tipo de fallo en el mantenimiento correctivo se caracteriza por la inconsistencia en el diseño de un programa?:
+a) Procesamiento.
+b) Rendimiento.
+c) Programación.
+d) Documentación.
+R: c
+---
+
+P: [BC02-L5-Q17] ¿Cuál es el tipo de mantenimiento que, según el coste relativo de los tipos de mantenimiento, consume la mayor parte del esfuerzo total (60%)?:
+a) Correctivo.
+b) Adaptativo.
+c) Perfectivo (Evolutivo).
+d) Preventivo.
+R: c
+---
+
+P: [BC02-L5-Q18] ¿Qué consecuencia negativa resulta del incremento continuo de la complejidad del software si no se realiza un esfuerzo activo para asegurar su Mantenibilidad?:
+a) El código heredado se vuelve obsoleto.
+b) El programa se hace progresivamente menos estructurado.
+c) Se requiere menos documentación del sistema.
+d) El software pierde su valor de negocio.
+R: b
+---
+
+P: [BC02-L5-Q19] Dentro de la organización del equipo humano para la gestión del mantenimiento, ¿qué rol pertenece a la organización del "Cliente" y se encarga de prestar asistencia a los usuarios?:
+a) Gestor de peticiones.
+b) Responsable de Mantenimiento.
+c) Solicitante.
+d) Atención a Usuarios.
+R: d
+---
+
+P: [BC02-L5-Q20] ¿Qué ejemplo de actividad corresponde a la fase de restructuración o ingeniería directa del software?:
+a) Descompilar código binario a código fuente.
+b) Refactorizar código (por ejemplo, extraer un nuevo método común).
+c) Convertir código JPA a esquema de base de datos (SQL).
+d) Obtener el flujo de ejecución a partir de ficheros de logs.
+R: b
+---
+
+P: [BC02-L5-Q21] ¿Cómo puede manifestarse la disonancia cognitiva en un equipo de mantenimiento de software?
+a) A través del rechazo a modificar componentes heredados incluso cuando la evidencia indica que es necesario.
+b) Mediante la aparición de fallos de rendimiento debidos a una mala optimización.
+c) A través de la reducción automática del número de incidencias registradas.
+d) Mediante la eliminación espontánea de la deuda técnica existente.
+R: a
+---
+
+P: [BC02-L5-Q22] Según la teoría de las ventanas rotas aplicada al desarrollo de software, ¿qué consecuencia típica tiene tolerar pequeñas malas prácticas en el código?
+a) El equipo desarrolla mayor resiliencia y mejora su velocidad de entrega.
+b) Se incrementa la percepción de desorden y se facilita la aparición de degradaciones mayores.
+c) Se reduce de manera natural la deuda técnica con cada iteración.
+d) El sistema se vuelve automáticamente más modular con el tiempo.
+R: b
+---
+
+P: [BC02-L5-Q23] Según el acrónimo F.I.R.S.T., ¿qué implica que las pruebas sean Independent?
+a) Que cada prueba debe ejecutarse rápidamente para no ralentizar el ciclo de desarrollo.
+b) Que cada prueba debe poder ejecutarse sin depender del resultado o estado generado por otras pruebas.
+c) Que cada prueba debe producir datos reutilizables entre ejecuciones sucesivas.
+d) Que cada prueba debe escribirse después del código para validar su funcionalidad final.
+R: b
+---
+
+P: [BC02-L5-Q24] Según el Principio de la Menor Sorpresa, ¿qué se espera del comportamiento de una función?
+a) Que priorice el rendimiento incluso si su propósito no es evidente.
+b) Que realice únicamente aquello que su nombre indica de forma clara y sin comportamientos inesperados.
+c) Que gestione múltiples responsabilidades para reducir el número de métodos.
+d) Que modifique otros componentes si eso simplifica su implementación.
+R: b
+---
+
+P: [BC02-L5-Q25] ¿Cuál es el propósito del Principio DRY (Don’t Repeat Yourself) en el desarrollo de software?
+a) Asegurar que cada módulo tenga múltiples implementaciones alternativas.
+b) Incrementar la velocidad de desarrollo escribiendo código repetido cuando sea necesario.
+c) Evitar la duplicación de código para prevenir inconsistencias y la necesidad de replicar cambios en varios lugares.
+d) Reducir la cantidad de comentarios incluidos en el código fuente.
+R: c
+---
+
+P: [BC02-L5-Q26] ¿Cuál es el objetivo principal del proceso de mantenimiento según la norma ISO 12207:2017?
+a) Desarrollar nuevas aplicaciones desde cero.
+b) Garantizar que el software entregue siempre el máximo rendimiento posible.
+c) Dar soporte a la capacidad del sistema para seguir proporcionando servicio tras su entrega.
+d) Sustituir el software antiguo por uno nuevo.
+R: c
+---
+
+P: [BC02-L5-Q27] ¿Qué tipo de mantenimiento se realiza cuando se elimina código que no se utiliza para facilitar futuras modificaciones?
+a) Correctivo.
+b) Adaptativo.
+c) Perfectivo.
+d) Preventivo.
+R: d
+---
+
+P: [BC02-L5-Q28] ¿Qué actividad de mantenimiento se encarga de analizar alternativas y su impacto en coste y planificación?
+a) Comprensión del cambio.
+b) Análisis de impacto y costes/beneficios.
+c) Diseño del cambio.
+d) Codificación y pruebas unitarias.
+R: b
+---
+
+P: [BC02-L5-Q29] ¿Qué problema principal presenta asignar personal nuevo e inexperto al mantenimiento del software?
+a) Incrementa la calidad del código.
+b) Reduce la necesidad de documentación.
+c) Dificulta la localización y corrección de defectos.
+d) Acelera el mantenimiento correctivo.
+R: c
+---
+
+P: [BC02-L5-Q30] Según ISO 25010, ¿qué subcaracterística de la mantenibilidad está relacionada con la facilidad para establecer y ejecutar pruebas?
+a) Modularidad.
+b) Analizabilidad.
+c) Reusabilidad.
+d) Capacidad para ser probado (Testability).
+R: d
+---
+
+
+T: L11
+
+P: [BC02-L11-Q01] En el ciclo en cascada, ¿En qué parte del mismo nos damos cuenta de que hay un error?:
+a) En el diseño.
+b) Al final, en las pruebas.
+c) En el análisis de los requisitos.
+d) No nos podemos dar cuenta de los errores.
+R: b
+---
+
+P: [BC02-L11-Q02] ¿Cuál es una desventaja del modelo incremental?:
+a) El usuario se involucra más.
+b) No se tienen resultados hasta el final.
+c) Es mas lento de realizar y de estimar el coste.
+d) No es un modelo real ni claro.
+R: c
+---
+
+P: [BC02-L11-Q03] ¿Quién se encarga de indicar que actividades se realizan en cada fase?:
+a) Modelo de procesos.
+b) Ciclo de vida.
+c) Metodología.
+d) El programador.
+R: a
+---
+
+P: [BC02-L11-Q04] ¿En que tipo de metodologías usamos conjuntamente datos y funciones?:
+a) Convencionales.
+b) Orientadas a objetos.
+c) Estructuradas.
+d) Ninguna de las anteriores.
+R: b
+---
+
+P: [BC02-L11-Q05] Si estamos realizando un modelo en cascada ¿Cuándo realmente podemos pasar a la siguiente etapa?:
+a) Primero debemos llegar al final del ciclo para así probar nuestro diseño y, si hay algún fallo, empezar de nuevo.
+b) Primero debemos obtener el diseño detallado y una vez llegado ahí se le enseña al usuario que es el que nos va a decir si está bien para poder seguir implementando.
+c) Para pasar a la siguiente fase debemos hacer pruebas de todo ya que sigue un patrón Secuencial-Lineal.
+d) No podemos comenzar otra etapa si la anterior no se ha completado ya que el modelo en cascada sigue un patrón Secuencial-Lineal.
+R: d
+---
+
+P: [BC02-L11-Q06] ¿Es óptimo el modelo espiral si hablamos de etapas?:
+a) Si, ya que trata de mejorar algunos ciclos de vida clásicos.
+b) No, ya que es difícil establecer los hitos para así saber si se puede pasar a la siguiente vuelta de la espiral.
+c) Si, porque al analizar bien los riesgos y teniendo una buena planificación podemos obtener fácilmente nuestros hitos y así saber en que etapa estamos.
+d) No, porque el modelo espiral se centra básicamente en ir ordenando los hitos de mayor a menor dificultad.
+R: b
+---
+
+P: [BC02-L11-Q07] ¿Cuál de las siguientes características es propia de la Metodología de Desarrollo:
+a) Uso de actividades que mejoran el proceso de desarrollo.
+b) Difícil mantenimiento.
+c) Uso de reglas que se definen a lo largo del ciclo de vida.
+d) Falta de comunicación, ya que se compensa con el uso de herramientas CASE.
+R: a
+---
+
+P: [BC02-L11-Q08] Si usamos un enfoque orientado a objetos ¿Qué tipo de sistemas y su ciclo debemos usar?:
+a) Sistema de Gestión y en cascada.
+b) Sistema de Gestión e iterativo, incrementales.
+c) Sistema de Gestión/tiempo real e iterativo, incrementales.
+d) Sistema de Gestión/tiempo real y en cascada.
+R: c
+---
+
+P: [BC02-L11-Q09] ¿De qué trata el modelo de referencia de procesos?:
+a) Te dice todas las actividades a realizar en un proyecto pero no su orden.
+b) Te dice el orden de las actividades pero no cuales son.
+c) Te dice las normas básicas de los procesos.
+d) Ninguna de las anteriores.
+R: a
+---
+
+P: [BC02-L11-Q010] ¿Qué tipo de proceso es necesario entre el cliente y la empresa a la hora de realizar un contrato o gestionar cobros?:
+a) Proceso de gestión técnica.
+b) Procesos técnicos.
+c) Procesos organizacionales de proyecto.
+d) procesos de acuerdo.
+R: d
+---
+
+P: [BC02-L11-Q012] ¿El modelo espiral es recomendable en la práctica?:
+a) No es recomendable ya que es prácticamente un modelo teórico.
+b) Si es recomendable llevarlo a la practica.
+c) Si es recomendable llevarlo a la practica pero no es optimo.
+d) Si es recomendable llevarlo a la realidad pero prestando atención a los costes.
+R: c
+---
+
+P: [BC02-L11-Q013] ¿Cuál de las siguientes ventajas corresponde al modelo espiral?
+a) El usuario se involucra más.
+b) Se evitan los proyectos largos y se entrega algo de valor a los usuarios con cierta frecuencia.
+c) Se adapta bien cuando el equipo de desarrollo no está muy cualificado o es aún inexperto.
+d) Elimina errores y alternativas no atractivas al comienzo.
+R: d
+---
+
+P: [BCO2-L11-Q014] ¿Cuál de las siguientes metodologías está orientada a objetos?
+a) Proceso Unificado de Desarrollo (PUD).
+b) Metodología de De Marco.
+c) Metodología Métrica.
+d) Metodología Merise.
+R: a
+---
+
+P: [BC02-L11-Q015] ¿Qué característica corresponde a las metodologías convencionales?
+a) Uso de análisis y diseño estructurado.
+b) Resultados finales impredecibles.
+c) Separación entre datos y procesos.
+d) Tratamiento conjunto de datos y procesos.
+R: b
+---
+
+P: [BC02-L11-Q016] La actividad "Pruebas del Software" ¿a qué fase corresponde en el ciclo de vida del software?
+a) Definición.
+b) Desarrollo.
+c) Despliegue.
+d) Mantenimiento.
+R: b
+---
+
+P: [BC02-L11-Q017] ¿Cuál de las siguientes organizaciones no es de estandarización?:
+a) ITU.
+b) IOS.
+c) ISO.
+d) Ninguna de las anteriores es una organización de estandarización.
+R: b
+---
+
+P: [BC02-L11-Q018] ¿Qué es un proceso?:
+a) Una forma de hacer una actividad.
+b) Un transcurso del tiempo.
+c) La acción de proceder a hacer algo.
+d) Un conjunto de actividades, realizadas según un orden temporal.
+R: d
+---
+
+P: [BC02-L11-Q019] ¿Cuál de las siguientes es una característica deseable de las metodologías de desarrollo?:
+a) Que haya cobertura total del ciclo de desarrollo.
+b) Que la realización de procesos se haga lo más rápido posible.
+c) Que haya soporte tanto para reusar el software, como para mantenerlo.
+d) Las respuestas A y C son correctas.
+R: a
+---
+
+P: [BC02-L11-Q020] ¿Qué ventajas tiene el ciclo de vida incremental?:
+a) Encuentras los errores al instante.
+b) Pueden ser gestionados por cualquiera.
+c) Se obtienen mejores resultados.
+d) Se puede aplicar a los sistemas transaccionales.
+R: c
+---
+
+P: [BC02-L11-Q021] ¿Qué documento define el concepto de ciclo de vida del software?
+a) ISO 12207
+b) IEEE 1074
+c) W3C
+d) ITU
+R: a
+---
+
+P: [BC02-L11-Q022] ¿Qué modelo de ciclo de vida sigue una secuencia estricta de etapas sin permitir volver atrás?
+a) Modelo Espiral
+b) Modelo Incremental
+c) Modelo en Cascada
+d) Proceso Unificado de Desarrollo
+R: c
+---
+
+P: [BC02-L11-Q023] ¿Qué fase del ciclo de vida incluye la corrección, adaptación y mejora del software?
+a) Definición
+b) Desarrollo
+c) Despliegue y Mantenimiento
+d) Diseño
+R: c
+---
+
+P: [BC02-L11-Q024] ¿Cuál de las siguientes opciones describe mejor a un “stakeholder” en el desarrollo del software?
+a) El jefe del proyecto únicamente
+b) Cualquier persona u organización relacionada con el desarrollo del software
+c) Solo el cliente que paga el proyecto
+d) Los desarrolladores del software exclusivamente
+R: b
+---

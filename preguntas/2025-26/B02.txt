@@ -1,0 +1,34 @@
+% Fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@titulo: ISO II (2025-26) — Grupo B02
+@curso: 2025-26
+@grupo: B02
+@fuente: DiegoOliverOrtiz/Simuladores-Ex-menes-ESI
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L03
+
+P: [B02-L3-Q08] ¿Qué ocurre si la empresa no define sus procesos?
+a) No ocurre nada, se pueden tener buenos resultados aun asi.
+b) Cada trabajador usa su manera de trabajar, resultando en el desastre.
+c) Los trabajadores acuerdan una manera de trabajar común poco eficiente.
+d) La empresa no obtiene una madurez adecuada.
+R: b
+---
+
+P: [B02-L3-Q09] ¿Qué definición se ajusta más a la de madurez de procesos?
+a) Ser sensato a la hora de trabajar con los procesos.
+b) Nivel de evolución del proceso que permite hacer las cosas cada vez mejor.
+c) Cualidad para hacer un buen ejercicio del proceso.
+d) Colección de componentes necesarios para la creación de modelos.
+R: b
+---
+
+P: [B02-L3-Q10] ¿Cuál es el principal objetivo del modelo MMIS?
+a) Proporcionar la estructura necesaria para generar modelos y componentes.
+b) Comprender el estado de los procesos y determinar la idoniedad de los mismos.
+c) Proporcionar la cualidad de generar un buen software usando siempre buenos productos.
+d) Evaluar y certificar organizaciones por medio de niveles de madurez organizacional.
+R: d
+---

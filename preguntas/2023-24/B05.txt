@@ -1,0 +1,1417 @@
+% Fuente: RedBed24/ISoII_2324
+@titulo: ISO II (2023-24) — Grupo B05
+@curso: 2023-24
+@grupo: B05
+@fuente: RedBed24/ISoII_2324
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L02
+
+P: [B05-L02-Q01] Indica a qué rama pertenece la siguiente afirmación: "Se realizan pruebas sobre la versión en pre-producción y se corrigen los defectos detectados":
+a) Desarrollo.
+b) Release.
+c) Master.
+d) Características.
+R: b
+---
+
+P: [B05-L02-Q02] ¿Qué es el branching?:
+a) Versión operativa del sistema o de un componente que incorpora un subconjunto específico de las capacidades que la versión final deberá tener.
+b) Colección de versiones de componentes que construyen un sistema.
+c) Creación de una nueva línea base a partir de una versión existente.
+d) Conjunto software liberada/publicada de una aplicación, que puede contener todo o parte de dicha aplicación.
+R: c
+---
+
+P: [B05-L02-Q03] Señala la opción falsa sobre las 4 actividades básicas de la Gestión de Configuración:
+a) La construcción del sistema consiste en un proceso de ensamblar los componentes del programa, datos, y librerías y luego compilarlos y vincularlos para crear un sistema ejecutable.
+b) La gestión de liberaciones/entregas prepara el software para la entrega externa y hacer un seguimiento de las versiones del sistema que se entregaron para uso del cliente.
+c) La gestión de versiones hace un seguimiento de las diferentes versiones de los componentes del sistema y garantiza que los cambios hechos por diferentes desarrolladores a los componentes no interfieren entre sí.
+d) La gestión del cambio incorpora cambios al software por parte de clientes y desarrolladores y estima los costes de realizar dichos cambios.
+R: d
+---
+
+P: [B05-L02-Q04] Señala la opción falsa: El Plan de Gestión de la Configuración debería incluir los siguientes elementos:
+a) Criterios para la identificación de los elementos de configuración.
+b) Políticas aplicables, directivas y procedimientos.
+c) Registro de peticiones de cambio y/o variación.
+d) Responsabilidades de CM.
+R: c
+---
+
+P: [B05-L02-Q05] ¿Qué es un delta?:
+a) Cualquier incremento generado tras una iteración del desarrollo.
+b) Versión de un producto con las características mínimas pero suficientes que permite determinar si se satisfacen los requisitos más importante de los clientes.
+c) Documento que establece los elementos necesarios para ejercer la gestión de configuración.
+d) Petición por parte de un cliente interno o externo para hacer un cambio a la línea base de la configuración.
+R: a
+---
+
+P: [B05-L02-Q06] ¿Qué es una versión Alfa?:
+a) La versión Beta es una versión secundaria para que los clientes prueben el producto antes de que llegue al mercado mientras que la Alfa es la versión final corregida.
+b) La versión Alfa es una fase del ciclo de lanzamiento usada para comprobar que los errores encontrados en la versión Beta han sido corregidos.
+c) La versión Alfa es la primera fase del ciclo de lanzamiento para comenzar las pruebas de software. A diferencia de la versión Beta, la Alfa no está disponible para los clientes.
+d) La versión Alfa es una versión para realizar pruebas con un plan que describe qué porciones de las funcionalidades de un sistema serán implementadas en cada release.
+R: c
+---
+
+P: [B05-L02-Q07] ¿Qué es la línea de código en el contexto de la Gestión de la Configuración?:
+a) Conjunto de versiones de un componente y otros elementos de configuración que dependen de tal componente.
+b) Unidad de medida utilizada para cuantificar el tamaño o la complejidad de un programa.
+c) Conjunto de todas las peticiones de cambio a los elementos de configuración.
+d) Conjunto de las iteraciones calculadas en la planificación del proyecto.
+R: a
+---
+
+P: [B05-L02-Q08] ¿Cuáles son las 4 actividades básicas de la Gestión de Configuración?:
+a) Gestión de versiones - Gestión de calidad - Gestión del cambio - Auditoría del sistema.
+b) Gestión del cambio - Gestión de versiones - Construcción del sistema - Gestión de liberaciones y entregas.
+c) Gestión de versiones - Construcción del sistema - Gestión de liberaciones y entregas - Gestión de integridad.
+d) Gestión del cambio - Reutilización de componentes - Líneas Base - Gestión de versiones.
+R: b
+---
+
+P: [B05-L02-Q09] ¿Cómo evitamos los efectos negativos de que el software sea abstracto, susceptible y dinámico?:
+a) Mediante la visibilidad, el control de cambios y la trazabilidad.
+b) Mediante la confidencialidad, la integridad y la disponibilidad.
+c) Mediante los modelos de ciclo de vida, los modelos de procesos y las metodologías de desarrollo.
+d) Mediante la planificación, el versionado y la calidad.
+R: a
+---
+
+P: [B05-L02-Q10] Según el Semantic Versioning, ¿cuál de las siguientes transiciones de versiones es válida?:
+a) 9.1.10 -> 9.2.11.
+b) 2.3.20 -> 2.4.20.
+c) 13.15.3 -> 13.15.2.
+d) 24.2.0 -> 24.3.0.
+R: d
+---
+
+P: [B05-L02-Q11] Si generas una Change Request (Petición de Cambio), ¿quién eres?:
+a) Cliente interno o externo.
+b) Diseñador gráfico.
+c) Jefe de la empresa.
+d) Trabajador del Consejo de Control de Configuración.
+R: a
+---
+
+P: [B05-L02-Q12] ¿Qué es el CCB (Consejo de Control de Configuración)?:
+a) Personal cualificado para realizar las entrevistas con al cliente.
+b) Personal encargado de gestionar y controlar las pruebas del proyecto.
+c) Personal cualificado para evaluar, aceptar o rechazar todas las peticiones de cambios propuestos.
+d) Todas son falsas.
+R: c
+---
+
+P: [B05-L02-Q13] Indica el formato visto en clase para numerar las distintas versiones del proyecto:
+a) p.M.m (Patch.Major.Minor).
+b) M.p.m (Major.Patch.Minor).
+c) m.M.p (Minor.Major.Patch).
+d) M.m.p (Major.Minor.Patch).
+R: d
+---
+
+P: [B05-L02-Q14] Si el proyecto se encuentra en una primera fase para comenzar las pruebas de software, ¿en qué fase está?:
+a) Fase Charlie.
+b) Fase Beta.
+c) Fase Alfa.
+d) Fase Delta.
+R: c
+---
+
+P: [B05-L02-Q15] ¿Qué significa Minimum Viable Product (Producto Mínimo Viable) MVP?:
+a) Es una versión de un producto con las características mínimas pero suficientes.
+b) Es una versión de un producto con las características mínimas pero insuficientes para mostrar nada al cliente.
+c) Un documento que establece los elementos necesarios para ejercer la gestión de configuración.
+d) No existe algo así.
+R: a
+---
+
+P: [B05-L02-Q16] ¿Cómo se representan los arreglos de fallos que no cambian la interfaz de una clase?:
+a) Minor.
+b) Patch.
+c) Major.
+d) Way.
+R: b
+---
+
+P: [B05-L02-Q17] Dentro del Git Flow, ¿para qué sirve la rama "hotfixes"?:
+a) Sirve como versión que se sube a preproducción.
+b) Sirve como versión que se sube a desarrollo.
+c) Sirve para arreglar errores de la aplicación después de haberlo llevado a producción.
+d) Sirve para arreglar errores de la aplicación antes de haberlo llevado a producción.
+R: c
+---
+
+P: [B05-L02-Q18] Indica cual afirmación es falsa respecto a la rama de desarrollo del Git Flow:
+a) Sobre ella se corrigen errores que han sido detectados en producción que no son urgentes.
+b) A partir de ella se crean las ramas para las nuevas funcionalidades a desarrollar.
+c) Los errores detectados corregidos se liberan con la siguiente versión.
+d) A partir de esta rama se crean las llamadas ramas "hotfixes".
+R: d
+---
+
+P: [B05-L02-Q19] ¿Cuál es el papel del Configuration Control Board (CCB) en un proyecto?:
+a) Supervisar el cumplimiento de los plazos de los diferentes elementos.
+b) Evaluar y aceptar o rechazar los cambios propuestos a los elementos de configuración.
+c) Gestionar los recursos humanos del proyecto.
+d) Supervisar que las actividades se lleven a cabo de una manera adecuada.
+R: b
+---
+
+P: [B05-L02-Q20] ¿Cuál es la función principal de un Tag (Etiqueta de identificación de versión de Software)?:
+a) Etiquetar archivos de software con información descriptiva.
+b) Proporcionar una identificación inmutable de una versión de software.
+c) Facilitar la colaboración en proyectos de desarrollo de software.
+d) Gestionar las tareas de control de calidad en el desarrollo de software.
+R: b
+---
+
+P: [B05-L02-Q21] ¿Cuál NO es un objetivo de la Gestión de Configuración?:
+a) Gestionar y controlar los elementos y configuraciones del sistema durante el ciclo de vida.
+b) Establecer y proteger la integridad de un producto o de los componentes de un producto a lo largo de su vida útil.
+c) Gestionar la coherencia entre un producto y su definición de configuración asociada.
+d) Minimizar los riesgos del proyecto por medio de una planificación anticipada que permita que el software cumpla las expectativas del cliente durante la fase de producción y posteriormente.
+R: d
+---
+
+P: [B05-L02-Q22] ¿Cómo se llama el proceso de creación de un ejecutable del sistema mediante la compilación y vinculación de los componentes del sistema, bibliotecas, archivos de configuración, etc.?:
+a) System building.
+b) System branching.
+c) System versioning.
+d) System releasing.
+R: a
+---
+
+P: [B05-L02-Q23] ¿Cómo se llama el grupo de personas responsables de evaluar y aprobar o rechazar los cambios propuestos a los elementos de configuración?:
+a) Configuration Management Authority.
+b) Configuration Management Database.
+c) Configuration Control Board.
+d) Configuration Management Plan.
+R: c
+---
+
+P: [B05-L02-Q24] ¿Cual es la diferencia entre cambios y versiones de un producto software?:
+a) Los cambios son modificaciones que se hacen en el producto para corregir errores o mejorar su rendimiento, mientras que las versiones son actualizaciones del produto que incluyen nuevas características o funcionalidades.
+b) Los cambios son actualizaciones del producto que incluyen nuevas características o funcionalidades, mientras que las versiones son modificaciones que se hacen en el producto para corregir errores o mejorar su rendimiento.
+c) Los cambios y las versiones son lo mismo, solo que se usan diferentes términos según el sector o la industria.
+d) Ninguna de las anteriores es correcta.
+R: a
+---
+
+P: [B05-L02-Q25] ¿Cual de los siguientes artefactos podría estar incluido en la liberación de un producto software?:
+a) Código ejecutable del sistema.
+b) Archivos de configuración.
+c) Un programa de instalación.
+d) Todos los anteriores.
+R: d
+---
+
+P: [B05-L02-Q26] ¿Cuál NO es un recubrimiento de Git?:
+a) GitLab.
+b) GitHub.
+c) Git Push.
+d) Source Forge.
+R: c
+---
+
+P: [B05-L02-Q27] ¿Cual de estos es un comando de Git?:
+a) pull-request.
+b) commit.
+c) finish.
+d) index.
+R: b
+---
+
+P: [B05-L02-Q28] ¿Para qué sirve Git?:
+a) Para guardar archivos localmente.
+b) Subir comentarios, documentación y problemas sobre el código.
+c) Complicar el proceso de desarollo software.
+d) Mantener un historial de versiones en diferentes ramas.
+R: d
+---
+
+P: [B05-L02-Q29] ¿Cuál NO es un sistema de construcción de sistemas?:
+a) Git.
+b) Make.
+c) Ant.
+d) Maven.
+R: a
+---
+
+P: [B05-L02-Q30] La Gestión de Configuración es un/una...:
+a) Ciclo de vida.
+b) Ninguna de las otras opciones es correcta.
+c) Metodología.
+d) Proceso.
+R: d
+---
+
+
+T: L03
+
+P: [B05-L03-Q01] ¿Cuál no es una característica del concepto de calidad?:
+a) Los criterios de calidad no son independientes.
+b) Es multi-dimensional.
+c) Está ligada a compromisos aceptables que tenemos que acordar con el cliente.
+d) Es absoluta.
+R: d
+---
+
+P: [B05-L03-Q02] Señala el orden correcto del ciclo de mejora continua:
+a) Plan, Do, Act, Check.
+b) Act, Check, Plan, Do.
+c) Plan, Do, Check, Act.
+d) Do, Plan, Act, Check.
+R: c
+---
+
+P: [B05-L03-Q03] ¿Cúal de las siguientes opciones no es un objetivo de Mejora del Proceso?:
+a) Definir el proceso.
+b) Medir el proceso.
+c) Utilizar el proceso.
+d) Planificar el proceso.
+R: d
+---
+
+P: [B05-L03-Q04] ¿Qué norma de ISO25000 se encarga de los requisitos de calidad?:
+a) 2501n.
+b) 2502n.
+c) 2503n.
+d) 2504n.
+R: c
+---
+
+P: [B05-L03-Q05] ¿Qué es SCAMPI?:
+a) Modelo de Referencia de Procesos.
+b) Modelo de Evaluación de Procesos.
+c) Modelos de Mejora de Procesos
+d) Ninguna de las anteriores.
+R: b
+---
+
+P: [B05-L03-Q06] El "no repudio" garantiza la participación de las distinas partes en una comunicación. ¿Con qué característica de calidad está relacionada?:
+a) Seguridad.
+b) Compatibilidad.
+c) Portabilidad.
+d) Fiabilidad.
+R: a
+---
+
+P: [B05-L03-Q07] Para obtener un producto de calidad...:
+a) Basta con hacer bien el software.
+b) Los buenos procesos son necesarios, pero no suficientes.
+c) Los buenos procesos son suficientes y, por supuesto, necesarios.
+d) No importa cómo se hacen las cosas. El esfuerzo para alcanzar un producto de calidad seguirá siendo el mismo.
+R: b
+---
+
+P: [B05-L03-Q08] En las auditorías de certificación en el modelo MMIS 2.0 AENOR - AQCLab...:
+a) Se comprueba que la documentación existente de la empresa es realmente como la organización trabaja.
+b) Los auditores elaboran un informe final que describe los hallazgos detectados para que la organización los pueda mejorar o arreglar antes de conseguir la certificación.
+c) El equipo auditor pide la documentación a la empresa para ver si tiene sus procesos definidos.
+d) Todas las anteriores son verdaderas.
+R: d
+---
+
+P: [B05-L03-Q09] ¿A qué hacen referencia los niveles de madurez y de capacidad, respectivamente?:
+a) Los niveles de madurez a la calidad de la empresa y los niveles de capacidad a la de los procesos.
+b) Los niveles de madurez a los modelos de procesos y los niveles de capacidad a las metodologías.
+c) Los niveles de madurez a hacer las cosas bien y los niveles de capacidad a hacer buen software.
+d) Los niveles de madurez a la gestión de configuración y los niveles de capacidad a la calidad.
+R: a
+---
+
+P: [B05-L03-Q10] En calidad de procesos software, para alcanzar un nivel de madurez...:
+a) Hay que pasar una auditoría de certificación por cada uno de los procesos asociados.
+b) Hay que alcanzar niveles de capacidad altos en procesos concretos.
+c) Hay que alcanzar el nivel de capacidad de cada uno de los procesos asociados.
+d) La empresa debe disponer de productos de calidad.
+R: c
+---
+
+P: [B05-L03-Q11] Señala la frase verdadera sobre la calidad:
+a) La calidad tiene un coste importante dentro del proyecto.
+b) La calidad se plantea en la etapa de implementación.
+c) Es una medida absoluta.
+d) No está sujeta a restricciones.
+R: a
+---
+
+P: [B05-L03-Q12] Según la ISO25010, señale los puntos de vista desde los que se puede evaluar la calidad de un producto software:
+a) Adecuación funcional, fiabilidad, seguridad, compatibilidad, portabilidad, latencia, medición y capacidad de uso.
+b) Adecuación funcional, fiabilidad, seguridad, compatibilidad, portabilidad, mantenibilidad, eficacia y ancho de banda.
+c) Adecuación funcional, fiabilidad, seguridad, compatibilidad, portabilidad, mantenibilidad, eficacia y capacidad de uso.
+d) Todas son falsas.
+R: c
+---
+
+P: [B05-L03-Q13] ¿Qué es una acción correctiva?:
+a) Acción tomada para evitar que surjan no conformidades.
+b) Acción tomada al incumplir un requisito.
+c) Acción tomada para establecer requisitos de evaluación.
+d) Acción tomada para eliminar las no conformidades detectadas.
+R: d
+---
+
+P: [B05-L03-Q14] ¿Qué es lo susceptible de tener calidad?:
+a) Tener buenos procesos.
+b) Cumplir con todos los estándares.
+c) Hacer bien los procesos y realizar buen software.
+d) Entregar un software que cumpla con todos los requisitos del cliente.
+R: c
+---
+
+P: [B05-L03-Q15] Muchas empresas pasan del grado de madurez 3 al 5 sin estar mucho tiempo en el 4. ¿Sabes el motivo?:
+a) Verdadero, ya que los estudios estadísticos se aplican a realizar cambios para la mejora de procesos (características del nivel 5).
+b) Verdadero, ya que no tiene coste ni esfuerzo alguno mantenerse en el grado de madurez 5.
+c) Falso, el grado de madurez 5 es solo un modelo ideal, ninguna empresa es capaz de llegar a esa idealización.
+d) Falso, es al revés. Normalmente se quedan en el grado de madurez 4 sin subir al 5.
+R: a
+---
+
+P: [B05-L03-Q16] ¿Cuál de las siguientes normas de la ISO25000 existe?:
+a) ISO/IEC 2501n: División para el modelo de calidad.
+b) ISO/IEC 2505n: División para la corrección de calidad.
+c) ISO/IEC 2503n: División para los requisitos de calidad.
+d) La opción A y C son correctas.
+R: d
+---
+
+P: [B05-L03-Q17] Selecciona el que NO pertenezca a la ISO25040: evaluación de la calidad:
+a) LLevar a cabo la evaluación.
+b) Diseñar la evaluación.
+c) Establecer analistas de la evaluación.
+d) Establecer requisitos de la evaluación.
+R: c
+---
+
+P: [B05-L03-Q18] En el contexto de la gestión de la calidad, ¿cómo se define el término "corrección"?:
+a) Cumplimiento de un requisito asociado a un uso previsto.
+b) Acción tomada sobre un producto no conforme para convertirlo en aceptable para su utilización prevista.
+c) Acción tomada para eliminar una no conformidad detectada.
+d) Acción tomada sobre un producto no conforme para impedir su uso previsto.
+R: c
+---
+
+P: [B05-L03-Q19] Dentro del contexto del concepto de madurez/capacidad, ¿qué tipos de evaluación hay?:
+a) Por capacidad y madurez.
+b) Solo por capacidad.
+c) Solo por madurez.
+d) Por capacidad, madurez y proceso.
+R: a
+---
+
+P: [B05-L03-Q20] ¿Qué es la ISO 33000?:
+a) Es una ISO que sirve para la realización de los procesos.
+b) No existe esta ISO.
+c) Es una ISO que define un modelo para la evaluación de los procesos.
+d) Es una ISO que define un modelo para la evaluación de la calidad.
+R: c
+---
+
+P: [B05-L03-Q21] ¿Cuál de los siguientes es un Modelo de evaluación de procesos?:
+a) ISO 33000.
+b) SCRUM.
+c) CMMI-DEV.
+d) RADIT.
+R: a
+---
+
+P: [B05-L03-Q22] ¿Cuál es el nivel de madurez de una organización más alto atendiendo al modelo de evaluación ISO 33000?:
+a) Evolucionada.
+b) Gestionada.
+c) Innovada.
+d) Establecida.
+R: c
+---
+
+P: [B05-L03-Q23] ¿Cuál de las siguientes afirmaciones es cierta?:
+a) La mejora de procesos no es un proceso cíclico.
+b) El máximo nivel de capacidad que alcanzan al menos todos los procesos de una empresa constituye el nivel de madurez de la misma.
+c) ISO 33000 es una versión evolucionada y ampliada de CMMI.
+d) Todas las anteriores son falsas.
+R: b
+---
+
+P: [B05-L03-Q24] Según el modelo MMIS 2.0 AENOR-AQCLab, ¿cuál de los siguientes no es un proceso que deba incluir como mínimo una empresa con nivel 2 de madurez?:
+a) Proceso de Suministro.
+b) Proceos de Análisis de la Misión/Negocio.
+c) Proceso de Medición.
+d) Proceso de Planificación.
+R: b
+---
+
+P: [B05-L03-Q25] Cual de las siguientes NO es una fase de una Auditoría de Certificación de Madurez de una organización?:
+a) Estudio de la documentación.
+b) Elaboración del informe de evaluación.
+c) Planificación de la auditoría.
+d) Análisis de derechos laborales de los trabajadores.
+R: d
+---
+
+P: [B05-L03-Q26] ¿Cuál NO es una definición de calidad?:
+a) Adecuación al uso (Fitness for use).
+b) Cero defectos.
+c) No es malo.
+d) Conformidad con requisitos y confiabilidad en el funcionamiento.
+R: c
+---
+
+P: [B05-L03-Q27] La calidad se tiene en cuenta desde la fase de...:
+a) Implementación.
+b) Diseño.
+c) Testing o Pruebas.
+d) Mantenimiento.
+R: b
+---
+
+P: [B05-L03-Q28] Indica la verdadera:
+a) La calidad depende únicamente de las especificaciones técnicas.
+b) La calidad sólo añade requisitos no funcionales.
+c) O se tiene o no se tiene calidad.
+d) La calidad es la adecuación al uso.
+R: d
+---
+
+P: [B05-L03-Q29] La calidad añade...:
+a) Requisitos no funcionales.
+b) Requisitos funcionales.
+c) Ambos.
+d) Ninguno.
+R: c
+---
+
+P: [B05-L03-Q30] La conformidad es...:
+a) Estar a gusto.
+b) Una política.
+c) El cumplimiento de un requisito.
+d) El incumplimiento de un requisito.
+R: c
+---
+
+
+T: L04
+
+P: [B05-L04-Q01] Señale la definición de cobertura de sentencia:
+a) Se satisface cuando cada condición y decisión se evalúa a true y false al menos una vez.
+b) Se satisface cuando todas las condiciones toman valor true y false.
+c) Se verifica cuando todas las sentencias del programa son recorridas.
+d) Se satisface cuando cada decisión se evalúa a true y false al menos una vez.
+R: c
+---
+
+P: [B05-L04-Q02] Para conseguir el éxito de las pruebas es necesario usar valores buenos. ¿Qué valores debemos usar?:
+a) Usar aquellos valores que maximicen la cobertura y detecten un mayor número de fallos posibles.
+b) Proponer valores que puedan mostrar un comportamiento erróneo.
+c) Seleccionar valores situados en los límites de las clases de equivalencia.
+d) Todas son verdaderas.
+R: d
+---
+
+P: [B05-L04-Q03] ¿Cuál de las siguientes opciones no es una estrategia de combinación para casos de prueba?:
+a) Random.
+b) PROW (Pairwise with Restrictions, Order and Weight).
+c) AETG (Automatic Efficient Test Generator).
+d) TUID (TechnoUnity Identity Dynamics).
+R: b
+---
+
+P: [B05-L04-Q04] Señala la opción correcta relacionada con los términos error, defecto y fallo:
+a) El error lo realiza el programador. El defecto lo percibe el tester. El fallo lo detecta el usuario.
+b) El defecto es un desvío respecto al comportamiento requerido del sistema percibido por el usuario.
+c) El error es una equivocación realizada por el programador y el fallo es un error de software detectado por el tester.
+d) El fallo lo realiza el programador. El defecto lo percibe el tester. El error lo detecta el usuario.
+R: a
+---
+
+P: [B05-L04-Q05] Tenemos la necesidad de saber cuándo un programa falla para un conjunto de datos dado. ¿Quién o qué se encarga de esta función?:
+a) Oráculo.
+b) Caso de prueba.
+c) Tester.
+d) BDD (Behaviour-driven development).
+R: a
+---
+
+P: [B05-L04-Q06] ¿Cuál es la clave de las pruebas de mutación?:
+a) Descubrir por qué algunas pruebas no detectaron ciertos mutantes.
+b) Tomar valores de prueba y combinarlos para generar otros casos de prueba.
+c) Conocer qué partes del sistema han sido probadas.
+d) Encontrar fallos antes del paso a producción.
+R: a
+---
+
+P: [B05-L04-Q07] ¿Qué pruebas se emplean en el entorno de preproducción?:
+a) Pruebas unitarias.
+b) Pruebas de integración.
+c) Pruebas de sistema.
+d) Pruebas unitarias y pruebas de integración.
+R: c
+---
+
+P: [B05-L04-Q08] Los valores de prueba suelen escogerse a partir de...:
+a) Metodologías basadas en pruebas.
+b) Clases de equivalencia, valores límite y conjeturas.
+c) Pruebas de mutación.
+d) Pruebas unitarias, pruebas de integración, pruebas de sistema y pruebas de aceptación.
+R: b
+---
+
+P: [B05-L04-Q09] Señala la afirmación correcta sobre el concepto de cobertura:
+a) La cobertura de decisiones ahonda más en el código que la cobertura de condiciones.
+b) Un alto nivel de cobertura no garantiza que el sistema tenga calidad.
+c) La cobertura no indica necesariamente que una parte cubierta por casos de prueba esté libre de errores.
+d) En el caso de la cobertura múltiple de condiciones, se pretende obtener el mínimo número de casos de prueba.
+R: c
+---
+
+P: [B05-L04-Q10] ¿Qué pruebas se emplean en el entorno de desarrollo?:
+a) Pruebas unitarias.
+b) Pruebas de integración.
+c) Pruebas de sistema.
+d) Pruebas unitarias y pruebas de integración.
+R: d
+---
+
+P: [B05-L04-Q11] En los niveles de prueba, ¿qué tipo de pruebas se usan normalmente en las pruebas de sistema?:
+a) Pruebas funcionales o de caja negra.
+b) Pruebas estructurales o de caja blanca.
+c) Pruebas mixtas o de caja gris.
+d) Ninguna es una respuesta correcta.
+R: a
+---
+
+P: [B05-L04-Q12] Indique cuál no es un tipo de cobertura:
+a) Sentencias.
+b) Condiciones/Decisiones.
+c) Atributos.
+d) Múltiple de Condiciones.
+R: c
+---
+
+P: [B05-L04-Q13] El/Los objetivo/s de las pruebas de mutación es/son:
+a) Identificar y corregir errores en el código fuente.
+b) Evaluar la eficiencia del equipo de desarrollo.
+c) Verificar la documentación del software.
+d) Diseñar nuevas pruebas de software y evaluar la calidad de las pruebas ya existentes.
+R: d
+---
+
+P: [B05-L04-Q14] Una equivocación realizada por una persona (en este contexto, un programador) se denomina:
+a) Defecto.
+b) Falta.
+c) Error.
+d) Fallo.
+R: c
+---
+
+P: [B05-L04-Q15] Señale la opción falsa sobre las pruebas exhaustivas:
+a) Son muy usadas en el ámbito del testing en las empresas de software.
+b) Trata todas las combinaciones válidas e inválidas.
+c) Visita todos los estados posibles del programa.
+d) Comprueba todos los puntos de entrada de ejecución.
+R: a
+---
+
+P: [B05-L04-Q16] ¿Cuál de los siguientes NO es uno de los objetivos de las pruebas de mutación?:
+a) Diseñar nuevas pruebas de software.
+b) Corregir el código al ver que la prueba está mal.
+c) Evaluar la calidad de las pruebas ya existentes.
+d) Todas son correctas.
+R: b
+---
+
+P: [B05-L04-Q17] Dentro de las metodologías basadas en pruebas, ¿cuál de las siguientes NO existe?:
+a) TDD (Test-Driven Development).
+b) ATDD (Aceptance-Test-Driven Development).
+c) BDD (Behaviour-Driven Development).
+d) ADD (Aceptance-Driven Development).
+R: d
+---
+
+P: [B05-L04-Q18] Indica la afirmación correcta respecto al criterio de cobertura "pairwise":
+a) La estrategia de combinación de este criterio es la del cálculo del producto cartesiano.
+b) Los casos de prueba deben visitar todos los pares de valores de dos parámetros cualesquiera.
+c) Los casos de prueba deben visitar, al menos una vez, los pares de valores de dos parámetros cualesquiera.
+d) La estrategia de combinación de este criterio es la de que cada valor se utiliza al menos en un caso caso de prueba.
+R: c
+---
+
+P: [B05-L04-Q19] ¿Qué diferencia tienen las pruebas de caja blanca con las de caja negra?:
+a) Las de caja blanca son funcionales y las de caja negra estructurales.
+b) En las de caja negra se conocen solo las entradas y salidas y en las de caja blanca, además, la estructura interna del programa.
+c) En las de caja blanca no nos importa lo que hay dentro y en las de caja negra sí.
+d) No existen diferencias, son lo mismo pero pueden ser llamadas con diferentes nombres.
+R: b
+---
+
+P: [B05-L04-Q20] Indica cual es la afirmación correcta sobre el nivel de cobertura modificada de condiciones/decisiones:
+a) Se satisface cuando cada posible valor de una condición determina la salida de la decisión al menos una vez.
+b) Se satisface cuando todas las condiciones toman valor true y false de manera que se recorra la tabla de verdad completa de la decisión.
+c) Se satisface cuando cada condición y decisión se evalúa a true y a falseal menos una vez.
+d) Se satisface cuando cada condición se evalúa a true y a false al menos una vez.
+R: a
+---
+
+P: [B05-L04-Q21] ¿Cuál de las siguientes es una característica de las metodologías basadas en pruebas?:
+a) Son metodologías de desarrollo software.
+b) Son metodologías de gestión y creación de pruebas.
+c) Tienen muy poco uso en la actualidad.
+d) No casan muy bien con las metodologías ágiles.
+R: a
+---
+
+P: [B05-L04-Q22] ¿Que son las pruebas de regresión?:
+a) Aquellas que nos garantizan la seguridad de que las nuevas modificaciónes del programa no rompen nada de lo construido anteriormente.
+b) Aquellas que garantizan que las nuevas modificaciones del programa siempre rompan algo de lo construido anteriormente.
+c) Aquellas que no tienen ninguna relación con la seguridad de las modificaciones en el programa.
+d) Aquellas que solo se aplican a situaciones específicas y no a cambios generales en el código.
+R: a
+---
+
+P: [B05-L04-Q23] El nivel de cobertura de un sistema es...:
+a) La cantidad de usuarios que utilizan el sistema en un momento dado.
+b) La velocidad a la que el sistema puede procesar la información.
+c) La frecuencia con la que se realizan actualizaciones en el sistema.
+d) El grado en el que ciertas partes del sistema han sido probadas.
+R: d
+---
+
+P: [B05-L04-Q24] Escoge la opción verdadera sobre niveles de cobertura de un sistema:
+a) La cobertura de sentencias es distinta a la de líneas de código.
+b) La cobertura de decisiónes es menos detallada (más general) que la cobertura de condiciones.
+c) El objetivo es poder añadir casos de prueba adicionales sobre las partes del sistema ya exploradas.
+d) Una parte cubierta por casos de prueba indica necesariamente que está libre de errores.
+R: b
+---
+
+P: [B05-L04-Q25] En las pruebas de mutación...:
+a) Cuanto más grande sea el porcentaje de programas mutantes muertos peor es la elección de casos de prueba.
+b) Se matan los programas mutantes en los que la salida producida al probarlos sea diferente a la del programa original.
+c) Los programas mutantes no cambian el código del programa original.
+d) No lleva demasiado tiempo a los programadores probar un número grande de programas mutantes para el conjunto de los casos de prueba.
+R: b
+---
+
+P: [B05-L04-Q26] ¿Cuál es un tipo de prueba?:
+a) Caja negra (funcional).
+b) Caja gris (unitaria).
+c) Caja arcoíris (sistema).
+d) Caja escala de grises (integración).
+R: a
+---
+
+P: [B05-L04-Q27] ¿Cuál NO es un nivel de prueba?:
+a) Sistema.
+b) Integración.
+c) Unitaria.
+d) Codificación.
+R: d
+---
+
+P: [B05-L04-Q28] ¿Cuál es el objetivo de las pruebas?:
+a) Eliminar los errores de sintaxis.
+b) Obtener la cobertura.
+c) Encontrar fallos.
+d) Asegurar que funciona.
+R: c
+---
+
+P: [B05-L04-Q29] ¿Cuál NO es un framework de pruebas?:
+a) JUnit.
+b) PyTest.
+c) UnitTest.
+d) gcc.
+R: d
+---
+
+P: [B05-L04-Q30] El valor de la prueba se puede definir como...:
+a) Razón número de fallos encontrados entre el número de pruebas realizadas.
+b) El número de pruebas realizadas.
+c) Las pruebas no aportan valor.
+d) Razón número de pruebas realizadas entre el tiempo medio de las pruebas.
+R: a
+---
+
+
+T: L05
+
+P: [B05-L05-Q01] ¿Cuál de las siguientes opciones es una características de gestión de calidad a corto plazo?:
+a) Diseño paso a paso en cada nivel de descomposición.
+b) Aumento de los recursos humanos y económicos.
+c) Empleo estricto de estándares de documentación.
+d) Definición de interfaces y estructuras de datos antes de comenzar el diseño detallado.
+R: b
+---
+
+P: [B05-L05-Q02] ¿Qué pruebas aseguran de mantener la integridad de un código?:
+a) Integración.
+b) Aceptación.
+c) Regresión.
+d) Sistema.
+R: c
+---
+
+P: [B05-L05-Q03] ¿Cuál de las siguientes opciones sobre la dificultad del mantenimiento es falsa?:
+a) Necesidad de cambio continuo.
+b) Código heredado.
+c) Incremento de la complejidad.
+d) Mantenimiento realizado de forma sistemática.
+R: d
+---
+
+P: [B05-L05-Q04] ¿Cuál de las siguientes opciones no es una característica dentro de ISO 25010:2011?:
+a) Modularidad.
+b) Reusabilidad.
+c) Capacidad para ser probado.
+d) Optimización.
+R: d
+---
+
+P: [B05-L05-Q05] ¿Qué significa DRY?:
+a) Don’t Repeat Yourself.
+b) Democratic Republic of Yemen.
+c) Designated Reader for Youth.
+d) Todas son falsas.
+R: a
+---
+
+P: [B05-L05-Q06] ¿Cuál es el objetivo principal del mantenimiento correctivo?:
+a) Adaptarse a cambios en el entorno de trabajo: hardware, software y legal.
+b) Localizar y eliminar defectos que potencialmente pueden causar fallos.
+c) Mejorar o añadir funcionalidad debido a cambios en los requisitos de un producto software.
+d) Modificar el software para mejorar sus propiedades sin alterar sus especificaciones funcionales.
+R: b
+---
+
+P: [B05-L05-Q07] ¿Cuál es el objetivo principal del mantenimiento preventivo?:
+a) Adaptarse a cambios en el entorno de trabajo: hardware, software y legal.
+b) Localizar y eliminar defectos que potencialmente pueden causar fallos.
+c) Mejorar o añadir funcionalidad debido a cambios en los requisitos de un producto software.
+d) Modificar el software para mejorar sus propiedades sin alterar sus especificaciones funcionales.
+R: d
+---
+
+P: [B05-L05-Q08] ¿En qué tipo de mantenimiento suelen invertir más las empresas?:
+a) Perfectivo.
+b) Correctivo.
+c) Preventivo.
+d) Adaptativo.
+R: a
+---
+
+P: [B05-L05-Q09] El mantenimiento evolutivo es otro nombre utilizado para referirse al mantenimiento...:
+a) Preventivo.
+b) Correctivo.
+c) Perfectivo.
+d) Adaptativo.
+R: c
+---
+
+P: [B05-L05-Q10] ¿Cuáles son las fases de la reingeniería?:
+a) Ingeniería inversa, reestructuración e ingeniería directa.
+b) Ingeniería correctiva, adaptativa, perfectiva y preventiva.
+c) Mantenibilidad, gestión estructurada y documentación.
+d) Analizabilidad, reusabilidad y modificabilidad.
+R: a
+---
+
+P: [B05-L05-Q11] ¿Qué actividad suele poseer más porcentaje de esfuerzo dentro del mantenimiento de un proyecto?:
+a) Implementación.
+b) Pruebas.
+c) Diseño.
+d) Análisis y captura de requisitos.
+R: a
+---
+
+P: [B05-L05-Q12] Marca la opción falsa sobre las características posibles de código heredado:
+a) Desarrollado por personas "hace tiempo". En algunos casos, ya ni trabajan en la empresa.
+b) Fueron objeto de múltiples actividades de mantenimiento.
+c) Software que hereda características de aplicaciones nuevas, pero el proyecto se empieza desde cero.
+d) Desarrollado e implementado sobre herramientas en desuso.
+R: c
+---
+
+P: [B05-L05-Q13] ¿Qué significa F.I.R.S.T (Testing)?:
+a) First - Independent - Repair - Self Validating - Task manager.
+b) Fast - Independent - Repair - Self Validating - Task manager.
+c) First - Independent - Repeatable - Soft - Timely.
+d) Fast - Independent - Repeatable - Self Validating - Timely.
+R: d
+---
+
+P: [B05-L05-Q14] Indique cuál NO es una actividad del mantenimiento:
+a) Pruebas de aceptación.
+b) Diseño del cambio.
+c) Conjetura de errores.
+d) Análisis de impacto y de costes/beneficios.
+R: c
+---
+
+P: [B05-L05-Q15] Señale la verdadera sobre coste-beneficio:
+a) Mayor Mantenibilidad -> menor coste de mantenimiento.
+b) Mayor Mantenibilidad -> mayor coste de mantenimiento.
+c) Mejora de la Mantenibilidad -> no es necesario un coste.
+d) Menor Mantenibilidad -> menor coste de mantenimiento.
+R: a
+---
+
+P: [B05-L05-Q16] ¿Cuál de estos tipos de mantenimiento es incorrecto?:
+a) Correctivo.
+b) Preventivo.
+c) Adaptativo.
+d) Corporativo.
+R: d
+---
+
+P: [B05-L05-Q17] Dentro de la definición de mantenimiento, ¿a qué se refiere que el sistema deba preservar la integridad?:
+a) La persona o equipo que mantiene el código debe ser siempre la misma persona dentro del máximo tiempo permitido.
+b) Lo que ya funcionaba, debe seguir funcionando.
+c) Se refiere a que el sistema no puede ser cambiado si afecta a una funcionalidad anteriormente incluida.
+d) En la definición no se menciona nada de la integridad.
+R: b
+---
+
+P: [B05-L05-Q18] ¿A qué se refieren las pruebas de regresión dentro de las actividades de mantenmiento?:
+a) En esta actividad, se somete el software modificado a casos de pruebas previamente almacenados y por los que ya pasó.
+b) En esta actividad, el usuario comprueba, junto al personal encargado del mantenimiento, la adecuación del cambio a sus necesidades.
+c) Se refiere a comprobar la integración de los componentes modificados con el resto.
+d) Se codifica y prueba el funcionamiento de cada componente modificado.
+R: a
+---
+
+P: [B05-L05-Q19] ¿Qué estándares hay para las soluciones del mantenimiento de gestión?:
+a) ISO 12207:2017.
+b) ISO/EIC 14764:2006.
+c) ISO 12207:2017 e ISO/EIC 14764:2006.
+d) ISO 12207:2017, ISO/EIC 14764:2006 e ISO 25000:2014.
+R: d
+---
+
+P: [B05-L05-Q20] ¿De dónde vienen las siglas del Principio "KISS"?:
+a) Keep it Simple, Stupid.
+b) Keep it Short and Sweet.
+c) Keep it Straightforward and Simple.
+d) Keep it Super Simple.
+R: a
+---
+
+P: [B05-L05-Q21] ¿Cual de los siguientes NO es un problema del código heredado para la Gestión del Mantenimiento?:
+a) Está construido con técnicas y herramientas a menudo en desuso.
+b) Normalmente su mantenimiento resulta mucho más costoso que crear un nuevo código.
+c) Normalmente las personas que lo desarrollaron ya no pertenecen al colectivo responsable en este momento del desarrollo o mantenimiento.
+d) Desechar el software y reescribirlo para adaptarlo a las nuevas tecnologías o cambios es muhcas veces inadecuado.
+R: b
+---
+
+P: [B05-L05-Q22] ¿Qué es la reingeniería del software?:
+a) El proceso que se encarga de llevar a cabo el mantenimiento evolutivo de sistemas de información existentes asumiendo riesgos y costes bajos.
+b) El proceso llevado a cabo con el objetivo de obtener información o un diseño a partir de un producto software.
+c) Es un proceso que garantiza la ausencia total de riesgos y costos en el desarrollo del software.
+d) Consiste en mantener el software en el tiempo sin realizar ningún cambio o mejora.
+R: a
+---
+
+P: [B05-L05-Q23] ¿Qué principio del "Clean Code" dice que una función debe hacer lo que su nombre expresa claramente?:
+a) DRY.
+b) Least Surprise.
+c) KISS.
+d) Single Responsibility.
+R: b
+---
+
+P: [B05-L05-Q24] ¿Por qué es importante el departamento de atención a usuarios?:
+a) Porque los usuarios de la empresa son los que tendrán problemas con la utilización del sistema.
+b) Para organizar eventos sociales para los usuarios y fomentar la camaradería.
+c) Para gestionar la contabilidad de la empresa y automatizar la atención a los usuarios.
+d) El departamento de atención a usuarios no tiene ninguna importancia en una empresa.
+R: a
+---
+
+P: [B05-L05-Q25] ¿A qué se refiere la letra "F" en los principios F.I.R.S.T en testing?:
+a) Flexible: Los tests deben ser adaptables a cualquier cambio en el código.
+b) Falible: Los tests deben permitir fallos para probar la capacidad de recuperación del sistema.
+c) Fast: Los tests deben correr rápido para evitar la pereza de ejecutarlos y detectar errores pronto.
+d) Fantástico: Los tests deben ser extraordinarios y sorprendentes en su implementación.
+R: c
+---
+
+P: [B05-L05-Q26] ¿Qué es el mantenimiento?:
+a) Una metodología.
+b) Un proceso.
+c) Una etapa.
+d) Una característica.
+R: b
+---
+
+P: [B05-L05-Q27] ¿Qué es la mantenibilidad?:
+a) Una metodología.
+b) Un proceso.
+c) Una etapa.
+d) Una característica.
+R: d
+---
+
+P: [B05-L05-Q28] ¿Cuál NO es uno de los fines del mantenimiento?:
+a) Corregir defectos.
+b) Mejorar el rendimiento.
+c) Cambiar la versión.
+d) Adaptarlo a un cambio de entorno.
+R: c
+---
+
+P: [B05-L05-Q29] ¿Cual de estos NO es un tipo de mantenimiento?:
+a) Perfectivo.
+b) Correctivo.
+c) Preventivo.
+d) Actualizativo.
+R: d
+---
+
+P: [B05-L05-Q30] ¿Cuál es la principal causa que conduce a un mantenimiento correctivo?:
+a) Estándares.
+b) Especificación/Diseño.
+c) Manejo de datos.
+d) Comprobación de errores.
+R: b
+---
+
+
+T: L11
+
+P: [B05-L11-Q01] Señala la opción correcta sobre el ciclo en cascada:
+a) Entrega resultados con frecuencia.
+b) Involucra más al usuario.
+c) Después de cada fase genera documentación.
+d) Se caracteriza por cada ciclo.
+R: c
+---
+
+P: [B05-L11-Q02] ¿Cúal no es una característica de las metodologías?:
+a) Fácil formación.
+b) No presentan reglas predefinidas.
+c) Debe contener actividades que mejoren el proceso de desarrollo.
+d) Tiene verificaciones intermedias.
+R: b
+---
+
+P: [B05-L11-Q03] El ciclo de vida de un producto software abarca la vida del sistema...:
+a) Desde la definición de los requisitos hasta la finalización de su uso.
+b) Desde el análisis de los requisitos hasta el despliegue del producto.
+c) Durante la etapa de implementación.
+d) Desde su salida al mercado hasta que cae en desuso.
+R: a
+---
+
+P: [B05-L11-Q04] Señala la opción correcta:
+a) La empresa tendrá tantos procesos productivos como tipo de clientes.
+b) El objetivo de la asignatura consiste en generar resultados de calidad.
+c) Una actividad es un conjunto de procesos que se suceden en un orden.
+d) El modelo en espiral es el resultado de la integración de una serie de componentes.
+R: a
+---
+
+P: [B05-L11-Q05] Según el modelo del triángulo de hierro, si se amplía el número de funcionalidades de un proyecto...:
+a) Es probable que se requiera más tiempo y/o mayor coste para completarlo.
+b) Es posible que sea adecuado utilizar un modelo de ciclo de vida incremental para abarcarlas.
+c) Aseguraremos un aumento de la calidad del producto o servicio.
+d) Actuaremos según sopesemos las tres variables del modelo: tiempo, coste y calidad.
+R: a
+---
+
+P: [B05-L11-Q06] Elige la afirmación correcta:
+a) Las metodologías ágiles siguen un ciclo de vida en cascada.
+b) Un cliente no puede cumplir el papel de usuario.
+c) Los stakeholders pueden ser tanto empleados como clientes y usuarios.
+d) El Proceso Unificado de Desarrollo (PUD) es una metodología estructurada, no orientada a objetos.
+R: c
+---
+
+P: [B05-L11-Q07] El orden en el que van a suceder las fases de nuestro proyecto lo determinan...:
+a) Los Modelos de Procesos.
+b) Los Modelos de Ciclo de Vida.
+c) Los Procesos de Negocio.
+d) Las Metodologías de Desarrollo.
+R: b
+---
+
+P: [B05-L11-Q08] ¿Cuáles de las siguientes siglas NO corresponde a una organización dedicada a la estandarización y normalización?:
+a) ISO.
+b) W3C.
+c) IEEE.
+d) CASE.
+R: d
+---
+
+P: [B05-L11-Q09] ¿Cuál es el propósito principal del ciclo de cascada en la gestión de proyectos software?:
+a) Enfoque secuencial con fases bien definidas.
+b) Permitir cambios ilimitados en los requisitos del proyecto.
+c) Las fases del proyecto se ejecutan simultáneamente.
+d) Se enfoca en el desarrollo ágil y entrega rápida de software.
+R: a
+---
+
+P: [B05-L11-Q10] Las metodologías de desarrollo definen:
+a) El coste total de realizar el proyecto.
+b) Segmento de clientes.
+c) Herramientas y restricciones.
+d) Canales de distribución del software.
+R: c
+---
+
+P: [B05-L11-Q11] Significado de metodologías orientadas a objetos:
+a) Resultados finales impredecibles.
+b) Diseño estructurado.
+c) Tratamiento separado de datos y procesos.
+d) Tratamiento conjunto de datos y procesos.
+R: d
+---
+
+P: [B05-L11-Q12] Propósito principal de las herramientas CASE:
+a) Generar café para los desarrolladores cansados.
+b) Evaluar el rendimiento del grupo de trabajo.
+c) Diseñado para la planificación y seguimiento del proyecto.
+d) Todas son falsas.
+R: c
+---
+
+P: [B05-L11-Q13] ¿Cuál es una ventaja dentro de los modelos de ciclos de vida del modelo incremental?:
+a) Es útil con proyectos complejos ya que todo queda bien definido desde un inicio.
+b) Se entrega a los usuarios algo de valor con cierta frecuencia.
+c) Incorpora objetivos de calidad y gestión de riesgos.
+d) Es muy útil a la hora de realizar una migración del software.
+R: b
+---
+
+P: [B05-L11-Q14] ¿Qué determinan los modelos de procesos?:
+a) Las entradas, salidas, productos que se obtienen, como se trabaja.
+b) El orden en el que se van a desarrollar las fases de nuestro proyecto.
+c) El conjunto de procesos necesarios para llevar a cabo nuestro proyecto.
+d) Ninguna de las anteriores.
+R: c
+---
+
+P: [B05-L11-Q15] Selecciona el orden correcto de las etapas de un proceso productivo cuyo objetivo es desarrollar software:
+a) Requisitos - Análisis de requisitos - Diseño - Implementación - Software funcionando y su mantenimiento - Pruebas.
+b) Requisitos - Análisis de requisitos - Implementación - Diseño - Pruebas - Software funcionando y su mantenimiento.
+c) Requisitos - Análisis de requisitos - Diseño - Implementación - Pruebas - Software funcionando y su mantenimiento.
+d) Ningun orden de los anteriores es correcto.
+R: c
+---
+
+P: [B05-L11-Q16] ¿Qué significa "stakeholder"?:
+a) Es cualquier persona u organización relacionada con el desarrollo del software.
+b) Es la forma en la que deben sucederse los procesos.
+c) Es el producto utilizado como entrada o generado como salida.
+d) Es un conjunto de tareas.
+R: a
+---
+
+P: [B05-L11-Q17] Según ISO 12207:2017, los procesos "de acuerdo" y "organizacionales de proyectos" son ejemplos de...:
+a) Procesos productivos.
+b) Procesos de gestión empresarial.
+c) Metodologías de desarrollo.
+d) Procesos de soporte al proceso productivo.
+R: d
+---
+
+P: [B05-L11-Q18] Una desventaja del ciclo de vida en cascada es que...:
+a) No es útil con proyectos complejos.
+b) No se adapta bien cuando el equipo de desarrollo es inexperto.
+c) No es secuencial.
+d) No se obtienen resultados hasta el final.
+R: d
+---
+
+P: [B05-L11-Q19] Un artefacto en un proyecto software es...:
+a) Un conjunto de actividades relacionadas con el producto sucedidas siguiendo una ordenación temporal determinada.
+b) Un producto utilizado como entrada o generado como salida dentro del proyecto.
+c) Aquel aspecto que tiene que ver con el producto, pero no con su producción.
+d) Cualquier participante que, de manera interna o externa, se relaciona con el producto.
+R: b
+---
+
+P: [B05-L11-Q20] Para un proyecto en el cual tenemos muy claros los requisitos desde el inicio... ¿Qué modelo de ciclo de vida deberíamos utilizar?:
+a) Espiral.
+b) Cascada.
+c) Flexible.
+d) Incremental.
+R: b
+---
+
+P: [B05-L11-Q21] ¿Se puede aplicar la metodología en espiral en la vida real?:
+a) No, es teórico. Por tanto, no se puede aplicar este únicamente.
+b) Sí, porque se pueden aplicar ideas de este a otras metodologías.
+c) Sí, por eso lo estudiamos, para usarlo.
+d) Sí, aunque no completamente.
+R: a
+---
+
+P: [B05-L11-Q22] ¿Cuál es un tipo de modelo de ciclo de vida?:
+a) PUD.
+b) Cascada.
+c) SCRUM.
+d) Ágil.
+R: b
+---
+
+P: [B05-L11-Q23] ¿Qué pilar NO es uno del triángulo de los negocios?:
+a) Calidad.
+b) Funcionalidad.
+c) Tiempo o Duración.
+d) Dinero o Coste.
+R: a
+---
+
+P: [B05-L11-Q24] ¿Cuál no es un artefacto típico?:
+a) Diagrama de clases.
+b) Código fuente.
+c) IDE.
+d) Diagrama de Casos de Uso.
+R: c
+---
+
+
+T: L12
+
+P: [B05-L12-Q01] Un cliente quiere desarrollar un software de compra, pero no tiene claro cómo. Nuestra organización le proporcionará un equipo auto-organizado y colaborativo. Elige el tipo de metodología más útil:
+a) Métodos formales.
+b) Iterativo.
+c) PUD.
+d) Métodos ágiles.
+R: d
+---
+
+P: [B05-L12-Q02] ¿Cúal de las siguientes afirmaciones sobre un proyecto predictivo o adaptativo es falsa?:
+a) Un proyecto adaptativo se divide en fases, de tal forma que una fase no puede empezar hasta que no termine la anterior.
+b) En un proyecto predecible, es fácil desarrollar contratos sobre requisitos cerrados.
+c) En un proyecto adaptativo, como no tenemos claro lo que quiere el cliente, no podemos fijar un precio exacto ya que el coste del producto puede aumentar.
+d) Para definir un proyecto predictivo, es necesario seguir una planificación.
+R: a
+---
+
+P: [B05-L12-Q03] ¿Qué es una Historia de Usuario?:
+a) Es una metodología de gestión de proyectos basada en los principios del agilismo.
+b) Se encarga de proveer a la organización de un entorno de trabajo.
+c) Es una descripción breve de una funcionalidad software tal y como la percibe el usuario.
+d) Es una metodología de desarrollo para transformar los requisitos de usuario en un sistema software.
+R: c
+---
+
+P: [B05-L12-Q04] Señale la opción falsa sobre la organización del trabajo:
+a) Cada ciclo da lugar a una nueva versión del producto.
+b) El trabajo se estructura en ciclos.
+c) Cada ciclo tiene iteraciones, y cada iteración puede tener una o varias fases.
+d) Las fases pueden ser las siguientes: Inicio, Elaboración, Construcción y Transición.
+R: c
+---
+
+P: [B05-L12-Q05] ¿Cuál no es una Disciplina de la Ingeniería?:
+a) Análisis
+b) Elaboración
+c) Implementación
+d) Diseño
+R: b
+---
+
+P: [B05-L12-Q06] Indica las principales características del Proceso Unificado de Desarrollo (PUD):
+a) Planificación predictiva, minimización de riesgos y proyecto ágil.
+b) Iterativo e incremental, dirigido por casos de uso y centrado en la arquitectura.
+c) Planificación adaptativa, uso de historias de usuario y estudio del valor y estimación.
+d) Roles, eventos, reuniones y artefactos.
+R: b
+---
+
+P: [B05-L12-Q07] ¿Cuál de las siguientes preguntas es la menos relevante a la hora de planificar un proyecto?:
+a) ¿Quiénes intervendrán?.
+b) ¿Cuánto esfuerzo requerirá?.
+c) ¿Cuándo se acabará?.
+d) ¿Cuánto costará?.
+R: a
+---
+
+P: [B05-L12-Q08] ¿Qué elementos se priorizan en el Manifiesto Ágil sobre el Desarrollo Software?:
+a) Individuos e interacciones, software funcionando, seguir un plan y respuesta ante el cambio.
+b) Procesos y herramientas, documentación extensiva, negociación contractual y seguir un plan.
+c) Colaboración con el cliente, individuos e interacciones, minimización de riesgos y documentación extensiva.
+d) Individuos e interacciones, software funcionando, colaboración con el cliente y respuesta ante el cambio.
+R: d
+---
+
+P: [B05-L12-Q09] ¿Quiénes aportan valor a las Historias de Usuario?:
+a) Los clientes, aunque los desarrolladores conocen mejor las necesidades de sus clientes.
+b) Los desarrolladores. Ellos son los que mejor determinan el orden en el que se desempeñan las iteraciones.
+c) Los clientes, aunque los desarrolladores son los que definen el esfuerzo que cada una necesita.
+d) Los desarrolladores. Ellos saben por dónde empezar, aunque los clientes determinan qué herramientas usarán.
+R: c
+---
+
+P: [B05-L12-Q10] ¿Qué se pretende obtener al final de la fase de inicio en PUD?:
+a) Plan de Proyecto.
+b) Línea Base de la Arquitectura.
+c) Versión del Producto.
+d) Pila del Producto.
+R: a
+---
+
+P: [B05-L12-Q11] Señala la opción falsa en cuanto el objetivo de cada fase:
+a) En el inicio se elabora la arquitectura del sistena.
+b) En la elaboración se diseña la arquitectura del sistena.
+c) La transición se refiere a la entrega del producto.
+d) En el inicio se define el objetivo principal.
+R: a
+---
+
+P: [B05-L12-Q12] Como trabajador, ¿sería eficiente que trabajaras en el desarrollo y en las pruebas de un proyecto?:
+a) Sí, conoces mejor el programa que el resto de compañeros.
+b) No, ya que como informático solo te especializas en una etapa del desarrollo.
+c) No, ya que podrías no ser del todo objetivo al hacer las pruebas.
+d) Todas son falsas.
+R: c
+---
+
+P: [B05-L12-Q13] ¿Qué cuestión debe abordarse al planificar un proyecto?:
+a) Estructura bien definida de la clase principal del programa.
+b) Pruebas que hay que hacer al software.
+c) Diseño de futuras actualizaciones.
+d) Coste del proyecto.
+R: d
+---
+
+P: [B05-L12-Q14] Señala cuál es una buena interpretación del Manifiesto Ágil:
+a) Ausencia total de documentación.
+b) No hay planificación a largo plazo.
+c) Se adopta una posición de respuesta ante el cambio.
+d) El cliente debe ser el jefe de proyecto.
+R: c
+---
+
+P: [B05-L12-Q15] ¿Cuál no es una metodología ágil?:
+a) Go.
+b) Scrum.
+c) Kanban.
+d) Custom Hybrid.
+R: a
+---
+
+P: [B05-L12-Q16] ¿Cuál de los siguientes NO es un participante en SCRUM?:
+a) Product Owner.
+b) Scrum Master.
+c) Equipo de desarrollo.
+d) Scrum Developer.
+R: d
+---
+
+P: [B05-L12-Q17] Indica la afirmación correcta sobre las reuniones diarias (Daily Scrum) en SCRUM:
+a) Duran entre 30 minutos y 1 hora.
+b) Solo participa el equipo.
+c) Solo los miembros del equipo pueden hablar.
+d) Son para resolver problemas.
+R: c
+---
+
+P: [B05-L12-Q18] Indica cuál es la afirmación verdadera dentro de las características del PUD (Proceso Unificado de Desarrollo):
+a) Está dirigido por casos de uso.
+b) Está centrado en los casos de uso.
+c) PUD es iterativo y no incremental.
+d) PUD no es iterativo ni incremental.
+R: a
+---
+
+P: [B05-L12-Q19] Dentro de los gráficos SCRUM realizados con la herramienta "Gráfico Burn-Up", señala el dato que NO se muestra de los siguientes:
+a) Velocidad estimada.
+b) Rendimiento de los trabajadores.
+c) Avance real.
+d) Fechas probables para cada versión.
+R: b
+---
+
+P: [B05-L12-Q20] En el PUD un ciclo tiene varias fases, indica cuáles:
+a) Inicio, elaboración, construcción y transición.
+b) Inicio, estudio, elaboración y pruebas
+c) Inicio, elaboración y construcción
+d) Un ciclo no tiene fases.
+R: a
+---
+
+P: [B05-L12-Q21] ¿Cuáles son los Requisitos No Funcionales de un proyecto software?:
+a) Las restricciones del mismo tales como el lenguaje de programación a utilizar, el alcance del soporte de la aplicación, etc.
+b) Aquellos que determinan el funcionamiento del software.
+c) Aquellos que representan los casos de uso del proyecto.
+d) Ninguno de las anteriores.
+R: a
+---
+
+P: [B05-L12-Q22] ¿Cuál de los siguientes no es un criterio de elección de casos de uso críticos en un proyecto software?:
+a) La importancia para el cliente.
+b) La facilidad de implementación.
+c) Que sea independiente de los demás.
+d) Que reduzca la mayor cantidad de riesgos.
+R: b
+---
+
+P: [B05-L12-Q23] ¿Cual de las siguientes no es una disciplina del Proceso Unificado de Desarrollo?:
+a) Gestión de personal.
+b) Requisitos.
+c) Pruebas.
+d) Implementación.
+R: a
+---
+
+P: [B05-L12-Q24] ¿Que significa que el equipo de desarrollo en una metodología SCRUM debe ser multifuncional?:
+a) Todas las actividades pueden ser realizadas por el equipo como conjunto.
+b) Todos los miembros del equipo pueden realizar todas las actividades.
+c) El equipo debe ser capaz de comunicarse con el cliente de manera óptima.
+d) Ninguna de las anteriores.
+R: a
+---
+
+P: [B05-L12-Q25] ¿Quién es el encargado de determinar la estimación de una Historia de Usuario?:
+a) Cliente.
+b) Equipo de desarrollo.
+c) Product Owner.
+d) Scrum Master.
+R: b
+---
+
+P: [B05-L12-Q26] ¿Cuál NO es una característica del Proceso Unificado de Desarollo?:
+a) Dirigido en Casos De Uso.
+b) Calidad como objetivo.
+c) Centrado en la Arquitectura.
+d) Iterativo e Incremental.
+R: b
+---
+
+P: [B05-L12-Q27] Los Casos De Uso representan...:
+a) Requisitos funcionales.
+b) Requisitos no funcionales.
+c) Restricciones.
+d) Características de calidad.
+R: a
+---
+
+P: [B05-L12-Q28] Hay que realizar primero aquellos casos de uso que...:
+a) Nos apetezca.
+b) Tengan mayor coste.
+c) Sean más fáciles.
+d) Sean de mayor riesgo.
+R: d
+---
+
+P: [B05-L12-Q29] Cada ciclo realiza un/una...:
+a) Iteración.
+b) Fase.
+c) Versión.
+d) Incremento.
+R: c
+---
+
+P: [B05-L12-Q30] El hito de la fase de elaboración en PUD es:
+a) Planificar las iteraciones y el ciclo de vida.
+b) Línea base de la arquitectura del sistema.
+c) Obtener una versión funcional/operacional.
+d) Entregar un producto completo y finalizado.
+R: b
+---

@@ -1,7 +1,6 @@
 @titulo: ISO II (2026-27) — Grupo A04
 @curso: 2026-27
 @grupo: A04
-@fuente: Apuntes del grupo A04
 
 T: L11
 

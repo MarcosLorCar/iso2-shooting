@@ -7,7 +7,8 @@ body:
     id: curso
     attributes:
       label: Curso
-      placeholder: '2025-26'
+      value: '2026-27'
+      placeholder: '2026-27'
     validations:
       required: true
   - type: input
@@ -15,14 +16,14 @@ body:
     attributes:
       label: Grupo
       description: Indica el grupo o el nombre que debe figurar como autor.
-      placeholder: B05
+      placeholder: AXX
     validations:
       required: true
   - type: input
     id: fuente
     attributes:
       label: Fuente
-      placeholder: Apuntes del grupo B05 o enlace al material original
+      placeholder: Apuntes del grupo AXX o enlace al material original
     validations:
       required: true
   - type: textarea
@@ -30,5 +31,14 @@ body:
     attributes:
       label: Preguntas
       description: Pega las preguntas o arrastra un único archivo .txt en UTF-8. Incluye la respuesta de cada pregunta.
+      placeholder: |
+        A01-L11-Q01: ¿Qué define la calidad según ISO 9000?
+        A. Adecuación al uso.
+        B. Grado en que un conjunto de características inherentes cumple con los requisitos.
+        C. Ausencia total de defectos.
+        D. Ninguna de las anteriores.
+        ANSWER: B
+
+        ...
     validations:
       required: true

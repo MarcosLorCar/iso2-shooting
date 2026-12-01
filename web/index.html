@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Fusilamiento · ISO II</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-layout">
+      <a class="brand" href="#simulador">ISO II <strong>Fusilamiento</strong></a>
+      <nav aria-label="Navegación principal">
+        <a href="#simulador" id="nav-study">Simulador</a>
+        <a href="#aportar" id="nav-contribute">Aportar preguntas</a>
+        <button id="theme" type="button" aria-label="Activar tema oscuro">Tema oscuro</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="setup">
+      <h1>Prepara tu sesión</h1>
+      <p id="catalog-status" role="status">Cargando el catálogo…</p>
+      <div class="setup-layout">
+        <section class="panel" aria-labelledby="banks-heading">
+          <h2 id="banks-heading">Bancos de preguntas</h2>
+          <div class="chips" id="years" aria-label="Filtrar por curso"></div>
+          <div class="row selection">
+            <button type="button" id="all">Seleccionar todos</button>
+            <button type="button" id="none">Ninguno</button>
+          </div>
+          <div id="banks" class="bank-list"></div>
+          <h3>Temas</h3>
+          <div class="chips" id="topics" aria-label="Filtrar por tema"></div>
+        </section>
+        <form class="panel settings" id="settings">
+          <h2>Configuración</h2>
+          <fieldset id="modes">
+            <legend>Modo</legend>
+            <label><input type="radio" name="mode" value="practice" checked> Práctica</label>
+            <label><input type="radio" name="mode" value="exam"> Examen</label>
+            <label><input type="radio" name="mode" value="review"> Repaso de fallos</label>
+            <small id="review-count"></small>
+          </fieldset>
+          <label>Número de preguntas<input id="count" type="number" min="1" value="50" required></label>
+          <label>Penalización (N)<input id="penalty" type="number" min="0" value="3" required></label>
+          <small id="penalty-hint">Cada fallo resta 1/N. Con 0 no se aplica penalización.</small>
+          <label>Tiempo de examen (minutos)<input id="minutes" type="number" min="1" value="45" required></label>
+          <label class="row"><input id="shuffle" type="checkbox" checked> Mezclar opciones</label>
+          <button class="primary" id="start" disabled>Empezar sesión</button>
+          <p id="setup-error" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section id="quiz" hidden>
+      <div class="row quiz-header">
+        <h1 id="quiz-title">Sesión</h1>
+        <span id="timer" role="timer" hidden></span>
+        <button type="button" id="finish" class="primary">Terminar sesión</button>
+      </div>
+      <div class="setup-layout">
+        <article class="panel">
+          <div class="row quiz-header">
+            <h2 id="question-title" tabindex="-1"></h2>
+            <button id="copy-question" type="button">Copiar pregunta</button>
+          </div>
+          <div id="stem" class="formatted"></div>
+          <div id="options" class="options"></div>
+          <p id="feedback" aria-live="polite"></p>
+          <div id="explanation" class="formatted"></div>
+          <div class="row quiz-actions">
+            <button type="button" id="previous">Anterior</button>
+            <button type="button" id="clear">Borrar selección</button>
+            <button type="button" id="next" class="primary">Siguiente</button>
+          </div>
+        </article>
+        <aside class="panel">
+          <h2>Navegador</h2>
+          <div class="question-grid" id="question-grid"></div>
+          <p class="muted">Teclado · A–H o 1–8 para marcar, Enter para comprobar o avanzar, ← y → para navegar, Supr o Retroceso para borrar.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="results" class="panel" hidden>
+      <h1>Resultado</h1>
+      <p id="grade"></p>
+      <p id="summary"></p>
+      <button id="restart" class="primary" type="button">Preparar otra sesión</button>
+    </section>
+    <section id="contribute" hidden>
+      <h1>Aportar preguntas</h1>
+      <p>Convierte un banco Aiken o revisa un archivo en el formato del simulador.</p>
+      <div class="setup-layout">
+        <section class="panel">
+          <div class="metadata">
+            <label>Curso<input id="year" placeholder="2025-26" pattern="[0-9]{4}-[0-9]{2}" maxlength="7"></label>
+            <label>Grupo o autor<input id="group" placeholder="B05"></label>
+            <label>Fuente<input id="source" placeholder="Apuntes del grupo B05"></label>
+          </div>
+          <div id="drop-zone">
+            <label>Preguntas<textarea id="input" rows="13" placeholder="Pega aquí el texto de tu banco"></textarea></label>
+            <label>Arrastra aquí un archivo o elige un .txt<input id="file" type="file" accept=".txt,text/plain"></label>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Validación y vista previa</h2>
+          <p id="validation" role="status">Introduce las preguntas para validarlas.</p>
+          <ul id="warnings"></ul>
+          <label>Texto convertido<textarea id="output" rows="10" readonly spellcheck="false"></textarea></label>
+          <div class="contribution-actions">
+            <button id="download" type="button" class="primary" disabled>Descargar .txt validado</button>
+            <button id="upload" type="button" disabled>Subir a GitHub (crear PR)</button>
+            <button id="open-issue" type="button" disabled>Enviar vía Issue (bot abre el PR)</button>
+          </div>
+          <p class="muted">Al subir un archivo, GitHub te ofrece crear un fork si lo necesitas y abrir una solicitud de cambios. Si eliges la issue, adjunta el archivo descargado al formulario.</p>
+        </section>
+      </div>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>

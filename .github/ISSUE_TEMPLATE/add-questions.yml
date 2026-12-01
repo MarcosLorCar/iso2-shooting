@@ -1,0 +1,34 @@
+name: Aportar preguntas
+description: Envía un banco Aiken o un archivo de preguntas del simulador.
+title: '[Preguntas] '
+labels: [add-questions]
+body:
+  - type: input
+    id: curso
+    attributes:
+      label: Curso
+      placeholder: '2025-26'
+    validations:
+      required: true
+  - type: input
+    id: grupo
+    attributes:
+      label: Grupo
+      description: Indica el grupo o el nombre que debe figurar como autor.
+      placeholder: B05
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente
+      placeholder: Apuntes del grupo B05 o enlace al material original
+    validations:
+      required: true
+  - type: textarea
+    id: preguntas
+    attributes:
+      label: Preguntas
+      description: Pega las preguntas o arrastra un único archivo .txt en UTF-8. Incluye la respuesta de cada pregunta.
+    validations:
+      required: true

@@ -1,0 +1,14 @@
+name: Validar bancos
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 scripts/build_catalog.py --check
+      - run: python3 -m unittest discover -s tests

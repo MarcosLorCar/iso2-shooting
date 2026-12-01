@@ -1,0 +1,167 @@
+name: Preparar aportación desde una issue
+on:
+  issues:
+    types: [opened, labeled]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: question-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  contribuir:
+    if: contains(github.event.issue.labels.*.name, 'add-questions') && (github.event.action == 'opened' || github.event.label.name == 'add-questions')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Extraer y preparar el banco
+        id: banco
+        shell: bash
+        run: |
+          python3 - > "$RUNNER_TEMP/resultado-iso2.txt" 2>&1 <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import unicodedata
+          from urllib.parse import unquote, urlsplit
+          from urllib.request import build_opener, HTTPRedirectHandler
+
+          from scripts import parser_core as core
+
+          LIMIT = 2 * 1024 * 1024
+
+          class GitHubRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  target = urlsplit(newurl)
+                  if target.scheme != "https" or (
+                      target.netloc != "github.com" and not target.netloc.endswith(".githubusercontent.com")
+                  ):
+                      raise ValueError("El adjunto redirige fuera de GitHub.")
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+          def extract(payload, repo):
+              attachment = re.fullmatch(r"\[[^\]\n]+\]\((https://[^\s)]+)\)", payload)
+              url = attachment[1] if attachment else payload
+              if not url.startswith("https://") or any(char.isspace() for char in url):
+                  return payload
+              target = urlsplit(url)
+              path = unquote(target.path)
+              prefixes = ("/user-attachments/files/", f"/{repo}/files/")
+              if target.netloc != "github.com" or not path.startswith(prefixes) or not path.lower().endswith(".txt"):
+                  raise ValueError("Adjunta un archivo .txt desde el formulario de GitHub.")
+              with build_opener(GitHubRedirect()).open(url, timeout=20) as response:
+                  data = response.read(LIMIT + 1)
+              if len(data) > LIMIT:
+                  raise ValueError("El archivo supera el límite de 2 MiB.")
+              return data.decode("utf-8-sig")
+
+          def prepare():
+              event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+              issue = event["issue"]
+              form = re.fullmatch(
+                  r"\s*### (?:Curso(?:/Year)?|Year)\s*\n(.*?)\n"
+                  r"### Grupo(?: o autor)?\s*\n(.*?)\n"
+                  r"### Fuente\s*\n(.*?)\n"
+                  r"### Preguntas\s*\n(.*)",
+                  (issue["body"] or "").replace("\r\n", "\n"), re.S | re.I,
+              )
+              if not form:
+                  raise ValueError("Faltan campos del formulario. Usa la plantilla Aportar preguntas.")
+              year, group, source, payload = (value.strip() for value in form.groups())
+              if not re.fullmatch(core.YEAR_PATTERN, year) or (int(year[:4]) + 1) % 100 != int(year[-2:]):
+                  raise ValueError("Curso inválido. Usa el formato YYYY-YY (por ejemplo, 2025-26).")
+              if any(not value or "\n" in value or "\r" in value for value in (group, source)):
+                  raise ValueError("Indica el grupo y la fuente, cada uno en una sola línea.")
+              slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", unicodedata.normalize("NFKD", group)
+                            .encode("ascii", "ignore").decode()).strip("-_")[:64]
+              if not re.fullmatch(core.GROUP_PATTERN, slug):
+                  raise ValueError("El grupo debe contener un identificador válido, por ejemplo B05.")
+              text = extract(payload, event["repository"]["full_name"])
+              fenced = re.fullmatch(r"`{3,}(?:txt|text)?[^\S\n]*\n(.*)\n`{3,}[^\S\n]*", text.strip(), re.S | re.I)
+              if fenced:
+                  text = fenced[1]
+              target = Path("preguntas") / year / f"{slug}.txt"
+              if target.exists():
+                  raise ValueError(f"{target} ya existe. Usa un nombre de grupo distinto para un banco nuevo.")
+              target.parent.mkdir(parents=True, exist_ok=True)
+              if re.search(r"^\s*(?:ANSWER|RESPUESTA)\s*:", text, re.M | re.I) or not re.search(
+                  r"^\s*(?:@[a-z]+:|[PT]:)", text, re.M
+              ):
+                  incoming = Path(os.environ["RUNNER_TEMP"]) / "entrada-iso2.txt"
+                  incoming.write_text(text, encoding="utf-8")
+                  subprocess.run([
+                      sys.executable, "scripts/import_aiken.py", str(incoming), "--year", year,
+                      "--group", slug, f"--source={source}", "--output", str(target),
+                  ], check=True)
+                  parsed = core.parse_canonical(target.read_text(encoding="utf-8"))
+              else:
+                  parsed = core.parse_canonical(text)
+              if parsed.errors or not parsed.questions:
+                  for error in parsed.errors:
+                      print(error, file=sys.stderr)
+                  raise ValueError("El archivo debe contener preguntas válidas.")
+              metadata = {**parsed.metadata, "curso": year, "grupo": group, "fuente": source}
+              metadata.setdefault("titulo", f"ISO II ({year}) — Grupo {group}")
+              target.write_text(core.format_canonical(parsed.questions, metadata, comments=parsed.comments),
+                                encoding="utf-8", newline="\n")
+              subprocess.run([sys.executable, "scripts/build_catalog.py", "--check"], check=True)
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  print(f"path={target}", file=output)
+                  print(f"branch=contrib/{issue['number']}-{year}-{slug}", file=output)
+
+          try:
+              prepare()
+          except (ValueError, OSError, subprocess.CalledProcessError) as error:
+              sys.exit(str(error))
+          PY
+      - name: Abrir solicitud de cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          BANK_PATH: ${{ steps.banco.outputs.path }}
+          BRANCH: ${{ steps.banco.outputs.branch }}
+        run: |
+          existing=$(gh pr list --state all --head "$BRANCH" --base main --json url --jq '.[0].url // empty')
+          if [ -n "$existing" ]; then
+            echo "$existing"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" >/dev/null; then
+            git switch -c "$BRANCH"
+            git add -- "$BANK_PATH"
+            git commit -m "Añadir banco $BANK_PATH"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+          gh pr create --base main --head "$BRANCH" --title "Añadir banco de preguntas (#$ISSUE)" --body "Closes #$ISSUE"
+      - name: Publicar errores de validación
+        if: failure() && steps.banco.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import re
+
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          log = (temporary / "resultado-iso2.txt").read_text(encoding="utf-8", errors="replace")
+          if len(log) > 54000:
+              log = log[:26000] + "\n[… consulta el registro de la ejecución para ver el detalle completo …]\n" + log[-26000:]
+          size = max((len(run) for run in re.findall(r"`+", log)), default=0) + 1
+          fence = "`" * max(3, size)
+          body = f"No se pudo validar el banco. Corrige estos avisos y vuelve a solicitar la etiqueta.\n\n{fence}text\n{log}\n{fence}\n"
+          (temporary / "comentario-iso2.md").write_text(body, encoding="utf-8")
+          PY
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comentario-iso2.md"

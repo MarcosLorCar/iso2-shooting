@@ -104,14 +104,14 @@
       <h1>Aportar preguntas</h1>
       <section class="panel contribute-hero">
         <h2>Sube tu archivo en 1 paso</h2>
-        <p>No hace falta convertir nada antes: abre el formulario de GitHub, elige el curso y arrastra tu <code>.txt</code> o <code>.md</code> (Aiken, numerado o formato del simulador). El bot detecta el grupo desde los IDs, añade las preguntas nuevas si el banco ya existe y abre el PR automáticamente (o comenta los errores y cierra la issue).</p>
+        <p>Abre el formulario de GitHub, elige el curso y arrastra tu <code>.txt</code> o <code>.md</code> (Aiken, opciones numeradas o formato del simulador). El bot detecta el grupo desde los IDs, añade las preguntas nuevas si el banco ya existe y abre el PR automáticamente (o comenta los errores y cierra la issue).</p>
         <div class="row">
           <a class="btn-link primary" href="https://github.com/MarcosLorCar/iso2-shooting/issues/new?template=add-questions.yml" target="_blank" rel="noopener">Abrir formulario en GitHub →</a>
           <a class="btn-link" href="https://github.com/MarcosLorCar/iso2-shooting/blob/main/ADD_QUESTIONS.md" target="_blank" rel="noopener">Usar con un agente de IA</a>
         </div>
       </section>
       <details class="sandbox-toggle">
-        <summary>Comprobador previo (opcional) — prueba y depura errores antes de enviar</summary>
+        <summary>Comprobador previo (opcional) — revisa errores de formato antes de enviar</summary>
         <div class="setup-layout sandbox-body">
           <section class="panel">
             <div class="metadata">
@@ -137,9 +137,9 @@
             <label>Texto convertido<textarea id="output" rows="10" readonly spellcheck="false"></textarea></label>
             <div class="contribution-actions">
               <button id="open-issue" type="button" class="primary" disabled>Copiar y abrir formulario en GitHub</button>
-              <button id="download" type="button" disabled>Descargar .txt (opcional)</button>
+              <button id="download" type="button" disabled>Descargar .txt</button>
             </div>
-            <p class="muted">Si el banco es corto, se rellena solo en GitHub; si es largo, se copia al portapapeles para pegarlo con Ctrl+V (sin descargas innecesarias).</p>
+            <p class="muted">Si el banco es corto, se rellena automáticamente en el formulario; si es largo, se copia al portapapeles para pegarlo con Ctrl+V.</p>
           </section>
         </div>
       </details>

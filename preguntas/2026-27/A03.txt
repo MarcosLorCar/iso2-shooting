@@ -1,0 +1,248 @@
+@titulo: ISO II (2026-27) — Grupo A03
+@curso: 2026-27
+@grupo: A03
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L11
+
+P: [A03-L11-Q01] Which sequence of steps should be followed to develop software?
+a) Requirements - Coding - Working software.
+b) Requirements - Analysis - Design - Coding - Testing - Working software.
+c) Vibe coding.
+d) Requirements - Coding - Testing - Working software.
+R: b
+---
+
+P: [A03-L11-Q02] Making a mistake during the "Requirements" step of software development..
+a) will negatively affect all of the following steps.
+b) won't be problematic at all.
+c) will positively affect all the following steps.
+d) will negatively affect just a few of the following steps.
+R: a
+---
+
+P: [A03-L11-Q03] What is the difference between a software engineer and an ordinary person when developing software?
+a) The software engineer is a professional.
+b) They are both the same.
+c) The software engineer will follow the software life cycle.
+d) Options A and C are correct.
+R: d
+---
+
+P: [A03-L11-Q04] Which one is not a life cycle model?
+a) Waterfall model.
+b) Incremental model.
+c) Aspirational model.
+d) Spiral model.
+R: c
+---
+
+P: [A03-L11-Q05] Which life cycle model would be the best choice for developing a video game?
+a) Waterfall.
+b) Incremental.
+c) Spiral.
+d) None of them stands out as the best choice.
+R: b
+---
+
+P: [A03-L11-Q06] In which UDP phase are the most critical risks identified, and the project cost estimated for the first time?
+a) Transition.
+b) Construction.
+c) Inception.
+d) Elaboration.
+R: c
+---
+
+P: [A03-L11-Q07] What is the main result of the Elaboration phase, whose analogy compares the architecture to a skeleton?
+a) The baseline of the architecture.
+b) The final product delivered to the customers.
+c) The simplified use case model.
+d) The beta version of the product.
+R: a
+---
+
+P: [A03-L11-Q08] The version produced at the end of the Construction phase may still contain defects. When will these defects be fixed?
+a) During the Inception phase.
+b) Before the Construction phase starts.
+c) They will not be fixed.
+d) During the Transition phase.
+R: d
+---
+
+P: [A03-L11-Q09] Which of the following activities belongs to the Transition phase of the UDP?
+a) Sketching the candidate architecture.
+b) Training the customer and providing a helpline and support.
+c) Identifying the most critical risks and estimating the project cost.
+d) Detailing most of the use cases and designing the system architecture.
+R: b
+---
+
+P: [A03-L11-Q10] In the Transition phase, a defect found after delivery has a low impact on the operation of the system. How should it be handled?
+a) It should be corrected in the next normal version.
+b) It should be corrected by releasing an increased version immediately.
+c) The whole cycle should be restarted from the Inception phase.
+d) It should be ignored, because the product is already delivered.
+R: a
+---
+
+P: [A03-L11-Q11] What is not an advantage of the spiral model?
+a) It enables the accommodation of other models.
+b) It considers risk management and Quality requirements.
+c) It always produces better results than the waterfall model.
+d) It drops undesired choices from the very beginning.
+R: c
+---
+
+P: [A03-L11-Q12] What is the spiral model?
+a) It is the method in which the enterprises organize around a service.
+b) It is a model of life cycle that structures in different phases that we do in a cyclic model, and we assess the risks before doing the next cycle.
+c) It is a type of iterative model where we repeat each phase until we eliminate the risks before passing the next phase.
+d) It is a phase in the development of software where we make the same software many times in a cyclic mode and we choose, from all the versions, the resulting product that best fits in our software requirements.
+R: b
+---
+
+P: [A03-L11-Q13] What is a disadvantage of the spiral model?
+a) It is very difficult to establish milestones to determine if it is possible to go into the next cycle.
+b) It is always slower than the waterfall model.
+c) It is useless for delicate systems like sensors in a nuclear power plant.
+d) It is easy to lose clients when we use the spiral model because the development of the software will be very slow.
+R: a
+---
+
+P: [A03-L11-Q14] What is the difference between a spiral model and other models?
+a) In the other models, the phases are not usually repeated when the risk that we are trying to solve still exists.
+b) The spiral model cannot be adapted to any type of activity, including some that do not exist in other models that are very useful for achieving the objectives of a project.
+c) A model based on cycles like the spiral model does not allow us to make changes to complete the project.
+d) There is an explicit recognition of alternative differences in achieving the objectives of a project.
+R: d
+---
+
+P: [A03-L11-Q15] What is a process reference model?
+a) It is a model that you can use as a reference of what you must not do in a process.
+b) It is a collection of practices that are designed for an only specific situation.
+c) It is a catalogue or structured collection of best practices describing the characteristics of an effective process.
+d) It is a collection of practices that can help a team in defining the priorities and objectives of improvement, but it does not tell the team how to achieve them.
+R: c
+---
+
+P: [A03-L11-Q16] In which type of project is the Spiral model especially appropriate?
+a) Projects where the requirements are completely fixed and there is no significant uncertainty.
+b) Projects were identifying and managing risks is particularly important.
+c) Projects where the software must always be developed in a single sequence without iterations.
+d) Projects where the users cannot participate in the development process.
+R: b
+---
+
+P: [A03-L11-Q17] How could we define the benefit?
+a) The benefit is the income achieved minus the cost.
+b) The benefit is the income minus the cost multiplied by the number of products sold.
+c) The benefit is the total income divided by the number of years since the product started to be sold in the market.
+d) The benefit is the price minus the real cost of the product.
+R: a
+---
+
+P: [A03-L11-Q18] What is the main difference between the Structured and Object-Oriented methodologies?
+a) Structured methodologies deal with data and processes separately, while Object-Oriented methodologies deal with them jointly.
+b) Structured methodologies deal with data and processes jointly while Object-Oriented methodologies deal with them separately.
+c) Structured methodology keeps a structured design but not a structured analysis.
+d) Object-Oriented methodologies evolve directly from Conventional techniques, whereas Structured does not.
+R: a
+---
+
+P: [A03-L11-Q19] With regards to Agentic SE, what is the main difference between an AI Assistant and an AI Agent?
+a) An AI Agent always requires human input at every step, while an AI assistant does not.
+b) An AI Agent only translates natural language into code when asked to.
+c) An AI Agent can execute work autonomously, while an AI Assistant is mostly limited to text answers.
+d) An AI Assistant can execute work autonomously, while an AI Agent is mostly limited to text answers.
+R: c
+---
+
+P: [A03-L11-Q20] Which of the following is a desirable characteristic for a Methodology?
+a) Minimize the documentation of the project.
+b) Contain activities aimed at improving the development process.
+c) Focus only on new projects instead of maintaining existing ones.
+d) Prioritize writing new software instead of reusing existing software.
+R: b
+---
+
+P: [A03-L11-Q21] What is the definition of an Artefact?
+a) Set of cohesive tasks of a process.
+b) Stated way in which activities must be followed.
+c) Set of interrelated or interacting activities which transform inputs into outputs.
+d) Product used as input or generated as an output.
+R: d
+---
+
+P: [A03-L11-Q22] What is the definition of an Activity?
+a) Set of cohesive tasks of a process.
+b) Product used as input or generated as an output.
+c) Set of interrelated or interacting activities which transform inputs into outputs.
+d) Stated way in which activities must be followed.
+R: a
+---
+
+P: [A03-L11-Q23] Which one of these is an advantage of the Waterfall model?
+a) Results are usually very positive and valuable.
+b) It enables the accommodation of other models.
+c) It is very useful in software migration projects from legacy environments.
+d) It involves a large involvement of the end users.
+R: c
+---
+
+P: [A03-L11-Q24] Which of these isn’t an advantage of the Incremental model?
+a) It attempts to improve the classic Lifecyle and prototypes.
+b) It involves a large involvement of the end users.
+c) Long time projects are avoided, and it is possible to release valuable intermediate results to the end user more frequently.
+d) Final results are usually very positive and valuable.
+R: a
+---
+
+P: [A03-L11-Q25] Which of these is NOT a disadvantage of the Waterfall model?
+a) It does not really reflect the development of the software.
+b) It is very bad to enable communication between the development team and the final user.
+c) Reviewing complex projects is really difficult.
+d) Each phase has well-defined deliverables, which makes the project easy to plan and manage.
+R: d
+---
+
+P: [A03-L11-Q26] Which of these is an disadvantage of the Incremental model?
+a) It is not recommended for low-risk Project due to the high cost.
+b) It is very difficult to use transactional systems, which tend to be integrated to Work as a whole.
+c) It is not very flexible.
+d) Valuable Results are obtained only by the end of the project.
+R: b
+---
+
+P: [A03-L11-Q27] Which of these projects would work better with Waterfall model?
+a) A payroll system.
+b) A social media application.
+c) A startup website.
+d) A music streaming app.
+R: a
+---
+
+P: [A03-L11-Q28] What is the main difference between the Vibe Coding and AI-DLC methodologies?
+a) AI-DLC depends on the AI’s context, while Vibe Coding does not.
+b) Vibe Coding is more reliable than AI-DLC.
+c) While Vibe Coding simply uses AI to develop software, AI-DLC uses AI as a collaborator throughout the entire software lifecycle.
+d) There is no difference, they are both the same methodology.
+R: c
+---
+
+P: [A03-L11-Q29] What is the core idea of Spec Driven Development?
+a) Structuring development around explicit, persistent and verifiable specifications.
+b) Using unstructured prompts without context.
+c) Eliminating human involvement and oversight from development.
+d) Reusing old code to avoid writing new code.
+R: a
+---
+
+P: [A03-L11-Q30] What is a Stakeholder, as defined in the Life Cycle concepts?
+a) Any member of the development team who is responsible for writing, reviewing, and testing the source code before it is integrated into the final product.
+b) Individual or organization having a right, share, claim or interest in a system or in its possession of characteristics that meet their needs and expectations.
+c) A certified professional appointed by the organization to approve the final release of a software product before it is deployed to production.
+d) The end user who operates the system once it has been delivered.
+R: b
+---

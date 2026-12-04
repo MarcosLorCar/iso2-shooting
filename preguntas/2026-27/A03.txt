@@ -1,0 +1,248 @@
+@titulo: ISO II (2026-27) — Grupo A03
+@curso: 2026-27
+@grupo: A03
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L12
+
+P: [A03-L12-Q01] Which is not a step to address a UP problem?
+a) Identify the functional and architectural significant requirements that the system must meet.
+b) Map functional requirements to use cases.
+c) Estimate the degree of satisfaction that the customer will have towards the finished project.
+d) Plan iteration sequences, considering constraints and starting assumptions.
+R: c
+---
+
+P: [A03-L12-Q02] The agile methodologies...
+a) provide more flexibility and adaptability than the traditional methodologies.
+b) divide the tasks of the software project in increments with a minimum planning.
+c) Options A and B are correct.
+d) All options are incorrect.
+R: c
+---
+
+P: [A03-L12-Q03] The Agile Manifesto values...
+a) individuals and tools over interactions and processes.
+b) documentation over working software.
+c) customer collaboration over contract negotiation.
+d) sticking to a plan over being responsive to changes.
+R: c
+---
+
+P: [A03-L12-Q04] Which is a misinterpretation of the Agile manifesto:
+a) Total absence of documentation.
+b) Total absence of planning.
+c) The customer being the head of the project.
+d) All options are correct.
+R: d
+---
+
+P: [A03-L12-Q05] What does RADIT stand for?
+a) Realization, Analysis, Designation, Implementation, Testing.
+b) Requirements, Analysis, Design, Implementation, Testing.
+c) Research, Analogy, Design, Implementation, Testing.
+d) Requirements, Analysis, Design, Impact, Task.
+R: b
+---
+
+P: [A03-L12-Q06] What does an iterative and incremental development process involve?
+a) Developing the entire system in a single phase.
+b) Combining iterations with increments to progressively develop the system.
+c) Performing testing only after the complete system is finished.
+d) Avoiding the use of mini projects.
+R: b
+---
+
+P: [A03-L12-Q07] What is an iteration in UDP?
+a) A complete project that produces the final software version.
+b) A mini-project that generates an increment.
+c) A phase that only contains testing activities
+d) A document describing the system architecture.
+R: b
+---
+
+P: [A03-L12-Q08] Which criteria are used to choose the iterations in UDP?
+a) The size of the development team and the project budget.
+b) The programming language and database technology.
+c) The use cases to extend functionality and the most critical risks.
+d) The number of customers and the number of developers.
+R: c
+---
+
+P: [A03-L12-Q09] What is one advantage of a controlled iterative process?
+a) It eliminates all project risks.
+b) It prevents requirements from changing.
+c) It reduces the impact of risks on the project to only one increment.
+d) It guarantees that the project will never be delayed.
+R: c
+---
+
+P: [A03-L12-Q10] How is the work organized in UDP?
+a) Into cycles, with each cycle containing several phases and each phase potentially containing iterations.
+b) Into a single phase with no iterations.
+c) Into independent tasks that are never grouped into cycles.
+d) Into four unrelated projects that are developed simultaneously.
+R: a
+---
+
+P: [A03-L12-Q11] Why do organizations need Software Development Methodologies?
+a) To conduct the Software Development Business Process.
+b) To avoid using software processes.
+c) To replace all developers with tools.
+d) To remove the need for requirements.
+R: a
+---
+
+P: [A03-L12-Q12] What is the Unified Development Process (UDP)?
+a) A programming language used to create software.
+b) A set of required activities to transform users’ requirements into a software system.
+c) A testing method used only at the end of a project.
+d) A tool used to design databases.
+R: b
+---
+
+P: [A03-L12-Q13] Which of the following is NOT one of the main characteristics of UDP?
+a) Use Case Driven.
+b) Architecture Centric.
+c) Iterative and Incremental.
+d) Documentation Driven.
+R: d
+---
+
+P: [A03-L12-Q14] In UDP, what is the set of all use cases called?
+a) Requirement List.
+b) Use Case Model.
+c) Architecture Model.
+d) Development Plan.
+R: b
+---
+
+P: [A03-L12-Q15] How should architecture and use cases be developed in UDP?
+a) Architecture should be completed before starting the use cases.
+b) Use cases should be completed before designing the architecture.
+c) Architecture and use cases should be developed in parallel.
+d) They do not have any relationship.
+R: c
+---
+
+P: [A03-L12-Q16] What is the inception?
+a) It is the phase of development in which we analyse the important functions that the system will have, we identify the most critical risks and we estimated the function and the cost of the development of the project.
+b) It is the time between different phases in which we are planning the next step.
+c) It is the phase in which we assign the resources to every person working in the project with the objective of improving the efficiency of the workers.
+d) None of the other options are correct.
+R: a
+---
+
+P: [A03-L12-Q17] What is the elaboration phase?
+a) It is the phase in which we elaborate the final software.
+b) It is the phase in which we organise the material and human resources in order to create the software.
+c) It is the phase in which we develop most of the use cases and the system architecture.
+d) A, B and C are correct.
+R: c
+---
+
+P: [A03-L12-Q18] What is the construction phase?
+a) It is the phase in which we build the physical place where we are going to produce the software product.
+b) It is the phase in which we produce the software product containing all agreed use cases.
+c) It is the phase in which we create the interface of the software product.
+d) It is the phase in which we make a survey to the testers to obtain feedback and improve the qualities of the program.
+R: b
+---
+
+P: [A03-L12-Q19] What is the transition phase?
+a) It is the phase between the phases of inception and elaboration.
+b) It is the phase that involves the transition between the finalisation of a project with its final release and the beginning of the next project.
+c) It is the phase where the developers can take a rest between two other phases.
+d) It is the phase that involves final integration and deployment, customer training, providing a helpline and support, and correcting defects found after delivery.
+R: d
+---
+
+P: [A03-L12-Q20] Which questions do we need to resolve when we are planning a project?
+a) How much will the project cost? How much food will we need? How many employees will work in the project?
+b) How long will the project last? When will the project be finished? How much will the project cost?
+c) How much computer will we use? What software products and services will we use in the project? Will we need a coordinator in the project?
+d) When will the project begin? Will we participate in the project? Are we brave enough to face the possible problems that could take place in the project?
+R: b
+---
+
+P: [A03-L12-Q21] Which of the following is NOT a quality of the Product Backlog?
+a) Emergent.
+b) Prioritized.
+c) Adequate level of detail.
+d) Completely static.
+R: d
+---
+
+P: [A03-L12-Q22] Which of the following is NOT an Agile methodology?
+a) Crystal Clear.
+b) Unified Development Process.
+c) Essential Unified Process.
+d) Scrum.
+R: b
+---
+
+P: [A03-L12-Q23] Which way to assign value has the possible values MUST, SHOULD, COULD, WON’T?
+a) ToKio classification.
+b) BeRLiN classification.
+c) PaRis classification.
+d) MoSCoW classification.
+R: d
+---
+
+P: [A03-L12-Q24] Who orders the User Stories in the Product Backlog?
+a) Scrum Master.
+b) Developer team.
+c) Product Owner.
+d) Client.
+R: c
+---
+
+P: [A03-L12-Q25] Which estimation unit represents the effort required to develop a user story?
+a) Ideal time.
+b) Story points.
+c) Real time.
+d) Ideal points.
+R: b
+---
+
+P: [A03-L12-Q26] What is the typical duration of a sprint in a Scrum-based project?
+a) 1 to 4 days.
+b) 1 to 4 weeks.
+c) 1 to 6 weeks.
+d) 4 weeks.
+R: b
+---
+
+P: [A03-L12-Q27] What are the four phases of UDP in order?
+a) Inception - Elaboration - Construction - Transition.
+b) Requirements - Analysis - Design - Testing.
+c) Planning - Sprints - Review - Retrospective.
+d) Alpha - Beta - Release - Maintenance.
+R: a
+---
+
+P: [A03-L12-Q28] What are the three primary components of a User Story?
+a) Title, Code, and Tests.
+b) Actor, Objective, and Sprint.
+c) Description, Conversation, and Agreement.
+d) Value, Estimation, and Backlog.
+R: c
+---
+
+P: [A03-L12-Q29] What are the three primary roles in Scrum?
+a) Manager, Developer, Tester.
+b) Product Owner, Project Manager, Developer.
+c) Stakeholder, Scrum Master, Analyst.
+d) Product Owner, Scrum Master, Development Team.
+R: d
+---
+
+P: [A03-L12-Q30] What is the primary milestone achieved during the Elaboration phase of UDP?
+a) The initial working capability.
+b) The product delivery.
+c) The baseline of the architecture.
+d) The simplified use case model.
+R: c
+---

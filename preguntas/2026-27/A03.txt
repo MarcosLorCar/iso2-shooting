@@ -1,0 +1,248 @@
+@titulo: ISO II (2026-27) — Grupo A03
+@curso: 2026-27
+@grupo: A03
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L31
+
+P: [A03-L31-Q01] Which of the following is one of the meanings of quality?
+a) Condition or requirement stated in a contract.
+b) Total absence of any cost.
+c) The speed of a product.
+d) The number of users of a product.
+R: a
+---
+
+P: [A03-L31-Q02] According to the lesson, what is considered a defect?
+a) Any value inside the range of acceptable values.
+b) Any value outside the range of acceptable values.
+c) Any value equal to the mean.
+d) Any value that the consumer does not like.
+R: b
+---
+
+P: [A03-L31-Q03] Which statement about quality is correct?
+a) Quality is a large list of technical specifications.
+b) Quality only depends on the manufacturer.
+c) Quality is fitness for use, not a large list of technical specifications.
+d) Quality only depends on the price of the product.
+R: c
+---
+
+P: [A03-L31-Q04] Which author defines quality as fitness for use?
+a) Crosby.
+b) Deming.
+c) Taguchi.
+d) Juran.
+R: d
+---
+
+P: [A03-L31-Q05] Which dictionary meaning of quality refers to the conditions a person must meet for a position?
+a) Importance of a person, age, and any other conditions for a position.
+b) Condition or requirement stated in a contract.
+c) Condition of a person, nature and age.
+d) State of a person, nature, age, and any other conditions required for a position.
+R: d
+---
+
+P: [A03-L31-Q06] When measuring the quality of a product, it must be considered that...
+a) all users value all product characteristics equally.
+b) each user might value each product characteristic differently.
+c) all users will use the product to fulfill the same purpose.
+d) the users' perception is not important.
+R: b
+---
+
+P: [A03-L31-Q07] Manufacturing a car that can reach a huge speed...
+a) will satisfy all the users.
+b) won't satisfy any user at all.
+c) will satisfy the users that highly value a car's speed.
+d) won't satisfy the users that highly value a car's speed.
+R: c
+---
+
+P: [A03-L31-Q08] Which is not a concept related to quality?
+a) Conformance.
+b) Non-Conformance.
+c) Preventive Action.
+d) Subsequent Action.
+R: d
+---
+
+P: [A03-L31-Q09] A defect consists of...
+a) a failure to fulfill a requirement associated with an intended use.
+b) a non-desirable imperfection.
+c) options A and B are correct.
+d) all options are incorrect.
+R: c
+---
+
+P: [A03-L31-Q10] What is the part of the Quality Management aimed at assuring trustworthiness or confidence that quality requirements will be met?
+a) Quality control.
+b) Quality assurance.
+c) Quality improvement.
+d) Such part does not exist.
+R: b
+---
+
+P: [A03-L31-Q11] Which phases are included in the Continuous Improvement Cycle?
+a) Plan, Follow, Get, Repeat.
+b) Plan, Do, Check, Act.
+c) Plan, Min, Max, Heap.
+d) Plan, Max, Min, Heap.
+R: b
+---
+
+P: [A03-L31-Q12] What is not a division of the family of standards SoftEng25000?
+a) Quality model division.
+b) Quality measurement division.
+c) Quality requirements division.
+d) Quality rules division.
+R: d
+---
+
+P: [A03-L31-Q13] Which of these concepts is related with reliability?
+a) Lack of a global clock.
+b) Total lack of errors.
+c) Recovery capacity.
+d) A, B and C are related with reliability.
+R: c
+---
+
+P: [A03-L31-Q14] Which of these concepts is related with security?
+a) Absence of danger.
+b) Integrity.
+c) Responsibility.
+d) Authenticity.
+R: a
+---
+
+P: [A03-L31-Q15] Which is not a phase of Quality Assessment?
+a) Start assessment.
+b) Specify assessment.
+c) Conduct the assessment.
+d) End assessment.
+R: a
+---
+
+P: [A03-L31-Q16] What is the intuitive slogan provided for the concept of Maturity?
+a) Eliminate all documentation.
+b) Do well the good software.
+c) Deliver fast at all costs.
+d) Test early.
+R: b
+---
+
+P: [A03-L31-Q17] Which of the following correctly lists the maturity levels in order from level 0 to 5?
+a) 0. Immature, 1. Basic, 2. Managed, 3. Established, 4. Predictable, 5. Optimizing.
+b) 0. Incomplete, 1. Performed, 2. Managed, 3. Defined, 4. Quantitatively Managed, 5. Optimizing.
+c) 0. Basic, 1. Initial, 2. Managed, 3. Standard, 4. Controlled, 5. Continuous.
+d) 0. None, 1. Ad-hoc, 2. Repeatable, 3. Defined, 4. Managed, 5. Optimized.
+R: a
+---
+
+P: [A03-L31-Q18] How is the overall maturity level determined from the evaluated processes?
+a) It is the average capability level with the ceiling function applied.
+b) It is the capability reached by the best performing process.
+c) It is the highest level reached by ALL processes.
+d) It is determined solely by the capability of the testing process.
+R: c
+---
+
+P: [A03-L31-Q19] What must be satisfied for an organization to achieve a specific level of maturity?
+a) At least 50% of the associated processes must reach the target capability.
+b) The capability level of each process associated with that maturity level must be satisfied.
+c) The organization must develop an entirely new software product line.
+d) Only technical management processes need to reach the target level.
+R: b
+---
+
+P: [A03-L31-Q20] What is the scope of assessment when evaluating “Maturity”?
+a) A single isolated process.
+b) The overall organization (department, project…).
+c) The individual source code files.
+d) Only third-party vendor contracts.
+R: b
+---
+
+P: [A03-L31-Q21] To achieve adequate levels of quality, it is necessary that:
+a) the process produces the expected results.
+b) the process is grounded on a sound definition.
+c) the process can be improved according to the business goals.
+d) A, B and C are correct.
+R: d
+---
+
+P: [A03-L31-Q22] What is a principle of the goals of process improvement?
+a) Accelerate the process.
+b) Measure the process.
+c) Reaching the process.
+d) Following the process.
+R: b
+---
+
+P: [A03-L31-Q23] Why a Process Reference Model is useful to control and manage the process?
+a) It gives us an agenda with the dates in which we must realise the different phases.
+b) It is a standard which is always adapted to the qualities of the process.
+c) It provides a framework of best practices for the various processes.
+d) None of the other options is correct.
+R: c
+---
+
+P: [A03-L31-Q24] An Assessment Model...
+a) enables assessing and benchmarking process capability and the maturity of the organization.
+b) gives the different components of the system to be integrated.
+c) aims to grow the speed of the developing process.
+d) None of the other options is correct.
+R: a
+---
+
+P: [A03-L31-Q25] A Process Improvement Model...
+a) gives information about the desired tests to do during the test phases of the different iterations.
+b) selects the different developers of the team to improve the developed system.
+c) is a way to do a massive number of tests of the developed product.
+d) establishes mechanisms to continuously enhance process capability beyond baseline performance.
+R: d
+---
+
+P: [A03-L31-Q26] According to the ISO 33000 process assessment, which capability level corresponds to a process that is executed under preestablished limits?
+a) Level 5 - Optimizing.
+b) Level 3 - Established.
+c) Level 2 - Managed.
+d) Level 4 - Predictable.
+R: d
+---
+
+P: [A03-L31-Q27] In ISO 33000, a process at capability level 3 (Established) is a process that:
+a) Is managed, with work products established, controlled and maintained.
+b) Is defined according to a standard model.
+c) Is continuously improved to fulfill key business goals.
+d) Is implemented and achieves its goals.
+R: b
+---
+
+P: [A03-L31-Q28] What is ISO/IEC 12207:2017 used for in process assessment?
+a) As the process reference model.
+b) As the scale of capability levels from 0 to 5.
+c) As the model certifying small organizations only.
+d) As the model that defines product quality characteristics.
+R: a
+---
+
+P: [A03-L31-Q29] Which of the following is a characteristic of the MMIS 2.0 AENOR-AQCLab model?
+a) It is oriented to large multinational corporations with strict, formal processes.
+b) It only evaluates the final software product, not the processes.
+c) It is oriented to SMEs and small development groups, with less bureaucracy and a shorter-term return on investment.
+d) It requires a higher investment of money, time and resources than other models.
+R: c
+---
+
+P: [A03-L31-Q30] In ISO 33000, a process with capability level 0 (Incomplete) is a process that:.
+a) Is not well implemented or fails when it is executed.
+b) Is implemented and achieves its goals.
+c) Is managed but its work products are not controlled.
+d) Is executed under preestablished limits.
+R: a
+---

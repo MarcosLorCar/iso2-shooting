@@ -1,0 +1,248 @@
+@titulo: ISO II (2026-27) — Grupo A03
+@curso: 2026-27
+@grupo: A03
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L51
+
+P: [A03-L51-Q01] Maintenance consists of...
+a) modifying a software product after it was released in order to fix defects, improve performance or adapting to new circumstances.
+b) modifying a software product before its release in order to fix defects, improve performance or adapting to new circumstances.
+c) developing a new software product in order to replace an old one.
+d) a task whose only purpose is to annoy junior software developers.
+R: a
+---
+
+P: [A03-L51-Q02] Which is not a type of maintenance?
+a) Corrective maintenance.
+b) Adaptive maintenance.
+c) Imperfective maintenance.
+d) Preventive maintenance.
+R: c
+---
+
+P: [A03-L51-Q03] The corrective maintenance...
+a) locates and adds defects that may cause failures.
+b) locates and removes defects that may cause failures.
+c) improves the system's performance.
+d) such type of maintenance does not exist.
+R: b
+---
+
+P: [A03-L51-Q04] How does the perfective maintenance improve systems?
+a) it improves the system's performance.
+b) it adds new functionalities to the system.
+c) Options A and B are correct.
+d) All options are incorrect.
+R: c
+---
+
+P: [A03-L51-Q05] What is the main difference between the adaptive and preventive maintenance?
+a) While the adaptive maintenance removes defects, the preventive maintenance creates them.
+b) While the adaptive maintenance adds new functionalities to the system, the preventive maintenance improves the system's performance..
+c) There is no difference between them.
+d) While the adaptive maintenance adapts the system to environmental changes, the preventive maintenance improves certain properties of the system in order to prevent problems in the future.
+R: d
+---
+
+P: [A03-L51-Q06] Which of these four types of maintenance have the biggest relative cose?
+a) Perfective.
+b) Adaptive.
+c) Corrective.
+d) Preventive.
+R: a
+---
+
+P: [A03-L51-Q07] What is not a maintenance activity?
+a) Impact and Benefit/cost analysis.
+b) Change Comprehension.
+c) Change design.
+d) Destructive tests.
+R: d
+---
+
+P: [A03-L51-Q08] What is integration testing?
+a) This activity inspects changes and checks designs, inspection meetings, and so on.
+b) Coding of modified components and its unitary tests.
+c) Checks modified components can be integrated with other parts of the system.
+d) All the other options are not correct.
+R: c
+---
+
+P: [A03-L51-Q09] What is not a maintenance activity?
+a) Regression testing.
+b) Arbitrary shutdown.
+c) Acceptance testing.
+d) System documentation.
+R: b
+---
+
+P: [A03-L51-Q10] What is the challenge of the legacy code?
+a) Throwing away that code and rewriting in a modern technology sometimes is not adequate.
+b) All the final users must be concerned about the properties of the legacy code, increasing the difficulty of learning to use the system.
+c) It is very strange (near to 0.01% of the times) that the new members of the developer team could be ready for working with an older version of the code of the system.
+d) A, B and C are correct.
+R: a
+---
+
+P: [A03-L51-Q11] Which of the following is a reason why maintenance is NOT carried out systematically?
+a) The end user is too involved in the maintenance process.
+b) There is a lack of maintenance methodology and processes are ad hoc.
+c) Too few defects are found after the software is released.
+d) Maintenance is always assigned to the most experienced engineers.
+R: b
+---
+
+P: [A03-L51-Q12] Because the work is seen as unattractive, maintenance is usually given to recently hired staff. What is a consequence of this?
+a) Defects are fixed faster because new staff are more motivated.
+b) Business knowledge of the system improves right away.
+c) Inexperienced staff with poor skills rarely find and fix defects, and even more rarely complete modifications.
+d) There is no longer any need for a separate maintenance team.
+R: c
+---
+
+P: [A03-L51-Q13] According to the slides on Quality Management, what is the long-term solution to maintenance problems?
+a) Assigning more economic and human resources to maintenance.
+b) Outsourcing all maintenance activities.
+c) Adopting a quality assurance strategy: quality metrics, standard documentation, structured code and interfaces defined before detailed design.
+d) Rewriting the software from scratch whenever a defect is found.
+R: c
+---
+
+P: [A03-L51-Q14] In the maintenance organization, which role accepts or rejects change requests and decides which type of maintenance to perform?
+a) Planner
+b) Claim manager
+c) Requester (Change Initiator)
+d) Maintenance Manager
+R: b
+---
+
+P: [A03-L51-Q15] Which of the following is part of the "Change description" in the documentation for changes?
+a) The estimated and dedicated effort.
+b) The time the team has spent working in the application domain.
+c) The change size: number of source lines and modules added, removed and modified.
+d) The relationships with the new documentation generated by the change.
+R: c
+---
+
+P: [A03-L51-Q16] Which of these is NOT part of the "Problem description" in the documentation for changes?
+a) Wasted time.
+b) Lessons learned and how the modification might be done in a better way.
+c) The point in the process at which the error is reproduced.
+d) The affected input/output.
+R: d
+---
+
+P: [A03-L51-Q17] Are reverse engineering and reengineering the same?
+a) Yes, they are synonyms.
+b) Yes, but only for legacy systems.
+c) No, reverse engineering is only a stage of reengineering.
+d) No, reengineering is only a stage of reverse engineering.
+R: c
+---
+
+P: [A03-L51-Q18] What are the stages of reengineering?
+a) Analysis, design and implementation.
+b) Reverse engineering, restructuring and forward engineering.
+c) Corrective, adaptive and perfective engineering.
+d) Coding, unit  engineering and integration engineering.
+R: b
+---
+
+P: [A03-L51-Q19] Which of the following is an example of reverse engineering?
+a) Obtaining UML diagrams from Java code.
+b) Extracting a common method during refactoring.
+c) Adding comments to the code.
+d) Generating Java code from a UML class diagram.
+R: a
+---
+
+P: [A03-L51-Q20] Which factors belong to the "Operation" group?
+a) Existing and New.
+b) Processes and Documentation.
+c) Source Code and Human Resources.
+d) Maturity attributes and Processes.
+R: a
+---
+
+P: [A03-L51-Q21] What does Modularity refer to?
+a) Modifying a system easily without adding defects.
+b) Composing a system of discrete components with minimal change impact.
+c) Diagnosing product failures efficiently.
+d) Reusing existing software assets across systems.
+R: b
+---
+
+P: [A03-L51-Q22] What happens if the Don’t Repeat Yourself (DRY) principle is ignored?
+a) Manual test runs become mandatory.
+b) Classes become closed for modification.
+c) Changes repeat in n places, causing inconsistencies.
+d) Function names stop matching behaviour.
+R: c
+---
+
+P: [A03-L51-Q23] Which Clean Code principle states that we should leave code cleaner than we found it?
+a) Least Surprise principle.
+b) Boy Scout principle.
+c) DRY principle.
+d) Open Closed principle.
+R: b
+---
+
+P: [A03-L51-Q24] Which principle encourages simple solutions over artificially complex ones?
+a) KISS.
+b) YAGNI.
+c) Single Responsibility.
+d) Boy Scout.
+R: a
+---
+
+P: [A03-L51-Q25] In F.I.R.S.T., what does the I stand for?
+a) Iterative.
+b) Integrated.
+c) Instant.
+d) Independent.
+R: d
+---
+
+P: [A03-L51-Q26] According to the slides, roughly how much of the total project cost can maintenance account for?
+a) 5–15%.
+b) 20–35%.
+c) 65–85%.
+d) 90–100%.
+R: c
+---
+
+P: [A03-L51-Q27] Why can fixing a defect late in development cost more?
+a) The change may also require updating documents from earlier phases.
+b) Late changes always require replacing the hardware.
+c) Testing is no longer possible after implementation.
+d) The original requirements must all be discarded.
+R: a
+---
+
+P: [A03-L51-Q28] How can outdated requirements or design documents affect maintenance?
+a) They reduce the number of changes needed.
+b) They make regression testing unnecessary.
+c) They guarantee that the implementation is correct.
+d) They can leave defects hidden.
+R: d
+---
+
+P: [A03-L51-Q29] In the cost-of-quality graph, what does the lowest point of the total cost curve represent?
+a) Spending nothing on quality.
+b) A balance between the cost of implementing quality and fixing defects.
+c) Removing all maintenance activities.
+d) Achieving the highest quality regardless of cost.
+R: b
+---
+
+P: [A03-L51-Q30] A system has the same maintenance cost every year. What happens to its cumulative maintenance cost?
+a) It stays the same.
+b) It decreases as the system gets older.
+c) It keeps increasing over time.
+d) It returns to zero after each release.
+R: c
+---

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Aportar preguntas al catálogo compartido
+    url: https://github.com/DavidCOAlmagro/simulador-tests-catalogo/blob/main/AGENTS.md
+    about: Sigue estas instrucciones para aportar preguntas de Ingeniería del Software II.

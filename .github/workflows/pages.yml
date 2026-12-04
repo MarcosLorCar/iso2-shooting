@@ -22,9 +22,7 @@ jobs:
       - run: |
           mkdir -p _site
           python3 scripts/build_catalog.py --output _site/catalog.json
-          cp web/* _site/
-          VER="${GITHUB_SHA:0:8}"
-          sed -i "s|./styles.css|./styles.css?v=${VER}|g; s|./app.js|./app.js?v=${VER}|g" _site/index.html
+          cp web/redirect.html _site/index.html
           cp -R preguntas _site/preguntas
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

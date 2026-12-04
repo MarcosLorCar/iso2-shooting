@@ -7,9 +7,8 @@
 - **Catalog lifecycle**: `catalog.json` at repo root is NOT updated in question-bank PRs — `.github/workflows/pages.yml` builds `_site/catalog.json` dynamically on push to `main`. Keep `catalog.json` out of question contribution PRs.
 
 ## Question Banks & Contributions
-- Store banks under `preguntas/<YYYY-YY>/<GROUP>.txt` (UTF-8, canonical format). Follow `ADD_QUESTIONS.md` for ingestion and submission workflows.
+- Send new questions to the upstream catalog as described in `ADD_QUESTIONS.md`. Historical banks in this repository live under `preguntas/<YYYY-YY>/<GROUP>.txt` (UTF-8, canonical format).
 - Never invent or commit unreviewed `E:` explanations.
-- Contribution forms (`.github/ISSUE_TEMPLATE/add-questions.yml`) intentionally omit `Grupo` (auto-detected from question IDs) and `Fuente`; do not re-add them unless requested.
 - When editing `.github/workflows/issue-to-pr.yml`, preserve its security boundaries: check out trusted `main`, read untrusted issue bodies from `GITHUB_EVENT_PATH` JSON (never shell-interpolate), restrict `.txt`/`.md` attachment fetches and redirects to HTTPS on `github.com` / `*.githubusercontent.com` with a 2 MiB cap, and stage only validated bank paths.
 
 ## Upstream Relationship (`DavidCOAlmagro`)

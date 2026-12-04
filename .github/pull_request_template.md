@@ -1,10 +1,4 @@
-## Resumen
+Este repositorio ha dejado de mantenerse. Elige el destino de tu aportación antes de abrir una PR.
 
-Describe el cambio. Si aportas un banco, indica el curso, el grupo o autor y la fuente.
-
-## Lista de comprobación para bancos de preguntas
-
-- [ ] El banco sigue el formato del simulador y está en `preguntas/<curso>/`.
-- [ ] He comprobado las respuestas, la atribución y las explicaciones incluidas.
-- [ ] He revisado los avisos de `python3 scripts/build_catalog.py --check`.
-- [ ] La aportación incluye únicamente archivos de preguntas.
+- Para añadir o corregir preguntas, sigue la [guía del catálogo compartido](https://github.com/DavidCOAlmagro/simulador-tests-catalogo/blob/main/AGENTS.md).
+- Para proponer cambios en el simulador, abre la PR en [simulador-tests-uni](https://github.com/DavidCOAlmagro/simulador-tests-uni).

@@ -1,0 +1,248 @@
+@titulo: ISO II (2026-27) — Grupo A03
+@curso: 2026-27
+@grupo: A03
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L41
+
+P: [A03-L41-Q01] Which of these isn't something that comprehensive tests require checking?
+a) All valid and invalid combinations.
+b) Every possible state of the program.
+c) All starting and running points of the program.
+d) Only the most frequently used functions.
+R: d
+---
+
+P: [A03-L41-Q02] What is it called when a software engineer makes a mistake while coding?
+a) Oracle.
+b) Defect.
+c) Error.
+d) Failure.
+R: c
+---
+
+P: [A03-L41-Q03] According to the MINIMAX function, what does maximizing test effectiveness mean?
+a) A higher number of defects found.
+b) A lower number of test cases executed.
+c) Less time invested in testing.
+d) More testers.
+R: a
+---
+
+P: [A03-L41-Q04] Who is considered a successful tester?
+a) The one who confirms the program has no failures.
+b) The one who finds more failures than anyone else.
+c) The one who runs the most test cases.
+d) The one who finishes testing first.
+R: b
+---
+
+P: [A03-L41-Q05] Which of these is NOT a characteristic of black box tests?
+a) Inputs and outputs are known.
+b) The elements under test are run with a set of input data.
+c) The output is compared with the expected data.
+d) The internal structure of the program is known.
+R: d
+---
+
+P: [A03-L41-Q06] What do we do during an integration test?
+a) Checking that test units (once passed successfully unit tests) work well after integrating the tested classes and other classes.
+b) Combining all the results of the test (in a single document) which the team has done during the development process.
+c) Combining all the developed components in a same system with the purpose of testing the system later.
+d) None of these options is correct.
+R: a
+---
+
+P: [A03-L41-Q07] In which type of tests do we realise the integration tests?
+a) Always white box tests, black box tests are useless because we need to know the communication flows between system modules.
+b) White box tests and black box tests are used with the same frequency.
+c) Usually black box tests, sometimes white box tests are designed to check communication flows between systems modules.
+d) We need to realise white box tests in the initial phases of the developing process, but we will need to realise black box tests in the next phases.
+R: c
+---
+
+P: [A03-L41-Q08] What do we do during a system test?
+a) Learning from other similar systems to know which types of test we will have to do to the final product.
+b) Checking whether the system (which passed integration tests) behaves appropriately with its environment (other machines, hardware, net, data sources, etc).
+c) Create different copies of the system with small changes to see which version satisfies the functional requirements in the best way.
+d) A, B and C are correct.
+R: b
+---
+
+P: [A03-L41-Q09] Which is not a subtype of system test?
+a) Recovering test.
+b) Security test.
+c) Powering test.
+d) Stress test.
+R: c
+---
+
+P: [A03-L41-Q10] The acceptance tests are symilar to system tests but...
+a) they are executed by the customer who contracted the software production.
+b) they are black box tests instead of white box tests.
+c) they are realised after the integration tests.
+d) they are realised with the system isolated from the environment.
+R: a
+---
+
+P: [A03-L41-Q11] Statement coverage is verified when:
+a) Every decision of the program is evaluated to true and false at least once.
+b) Every statement of the program is analysed.
+c) Every condition of every decision is evaluated to true and false at least once.
+d) Every possible path of the program is executed.
+R: b
+---
+
+P: [A03-L41-Q12] Which of the following best describes decision coverage (all branches / all edges)?
+a) Every statement is executed and every condition takes a different value.
+b) The whole truth table of each decision is exercised.
+c) Each decision is evaluated to true and to false at least once.
+d) Each condition independently determines the output of the decisión.
+R: c
+---
+
+P: [A03-L41-Q13] Consider the decision “A xor B” and the test cases (A=T, B=T -> F) and (A=F, B=F -> F). Which criterion is satisfied?
+a) Condition coverage, but not decision coverage.
+b) Decision coverage, but not condition coverage.
+c) Both condition coverage and decision coverage.
+d) Neither condition coverage nor decision coverage.
+R: a
+---
+
+P: [A03-L41-Q14] What does MC/DC (Modified condition/decision coverage) require?
+a) That the whole truth table of the decision is tested, with all its rows.
+b) That every statement and every branch is executed once
+c) That every condition is evaluated to true and false, regardless of the decision output.
+d) That every possible value of a condition determines the output of the decision at least once, using the minimum number of test cases.
+R: d
+---
+
+P: [A03-L41-Q15] How many test cases (rows of the truth table) does multiple condition coverage require for the decision “A and (B or C)”?
+a) 2
+b) 4
+c) 8
+d) 6
+R: c
+---
+
+P: [A03-L41-Q16] In Mutation Testing, when is a mutant considered “killed”?
+a) When the mutated program fails to compile due to a syntax or parsing error during the build.
+b) When the results for the original and mutant programs are different.
+c) When the mutant program produces the exact output as the original program for all test cases.
+d) When the execution time of the mutant exceeds the timeout threshold defined for the original program.
+R: b
+---
+
+P: [A03-L41-Q17] According to the mutant generation classification, which of the following operations belongs to the Statement level?
+a) Modifying input parameter values passed to a function or method call.
+b) Changing control flow statements such as loops or conditional branches.
+c) Changing conditional operators inside complex Boolean operations.
+d) Removing statements.
+R: d
+---
+
+P: [A03-L41-Q18] Which of the following statements is an ADVANTAGE of Mutation Testing?
+a) It is a fast and inexpensive process in terms of computation and execution time.
+b) It leads to higher testing levels.
+c) It is applicable to any black box project without needing to access or modify source code.
+d) It generates a very small number of mutants, making manual verification easy.
+R: b
+---
+
+P: [A03-L41-Q19] What is the correct order of phases in Test-Driven Development (TDD)?
+a) Make the test pass, write a failing test, refactor.
+b) Refactor, write a failing test, make the test pass.
+c) Write a failing test, refactor, make the test pass.
+d) Write a failing test, make the test pass, refactor.
+R: d
+---
+
+P: [A03-L41-Q20] What main characteristic distinguishes Behaviour-Driven Development (BDD) from Test-Driven Development (TDD)?
+a) BDD works at a higher abstraction level.
+b) In BDD, all production code is written first, and tests are defined at the very end of the sprint.
+c) BDD does not require writing a failing feature test before developing the actual code.
+d) BDD cannot be easily automated because features are written in natural language.
+R: a
+---
+
+P: [A03-L41-Q21] What would be a correct equivalence partitioning of a numerical value?
+a) (-∞, 0), [0, 1), [1, +∞).
+b) [-∞, 0), [0, 1), [1, +∞].
+c) (-∞, 0), (0, 1), (1, +∞).
+d) [-∞, 0], [0, 1], [1, +∞].
+R: a
+---
+
+P: [A03-L41-Q22] The error-guessing technique consists of...
+a) the engineer randomly selecting a set of testing values.
+b) the engineer selecting specific testing values where failure is suspected.
+c) the client selecting specific testing values where failure is suspected.
+d) skipping the testing process due to the engineer fixing all the errors beforehand.
+R: b
+---
+
+P: [A03-L41-Q23] Test cases should be built to generate values for every...
+a) equivalence class.
+b) boundary value.
+c) error-guessing value.
+d) All answers are correct.
+R: d
+---
+
+P: [A03-L41-Q24] Let the equivalence partitioning (-∞, 0), [0, 3), [3, +∞), what testing values should be obtained by applying the lightweight variant of boundary values?
+a) 0, 3.
+b) -1, 4.
+c) -1, 2, 0, 3, 1, 4.
+d) -1, 2, 1, 4.
+R: a
+---
+
+P: [A03-L41-Q25] Let the equivalence partitioning (-∞, 0), [0, 4), [4, +∞), what testing values should be obtained by applying the heavy variant of boundary values?
+a) 0, 4.
+b) -1, 5.
+c) -1, 3, 0, 4, 1, 5.
+d) -1, 3, 1, 5.
+R: c
+---
+
+P: [A03-L41-Q26] When does a test suite satisfy Each Choice coverage?
+a) When it covers every pair of values from two different parameters.
+b) When it uses every selected value at least once.
+c) When it tests all possible combinations.
+d) When it uses the same number of values for each parameter.
+R: b
+---
+
+P: [A03-L41-Q27] One parameter has 3 possible values, and two other parameters have 2 each. How many test cases do we get if we test all combinations?
+a) 7
+b) 6
+c) 8
+d) 12
+R: d
+---
+
+P: [A03-L41-Q28] We’re testing a website on Chrome and Firefox, with English and Spanish as the language options. The tests cover Chrome in both languages and Firefox in English. Which test case do we need to add for pairwise coverage?
+a) Firefox in Spanish.
+b) Chrome in Spanish.
+c) Firefox in English.
+d) Chrome in English.
+R: a
+---
+
+P: [A03-L41-Q29] Some pairs of input values are incompatible. Which strategy lets us account for those restrictions?
+a) Random.
+b) Each Choice.
+c) PROW.
+d) Anti-random.
+R: c
+---
+
+P: [A03-L41-Q30] How does Anti-random testing measure the difference between two test cases?
+a) By comparing how long they take to run.
+b) By counting the bit positions where their binary representations differ.
+c) By comparing how many bugs they find.
+d) By counting how many times each test case has been run.
+R: b
+---

@@ -1,0 +1,248 @@
+@titulo: ISO II (2026-27) — Grupo A03
+@curso: 2026-27
+@grupo: A03
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L21
+
+P: [A03-L21-Q01] Regarding changes during the software life cycle, what is required according to Configuration Management?
+a) To avoid making any changes to the initial documentation.
+b) To formally identify every change, plan it if possible, and trace its state from its request to its inclusion.
+c) To allow developers to implement changes without tracking them.
+d) To delete old versions of the software immediately.
+R: b
+---
+
+P: [A03-L21-Q02] How many basic activities of Configuration Management are identified by Sommerville (2011)?
+a) Two.
+b) Three.
+c) Four.
+d) Six.
+R: c
+---
+
+P: [A03-L21-Q03] Which basic activity ensures that changes made by different developers to the system components do not interfere with each other?
+a) Version Management.
+b) Change Management.
+c) Release Management.
+d) Configuration Auditing.
+R: a
+---
+
+P: [A03-L21-Q04] What is the main goal of Software System Construction?
+a) Preparing the software for external delivery to customers.
+b) Assembling program components, data, and libraries and then compiling and linking them to create an executable system.
+c) Estimating the cost of a change request.
+d) Performing configuration audits.
+R: b
+---
+
+P: [A03-L21-Q05] Which of the following documents is part of the set of work products of Configuration Management?
+a) Employee Payroll Report.
+b) Configuration Management Plan.
+c) Hardware Sales Invoice.
+d) Marketing Campaign Plan.
+R: b
+---
+
+P: [A03-L21-Q06] Which of these options is not an element of the configuration management plan?
+a) Purpose of the plan.
+b) Commercial strategy.
+c) Configuration management agenda.
+d) Project management.
+R: b
+---
+
+P: [A03-L21-Q07] What is a codeline in configuration management?
+a) A line of code.
+b) A collection of component versions that build a system.
+c) An approved version of a configuration item that is formally designated and fixed at a time during the life cycle of the configuration item.
+d) A set of versions of a software component and other configuration elements on which that component depends.
+R: d
+---
+
+P: [A03-L21-Q08] What is branching in configuration management?
+a) The division of a complex phase of the developing process in simpler phases with the purpose of managing the process in a more efficient way.
+b) The accidental segmentation of the project due to the delay of several employees who work on it.
+c) The creation of a new baseline from an existing version.
+d) A, B and C are not correct.
+R: c
+---
+
+P: [A03-L21-Q09] What is a configuration item?
+a) It is the aggregation of work products that are designed to be integrated into the configuration control and are treated as simple entities in the associated processes.
+b) It is a generic name to refer to the different phases of configuration management.
+c) It is a property planned in the development process to be modified by the client in the final software product. There can be one or various configuration items, allowing the final user to modify them in a configuration menu.
+d) It is a module of the software product constantly observed by the configuration control board during its development due to its critical importance to make the program running as it is expected.
+R: a
+---
+
+P: [A03-L21-Q10] What is a minimum viable product?
+a) An agenda that stablishes how the configuration management process will be done.
+b) The order of the different activities to do during the configuration management make by the head of the project and it can never be broken.
+c) A version of a product with the minimum but sufficient characteristics that allows to determine if the most important customer requirements are satisfied and obtain feedback.
+d) None of the options are correct.
+R: c
+---
+
+P: [A03-L21-Q11] The Alpha phase of the release cycle is...
+a) the phase on which all code features are complete.
+b) the first phase to begin software testing.
+c) the secondary phase to begin software testing.
+d) such phase does not exist.
+R: b
+---
+
+P: [A03-L21-Q12] The Beta phase of the release cycle...
+a) is subsequent to the Alpha phase.
+b) is the secondary phase to begin software testing.
+c) is prior to the Gamma phase.
+d) Options A and B are correct.
+R: d
+---
+
+P: [A03-L21-Q13] What is the versioning format?
+a) Major.Minor.Patch (M.m.p).
+b) Mayor.Minor.Patch (m.M.p).
+c) Minor.Major.Patch (M.m.p).
+d) Minor.Major.Patch (m.M.p).
+R: a
+---
+
+P: [A03-L21-Q14] Bug fixes are represented by increasing the..
+a) major.
+b) minor.
+c) patch.
+d) All options are incorrect.
+R: c
+---
+
+P: [A03-L21-Q15] Changes and additions that break the compability increase the...
+a) major.
+b) minor.
+c) patch.
+d) All options are incorrect.
+R: a
+---
+
+P: [A03-L21-Q16] According to the glossary, which authority is responsible for ensuring that Configuration Management activities are properly planned and executed?
+a) The Software Development Team.
+b) The Configuration Management Plan.
+c) The Configuration Management Authority.
+d) The Release Engineering Group.
+R: c
+---
+
+P: [A03-L21-Q17] In the context of versioning, which process assigns a unique versión identifier to specific states of software configuration items?
+a) Release Packaging.
+b) Versioning.
+c) Baseline Creation.
+d) Change Request Evaluation.
+R: b
+---
+
+P: [A03-L21-Q18] What does a Configuration Management Plan establish within the CM process?
+a) The programming style rules for all developers.
+b) The necessary elements to perform configuration management.
+c) The marketing strategy for software releases.
+d) The hardware requirements for deployment.
+R: b
+---
+
+P: [A03-L21-Q19] What is a baseline according to Configuration Management principles?
+a) A temporary version that can be freely modified.
+b) A formally reviewed and agreed-upon specification or product that can only change through formal procedures.
+c) A prototype used only during early development.
+d) A version created exclusively for testing environments.
+R: b
+---
+
+P: [A03-L21-Q20] What does the term “Release” refer to in the glossary?
+a) A random snapshot of the code taken during development.
+b) A software package formally made available to users or the community.
+c) A deprecated version that is no longer supported.
+d) A private internal build used only by developers.
+R: b
+---
+
+P: [A03-L21-Q21] What do version control systems usually store to optimize storage space and support version management?
+a) Complete copies of every file in every version.
+b) Only deltas.
+c) Only the final executable file.
+d) Uncompressed system images.
+R: b
+---
+
+P: [A03-L21-Q22] What is the main purpose of the branching process in software configuration management?
+a) To prevent the work of several programmers from conflicting.
+b) To increase the overall storage size of the repository.
+c) To automate the execution of unit tests directly in production.
+d) To eliminate the need for version numbers.
+R: a
+---
+
+P: [A03-L21-Q23] Which branch is used as a branch containing revisions in development or maintenance, and serves as a basis for new functionalities?
+a) Master branch.
+b) Release branch.
+c) Develop branch.
+d) Hotfix branch.
+R: a
+---
+
+P: [A03-L21-Q24] When do you transition to a pre-production branch in Git Flow?
+a) When you want to start a brand new project from scratch.
+b) When serious defects are found in production requiring an emergency patch.
+c) Right after writing the very first line of code.
+d) When the defects have been corrected and desired features have been implemented.
+R: d
+---
+
+P: [A03-L21-Q25] Which branch in Git Flow always has code ready to be deployed in the production environment?
+a) Feature branches.
+b) Develop branch.
+c) Master branch.
+d) Release branch.
+R: c
+---
+
+P: [A03-L21-Q26] Why should hotfix changes also be merged into the development branch?
+a) To delete previous versions of the software.
+b) To ensure the same fixes are included in future releases.
+c) To create a new feature branch.
+d) To stop further development.
+R: b
+---
+
+P: [A03-L21-Q27] What could happen if required external libraries are missing during software system construction?
+a) The software will automatically download them.
+b) The software will become faster.
+c) The system may fail to build or run correctly.
+d) The software will create new libraries.
+R: c
+---
+
+P: [A03-L21-Q28] What is the main benefit of running automatic unit tests during software construction?
+a) To detect errors early and verify that components work correctly.
+b) To replace all developers.
+c) To remove the need for version management.
+d) To increase the size of the executable.
+R: a
+---
+
+P: [A03-L21-Q29] Why is it important to keep separate configurations for different clients in customized software?
+a) To prevent clients from updating their software.
+b) To make all clients use identical settings.
+c) To avoid maintaining different software versions.
+d) To ensure each client’s specific requirements can be maintained and reproduced.
+R: d
+---
+
+P: [A03-L21-Q30] What could happen if a software release contains executable code but lacks the required configuration and data files?
+a) The software will always work normally.
+b) The system may fail to operate correctly.
+c) The installation process will become unnecessary.
+d) The system will automatically generate all missing files.
+R: b
+---
